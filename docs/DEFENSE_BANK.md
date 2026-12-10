@@ -100,7 +100,7 @@ Failures it made and fixed:
 - an arithmetic slip about the 5.8-point threshold;
 - chart layout issues.
 
-**[Team: state here which decisions you confirmed — contract values, title, recommendation — and who reviewed what. Do not claim review that did not happen.]**
+Human decisions: Pedro Fernandez confirmed the contract values, the title and the HOLD recommendation on 2026-12-10, after the results were known, without changing them. We decided which AI suggestions to keep after reviewing the pipeline outputs and calculations, and we reviewed the final models, the robustness results and the recommendation. **[Each member: be ready to say what you personally reviewed.]**
 
 **11. Explain one honest failure if challenged.**
 

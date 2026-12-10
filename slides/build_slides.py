@@ -258,7 +258,7 @@ Primary metric: recall at 20% flagged. 20% is an illustrative capacity, not one 
 
 Fairness: the gap in false-positive rates between African-American and Caucasian defendants. Those are the only groups with enough held-out cases on both sides for a usable interval; smaller groups are shown as counts only.
 
-Pass if the whole 95% interval of the gap is within 10 points; fail if the whole interval is above; otherwise inconclusive, which counts as not passing. Our AI assistant proposed these numbers; the team should state whether it confirms them. They are not legal standards.
+Pass if the whole 95% interval of the gap is within 10 points; fail if the whole interval is above; otherwise inconclusive, which counts as not passing. Our AI assistant proposed these numbers. Pedro confirmed them after the results were known, without changing any of them. They are not legal standards.
 HANDOFF → Speaker 3 continues with the baseline.""")
 
 # 5 ─ Baseline --------------------------------------------------------------------------------

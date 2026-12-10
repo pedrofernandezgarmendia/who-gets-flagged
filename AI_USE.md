@@ -2,7 +2,7 @@
 
 ### Generative AI use disclosure
 
-We used ChatGPT in Codex to connect the premise of *Mercy* to an audit of criminal justice risk scores, sharpen the research question, draft the implementation brief, and review both versions of the package against the rubric. We used Claude to build the Python pipeline and offline demo, draft the report and slides, and propose the evaluation criteria. We compared the models using recall at 20% flagged because the oversight team needs to know how many recorded rearrests each model captures when both can flag the same number of cases. The random forest had a slightly higher ROC-AUC (0.726 vs. 0.720), but both models caught 278 of 843 recorded rearrests and flagged different people. The forest narrowly passed the false-positive-rate disparity check and fell short of the required recall improvement. Logistic regression’s disparity check was inconclusive, so the evaluation criteria led us to hold both models. We also tested whether the disparity persisted after removing age and sex. For logistic regression, the gap went from 6.5 to 6.7 percentage points, so removing those inputs did not resolve it. Codex reran Claude’s pipeline in a clean Python environment, checked the source data checksum, reproduced all 24 tables and figures exactly, and tested the demo controls at 10%, 20%, and 30%. That review also caught two places where the report went beyond the evidence: equal recall does not tell us whether the same people were flagged, and removing two features does not tell us what caused the disparity. The main limitation is that the data capture recorded rearrests in one county and period, so our next step would be to repeat the audit on newer, independent data and check how rearrests are recorded across groups.
+We used ChatGPT in Codex to connect the premise of *Mercy* to an audit of criminal justice risk scores, sharpen the research question, draft the implementation brief, and review both versions of the package against the rubric. We used Claude to build the Python pipeline and offline demo, draft the report and slides, and propose the evaluation criteria. We compared the models using recall at 20% flagged because the oversight team needs to know how many recorded rearrests each model captures when both can flag the same number of cases. The random forest had a slightly higher ROC-AUC (0.726 vs. 0.720), but both models caught 278 of 843 recorded rearrests and flagged different people. The forest narrowly passed the false-positive-rate disparity check and fell short of the required recall improvement. Logistic regression’s disparity check was inconclusive, so the evaluation criteria led us to hold both models. We also tested whether the disparity persisted after removing age and sex. For logistic regression, the gap went from 6.5 to 6.7 percentage points, so removing those inputs did not resolve it. Codex reran Claude’s pipeline in a clean Python environment, checked the source data checksum, reproduced all 23 tables and figures exactly, and tested the demo controls at 10%, 20%, and 30%. That review also caught two places where the report went beyond the evidence: equal recall does not tell us whether the same people were flagged, and removing two features does not tell us what caused the disparity. The main limitation is that the data capture recorded rearrests in one county and period, so our next step would be to repeat the audit on newer, independent data and check how rearrests are recorded across groups. We decided which suggestions to keep after reviewing the pipeline outputs and calculations. We reviewed the final models, the robustness results, and the recommendation.
 
 *This paragraph is the submission statement, supplied by the team on 2026-12-10 and reproduced verbatim in the report. The log below supports it. Statements in it about the Codex review were reported to Claude by the team; Claude did not observe that review (see Session 2).*
 
@@ -18,7 +18,7 @@ This log records what actually happened. **Team members must add their own entri
 ## Session 1 — 2026-12-10: implementation and evidence package
 
 - **Tool:** Claude (Anthropic), run as an agentic coding assistant in the Claude desktop app (Claude Code). It had file, shell and web-reading access on the local machine.
-- **Who ran it:** the session was run from Pedro Fernandez's account. **[PEDRO TO CONFIRM; others to note whether they reviewed the output]**
+- **Who ran it:** the session was run from Pedro Fernandez's account. Pedro Fernandez confirmed this on 2026-12-10.
 
 ### Material prompt (summary)
 
@@ -83,10 +83,10 @@ The brief also set these constraints:
 
 | Decision | Status |
 |---|---|
-| Evaluation contract values: 20% capacity, τ = 0.10, δ = 0.02, qualification = random + 10 points, small-group rule ≥ 50 / 50, tie rule, split seed | **Analyst-proposed classroom criteria** (proposed by the AI; not confirmed or approved by the team). Recorded before held-out evaluation; not a formal preregistration; see `docs/EVALUATION_CONTRACT.md` for confirmation lines. |
+| Evaluation contract values: 20% capacity, τ = 0.10, δ = 0.02, qualification = random + 10 points, small-group rule ≥ 50 / 50, tie rule, split seed | **Analyst-proposed classroom criteria**, proposed by the AI. Confirmed by Pedro Fernandez on 2026-12-10, after the held-out results were known; no value was changed. The other members have not recorded a confirmation. Recorded before held-out evaluation; not a formal preregistration; see `docs/EVALUATION_CONTRACT.md` for confirmation lines. |
 | Feature allowlist (age and sex included; race only for auditing; COMPAS only as a benchmark) | Proposed by the AI. Race-for-auditing-only matches the brief and proposal. |
-| Title change to "Who Gets Flagged? A Machine Learning Fairness Audit Inspired by *Mercy*" | Proposed by the AI after seeing the results, as the brief allowed. **Team to confirm.** |
-| Final recommendation: HOLD both | Follows mechanically from the contract. The team should confirm the interpretation. |
+| Title change to "Who Gets Flagged? A Machine Learning Fairness Audit Inspired by *Mercy*" | Proposed by the AI after seeing the results, as the brief allowed. Confirmed by Pedro Fernandez on 2026-12-10, after the held-out results were known; no value was changed. The other members have not recorded a confirmation. |
+| Final recommendation: HOLD both | Follows mechanically from the contract. Confirmed by Pedro Fernandez on 2026-12-10, after the held-out results were known; no value was changed. The other members have not recorded a confirmation. |
 | Not redistributing raw data | Follows from the absence of a license. Team to revisit only after checking ProPublica's terms. |
 | Contribution statements | **Not written by the AI.** Left as prompts for each member. |
 
@@ -139,14 +139,15 @@ A revision brief from the team asked Claude to:
 
 ### Human decisions confirmed in this revision
 
-- The disclosure paragraph: written and supplied by the team; inserted unchanged.
+- The disclosure paragraph: written and supplied by the team; inserted unchanged, then edited at Pedro Fernandez's request as described below.
 - Team name "Mercy": provided by Pedro Fernandez earlier on 2026-12-10.
-- No other decision (contract values, title, recommendation, contributions) has been confirmed by the team.
+- Disclosure edits requested by Pedro Fernandez on 2026-12-10: the count changed from 24 to 23 tables and figures (the version Codex ran), and a closing human-review statement was added, adapted from the Exercise 04 disclosure.
+- Contract values, title and recommendation: confirmed by Pedro Fernandez on 2026-12-10, after the results were known, without changes.
+- Contribution statements: not yet provided by any member.
 
 ### Note for the team
 
-- The disclosure says Codex "reproduced all 24 tables and figures". Before this revision the package produced 23 (16 tables, 7 figures). The new overlap table makes 24. If Codex's run was on the earlier version, the count in the paragraph should be 23, or the paragraph should be reworded. Claude did not change it.
-- The earlier draft disclosure contained a bracketed sentence for the team to confirm human review of the outputs. The supplied paragraph does not include it. Add it only if it is true.
+Both earlier notes are resolved: the disclosure now says 23 tables and figures and includes the human-review statement. Each member should be ready to say what they personally reviewed.
 
 ## Earlier AI use
 
