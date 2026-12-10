@@ -4,9 +4,9 @@ Do not paste the commit SHA into any file inside the commit it identifies. Fill 
 
 ---
 
-**Team:** ⟨TEAM NAME⟩ (Kamyl Mamri, Giel Grouwels, Pedro Fernandez, Rogelio Garza)
+**Team:** Mercy (Kamyl Mamri, Giel Grouwels, Pedro Fernandez, Rogelio Garza)
 **Project:** Who Gets Flagged? A Machine Learning Fairness Audit Inspired by *Mercy*
-**PDF:** ⟨TeamName⟩_Capstone_Final_Package.pdf (attached)
+**PDF:** Mercy_Capstone_Final_Package.pdf (attached)
 
 **Repository URL:** ⟨https://github.com/OWNER/REPO⟩ (⟨private: instructor account added / public⟩)
 **Final tag:** `v1.0-final` → commit ⟨40-character SHA from `git rev-parse v1.0-final^{commit}`⟩

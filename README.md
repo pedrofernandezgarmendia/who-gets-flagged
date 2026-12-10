@@ -1,7 +1,7 @@
 # Who Gets Flagged? A Machine Learning Fairness Audit Inspired by *Mercy*
 
 This is a capstone project for AI & Machine Learning for Business (December 2026).
-Team: Kamyl Mamri, Giel Grouwels, Pedro Fernandez, Rogelio Garza. Team name: **[TO CONFIRM]**.
+Team: Kamyl Mamri, Giel Grouwels, Pedro Fernandez, Rogelio Garza. Team name: **Mercy**.
 
 The project is a **retrospective audit**. We train two models on public COMPAS records from Broward County, Florida (screenings in 2013–2014): a logistic regression and a random forest. Both predict a *recorded* new arrest within two years. We then compare them at the same flagging share and audit how their errors fall across racial groups.
 
@@ -41,7 +41,7 @@ start outputs\audit_view.html
 | `python -m audit.run_audit` | raw file + `config/evaluation_contract.json` | `outputs/tables/*.csv`, `outputs/figures/*.png`, `outputs/error_case.json`, `outputs/results.json`, `outputs/audit_view.html` |
 | `python -m audit.build_view` | `outputs/results.json` | `outputs/audit_view.html` only, with no model re-run |
 | `python -m audit.selftest` | `outputs/` | Nothing. Exits with an error if a check fails. |
-| `python report/build_report.py --team "TeamName"` | `report/report.md`, figures | `report/TeamName_Capstone_Final_Package.pdf`. Needs Microsoft Edge or Google Chrome. |
+| `python report/build_report.py` | `report/report.md`, figures | `report/Mercy_Capstone_Final_Package.pdf` (team name set by `--team`, default "Mercy"). Needs Microsoft Edge or Google Chrome. |
 | `python slides/build_slides.py` | figures, `results.json` | `slides/Who_Gets_Flagged_presentation.pptx`, including speaker notes |
 
 The run is deterministic. Re-running gives byte-identical `outputs/tables/*.csv` on the same package versions. Only the timestamp in `results.json` and the view changes.

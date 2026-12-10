@@ -1,6 +1,6 @@
 """Build the ~15-minute presentation deck (11 slides + speaker notes) from the pipeline outputs.
 
-    python slides/build_slides.py [--team "TeamName"]   ->  slides/Who_Gets_Flagged_presentation.pptx
+    python slides/build_slides.py [--team "Mercy"]   ->  slides/Who_Gets_Flagged_presentation.pptx
 
 Every number on the slides is read from outputs/results.json; figures come from outputs/figures.
 Speaker labels ("Speaker 1-4") are placeholders: the team assigns names in docs/PRESENTATION_PLAN.md.
@@ -20,7 +20,7 @@ from pptx.util import Inches, Pt
 ROOT = Path(__file__).resolve().parents[1]
 FIG = ROOT / "outputs" / "figures"
 _ap = argparse.ArgumentParser()
-_ap.add_argument("--team", default="[TEAM NAME — TO CONFIRM]", help="Confirmed team name for slide 1")
+_ap.add_argument("--team", default="Mercy", help="Team name for slide 1")
 TEAM = _ap.parse_args().team
 R = json.loads((ROOT / "outputs" / "results.json").read_text(encoding="utf-8"))
 

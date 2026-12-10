@@ -2,7 +2,7 @@
 
 | # | Item | By | Where | Status |
 |---|---|---|---|---|
-| 1 | **Confirm the team name.** Then rebuild the PDF: `python report/build_report.py --team "TeamName"`. This replaces the title placeholder and names the file `TeamName_Capstone_Final_Package.pdf`. Also replace "[TEAM NAME — TO CONFIRM]" / "[TO CONFIRM]" in `README.md` and run `python slides/build_slides.py --team "TeamName"`. | Dec 10 | report, README, slides | ☐ |
+| 1 | **Team name: Mercy.** Provided by Pedro Fernandez on 2026-12-10 and applied to the report, PDF filename (`Mercy_Capstone_Final_Package.pdf`), slides, README and submission drafts. | Dec 10 | report, README, slides | ☑ |
 | 2 | **Confirm or change the evaluation contract.** The criteria were proposed by the AI. If any value changes now, label it *exploratory* in the report, because the results have already been seen. | Dec 10 | `docs/EVALUATION_CONTRACT.md` (sign-off table) | ☐ |
 | 3 | **Confirm the title change** to "Who Gets Flagged? A Machine Learning Fairness Audit Inspired by *Mercy*". | Dec 10 | report title | ☐ |
 | 4 | **Write and confirm the individual contribution statements**, one per member, with evidence. | Dec 10 | report §12 → rebuild the PDF | ☐ |

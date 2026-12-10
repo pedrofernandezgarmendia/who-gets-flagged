@@ -2,7 +2,7 @@
 
 **Final System & Evidence Package** · AI & Machine Learning for Business · December 2026
 
-**Team [TEAM NAME — TO CONFIRM]:** Kamyl Mamri · Giel Grouwels · Pedro Fernandez · Rogelio Garza
+**Team Mercy:** Kamyl Mamri · Giel Grouwels · Pedro Fernandez · Rogelio Garza
 
 > **Bottom line.** **Hold both candidate models** and do not advance either to further independent evaluation yet.
 >

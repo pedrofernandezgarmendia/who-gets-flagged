@@ -1,7 +1,7 @@
 """Render report/report.md to a single PDF.
 
-    python report/build_report.py                      # draft name: DRAFT-TeamName_Capstone_Final_Package.pdf
-    python report/build_report.py --team "OurTeam"     # final name: OurTeam_Capstone_Final_Package.pdf
+    python report/build_report.py                      # -> Mercy_Capstone_Final_Package.pdf (team name "Mercy")
+    python report/build_report.py --team "OtherName"   # -> OtherName_Capstone_Final_Package.pdf
 
 Requires markdown-it-py and a Chromium-based browser (Microsoft Edge or Google Chrome) for
 headless print-to-PDF. Pass --browser PATH if it is not found automatically. With --team, the
@@ -73,12 +73,12 @@ def find_browser(explicit: str | None) -> str:
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--team", help="Confirmed team name (used in the filename and title block)")
+    ap.add_argument("--team", default="Mercy", help="Team name (used in the filename and title block)")
     ap.add_argument("--browser")
     a = ap.parse_args()
     md_text = (HERE / "report.md").read_text(encoding="utf-8")
     if a.team:
-        md_text = md_text.replace("[TEAM NAME — TO CONFIRM]", a.team)
+        md_text = md_text.replace("**Team Mercy:**", f"**Team {a.team}:**")
     md = MarkdownIt("commonmark", {"html": False, "linkify": False}).enable("table")
     body = embed_images(md.render(md_text), HERE)
     title = "Who Gets Flagged? A Machine Learning Fairness Audit Inspired by Mercy"

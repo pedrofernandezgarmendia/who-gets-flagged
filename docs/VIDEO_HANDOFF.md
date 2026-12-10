@@ -2,7 +2,7 @@
 
 **What to submit:** one MP4/MOV, a Blackboard Video Studio recording, or an accessible unlisted link. It is a separate submission from the evidence package. The team may submit twice; the latest attempt is graded.
 
-**Filename and submission title:** `<TeamName>_Kamyl-Mamri_Giel-Grouwels_Pedro-Fernandez_Rogelio-Garza_Capstone_Video.mp4`. Use the confirmed team name.
+**Filename and submission title:** `Mercy_Kamyl-Mamri_Giel-Grouwels_Pedro-Fernandez_Rogelio-Garza_Capstone_Video.mp4`.
 
 ## Recording outline (~15 min; reuse the same deck, notes and demo)
 

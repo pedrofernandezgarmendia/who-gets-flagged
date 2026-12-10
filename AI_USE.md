@@ -87,7 +87,7 @@ The brief also set these constraints:
 - Team members' own fresh-clone runs.
 - The classroom presentation machine.
 - Rehearsal timing.
-- The team name.
+- The team name. It was **provided by Pedro Fernandez** in the session on 2026-12-10 ("Mercy") and applied to all materials; the AI did not choose it.
 - Individual contributions.
 - Whether the course has a rubric beyond the brief. No course-specific rubric file was found on the machine; an unrelated "Milestone 5" rubric from another course was ignored.
 
