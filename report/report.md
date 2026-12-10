@@ -269,27 +269,15 @@ The full data card is in `docs/DATA_CARD.md`.
   - The script is in `docs/DEMO_SCRIPT.md`.
 - **Code reference:** see the Blackboard text entry. The verified commit is recorded there, not in this PDF.
 
-## 11. AI use and verification (summary; full log in `AI_USE.md`)
+## 11. Generative AI use disclosure
 
-**What the AI assistant did**
-- Under direction of the team member running the session, an AI coding assistant (Claude) wrote the pipeline, demo view, documentation, this report draft and the slide draft.
-- It proposed the evaluation contract values, the feature allowlist, the small-group rule and the title change. **These are proposals until the team confirms them.**
+We used Claude (Anthropic), run as a coding assistant in the Claude desktop app, to write the audit pipeline, the offline audit view and the documentation, to draft this report and the slides, and to propose the evaluation contract. We kept race out of both models and used it only to audit their errors, because a model that never sees race can still treat groups differently through prior-arrest counts: dropping sex and age still left a 6.7-point false-positive gap, so leaving columns out did not remove the disparity. We judged the models on recall at 20% flagged rather than on accuracy or ROC-AUC, because the oversight question is who ends up in a fixed number of reviewed files. The random forest had the slightly higher AUC (0.726 vs 0.720) but flagged exactly as many recorded rearrests (278 of 843), so we did not advance it. We fixed the fairness tolerance (10 points), the recall margin (2 points) and the rule for choosing the illustrative error case before looking at held-out results, so case T-0627 is a typical false positive, not one picked to make a point. We checked the assistant's work against sources and reruns rather than taking it on trust:
+- the cohort count (6,172) and race counts against ProPublica's own notebook;
+- the data checksum;
+- two fresh clones that reproduced every table exactly;
+- an automated check that the report's numbers match the pipeline output.
 
-**How it was verified**
-- Data checksum.
-- Cohort count (6,172) and race counts checked against ProPublica's notebook.
-- Self-tests of the metric code on a labelled synthetic fixture.
-- Consistency checks on the real outputs: group counts sum to totals, and the error-case contributions reproduce the model's logit exactly.
-- A second full run gave byte-identical tables.
-- A fresh-clone run in a clean environment (see `docs/REPRODUCIBILITY_LOG.md`).
-
-**Failures that were corrected**
-- A rounding error in a hand-typed number (31.3% where the computed value rounds to 31.2%). An automated check of the report's numbers against `results.json` was added as a result.
-- Overlapping chart labels.
-- A cohort-profile bug.
-- Line-ending-dependent contract hashing.
-
-**Not verified by the AI:** team members' own fresh-clone runs, the classroom machine, and contribution statements.
+We added that last check after the assistant rounded one interval bound wrongly (31.3% instead of 31.2%). The main limitation is that the label is a recorded rearrest, not offending itself, so our next step would be testing on recent independent data and auditing how rearrests are recorded. [TEAM TO CONFIRM before submission, then delete this bracket: We decided which suggestions to keep after reviewing the outputs and calculations, and we reviewed the final models, the robustness results and the recommendation.] The full prompt summary, checks and corrections are in `AI_USE.md`.
 
 ## 12. Individual contributions
 

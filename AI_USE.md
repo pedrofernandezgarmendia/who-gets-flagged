@@ -1,5 +1,21 @@
 # AI use and verification log
 
+## Generative AI use disclosure (submission statement)
+
+This statement uses the same format as the disclosure in Pedro Fernandez's Exercise 04 notebook: tools and their purpose, the key judgment calls with reasons, what was checked, the limitation, and the human review. It is reproduced in report §11. The detailed log below supports it.
+
+We used Claude (Anthropic), run as a coding assistant in the Claude desktop app, to write the audit pipeline, the offline audit view and the documentation, to draft this report and the slides, and to propose the evaluation contract. We kept race out of both models and used it only to audit their errors, because a model that never sees race can still treat groups differently through prior-arrest counts: dropping sex and age still left a 6.7-point false-positive gap, so leaving columns out did not remove the disparity. We judged the models on recall at 20% flagged rather than on accuracy or ROC-AUC, because the oversight question is who ends up in a fixed number of reviewed files. The random forest had the slightly higher AUC (0.726 vs 0.720) but flagged exactly as many recorded rearrests (278 of 843), so we did not advance it. We fixed the fairness tolerance (10 points), the recall margin (2 points) and the rule for choosing the illustrative error case before looking at held-out results, so case T-0627 is a typical false positive, not one picked to make a point. We checked the assistant's work against sources and reruns rather than taking it on trust:
+- the cohort count (6,172) and race counts against ProPublica's own notebook;
+- the data checksum;
+- two fresh clones that reproduced every table exactly;
+- an automated check that the report's numbers match the pipeline output.
+
+We added that last check after the assistant rounded one interval bound wrongly (31.3% instead of 31.2%). The main limitation is that the label is a recorded rearrest, not offending itself, so our next step would be testing on recent independent data and auditing how rearrests are recorded. [TEAM TO CONFIRM before submission, then delete this bracket: We decided which suggestions to keep after reviewing the outputs and calculations, and we reviewed the final models, the robustness results and the recommendation.] The full prompt summary, checks and corrections are in `AI_USE.md`.
+
+*If you also use ChatGPT or another assistant, for example to critique the package against the rubric, add one sentence naming the tool and what it was used for, as the Exercise 04 disclosure does.*
+
+---
+
 The proposal (§6) committed us to the following:
 - AI may support brainstorming, debugging, documentation and explanations.
 - AI-generated code must be reviewed and tested.
