@@ -363,7 +363,7 @@ def error_case(test, scores, tie, models, train):
             key=lambda d: -abs(d["log_odds_contribution"])),
         "lr_coefficients_per_sd_or_category": {n: float(c) for n, c in zip(names, clf.coef_[0])},
     }
-    (OUT / "error_case.json").write_text(json.dumps(case, indent=2), encoding="utf-8")
+    (OUT / "error_case.json").write_text(json.dumps(case, indent=2), encoding="utf-8", newline="\n")
     return case
 
 
@@ -631,7 +631,7 @@ def main():
         "abstention": {"by_group": ab.to_dict(orient="records"), "summary": ab_s.to_dict(orient="records")},
         "runtime_seconds": round(time.time() - t0, 1),
     }
-    (OUT / "results.json").write_text(json.dumps(clean(results), indent=2), encoding="utf-8")
+    (OUT / "results.json").write_text(json.dumps(clean(results), indent=2), encoding="utf-8", newline="\n")
     from .build_view import build
     build()
     print(f"done in {results['runtime_seconds']}s -> outputs/")

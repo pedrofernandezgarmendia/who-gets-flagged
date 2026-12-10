@@ -175,7 +175,7 @@ def build() -> Path:
     payload = json.dumps(results).replace("</", "<\\/")
     html = TEMPLATE.replace("__RESULTS__", payload)
     path = OUT / "audit_view.html"
-    path.write_text(html, encoding="utf-8")
+    path.write_text(html, encoding="utf-8", newline="\n")
     print(f"view -> {path.relative_to(ROOT)}")
     return path
 

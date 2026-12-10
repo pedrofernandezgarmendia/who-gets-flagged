@@ -1,5 +1,5 @@
 {
-  "generated_utc": "2026-12-10T18:03:41Z",
+  "generated_utc": "2026-12-10T18:07:47Z",
   "environment": {
     "python": "3.11.9",
     "sklearn": "1.8.0",
@@ -3080,7 +3080,7 @@
     {
       "model": "Random forest",
       "roc_auc": 0.7257194149452084,
-      "brier": 0.21153128651262834
+      "brier": 0.2115312865126284
     },
     {
       "model": "COMPAS decile (benchmark)",
@@ -4109,5 +4109,5 @@
       }
     ]
   },
-  "runtime_seconds": 72.1
+  "runtime_seconds": 72.5
 }
