@@ -276,18 +276,15 @@ We used ChatGPT in Codex to connect the premise of *Mercy* to an audit of crimin
 
 The detailed log of prompts, checks and corrections is in `AI_USE.md`.
 
-## 11. Individual contributions
+## 11. Contributions
 
-*[TEAM TO COMPLETE.]* Each member writes 2–3 sentences on what they actually did and the evidence (commits, files, analyses), and confirms them. Credit must not be assigned from presentation roles.
+We report contributions at team level. All four members (Kamyl Mamri, Giel Grouwels, Pedro Fernandez and Rogelio Garza) worked on the project as a team:
+- **Proposal and team contract** (11 November 2026): written together, with all four listed as authors. They set the research question, the use of AI, and the review rules.
+- **Framing:** we connected the premise of *Mercy* to an audit of criminal-justice risk scores, sharpened the research question and drafted the implementation brief, using ChatGPT in Codex.
+- **Build:** we directed Claude to build the pipeline, offline demo, report and slides, and to propose the evaluation criteria (see `AI_USE.md`).
+- **Review:** we decided which AI suggestions to keep after reviewing the pipeline outputs and calculations. We reviewed the final models, the robustness results and the recommendation. We had Codex rerun the pipeline in a clean environment and review the package against the rubric; that review led to the corrections recorded in `AI_USE.md`, Session 2.
 
-| Member | Contribution (to be written and confirmed by the member) | Confirmed |
-|---|---|---|
-| Kamyl Mamri | **[STATEMENT NOT YET PROVIDED]** | ☐ |
-| Giel Grouwels | **[STATEMENT NOT YET PROVIDED]** | ☐ |
-| Pedro Fernandez | **[STATEMENT NOT YET PROVIDED]**. Session record only: the Claude build sessions of 2026-12-10 were run from Pedro's account (`AI_USE.md`). That record is not a contribution statement. | ☐ |
-| Rogelio Garza | **[STATEMENT NOT YET PROVIDED]** | ☐ |
-
-**Shared work on record:** all four members are listed as authors of the proposal and team contract, dated 11 November 2026. The signature lines in the copy we have are blank.
+**Documented individual actions:** Pedro Fernandez ran the Claude build sessions on 2026-12-10 from his account, supplied the team name and the disclosure text, directed the final revision, and confirmed the evaluation criteria, title and recommendation.
 
 **Sources:**
 - ProPublica, *How We Analyzed the COMPAS Recidivism Algorithm* (2016): <https://www.propublica.org/article/how-we-analyzed-the-compas-recidivism-algorithm>

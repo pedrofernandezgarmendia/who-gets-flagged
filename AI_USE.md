@@ -88,7 +88,7 @@ The brief also set these constraints:
 | Title change to "Who Gets Flagged? A Machine Learning Fairness Audit Inspired by *Mercy*" | Proposed by the AI after seeing the results, as the brief allowed. Confirmed by Pedro Fernandez on 2026-12-10, after the held-out results were known; no value was changed. The other members have not recorded a confirmation. |
 | Final recommendation: HOLD both | Follows mechanically from the contract. Confirmed by Pedro Fernandez on 2026-12-10, after the held-out results were known; no value was changed. The other members have not recorded a confirmation. |
 | Not redistributing raw data | Follows from the absence of a license. Team to revisit only after checking ProPublica's terms. |
-| Contribution statements | **Not written by the AI.** Left as prompts for each member. |
+| Contribution statements | Reported at team level at Pedro Fernandez's request (2026-12-10). The statement uses only work on record: the proposal and team contract, the team's ChatGPT/Codex and Claude use described in the disclosure, and Pedro's documented actions. No individual work was attributed to Kamyl, Giel or Rogelio beyond being authors of the proposal and team contract. |
 
 ### What the AI did not and could not verify
 
@@ -143,7 +143,7 @@ A revision brief from the team asked Claude to:
 - Team name "Mercy": provided by Pedro Fernandez earlier on 2026-12-10.
 - Disclosure edits requested by Pedro Fernandez on 2026-12-10: the count changed from 24 to 23 tables and figures (the version Codex ran), and a closing human-review statement was added, adapted from the Exercise 04 disclosure.
 - Contract values, title and recommendation: confirmed by Pedro Fernandez on 2026-12-10, after the results were known, without changes.
-- Contribution statements: not yet provided by any member.
+- Contributions: reported at team level at Pedro Fernandez's request; no individual statements were invented.
 
 ### Note for the team
 

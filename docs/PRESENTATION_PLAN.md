@@ -6,7 +6,7 @@
 
 ## Speaker assignment (team to fill in)
 
-The notes use "Speaker 1–4". Assign names below. Presenting a section is **not** a contribution claim; contributions are stated separately in the report (Individual contributions section).
+The notes use "Speaker 1–4". Assign names below. Presenting a section is **not** a contribution claim; contributions are stated separately in the report (Contributions section).
 
 | Speaker | Name (team to assign) | Slides | Time |
 |---|---|---|---|

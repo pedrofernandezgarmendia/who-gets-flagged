@@ -19,7 +19,7 @@
 | 9 | Recommendation and what would change it | 11 | Speaker 4 | 1:00 |
 | 10 | **Individual contribution (30–40 s each, all four members)** | — | each member | 2:00–2:40 |
 
-**About segment 10.** Each member states, in their own words, what they actually built or analysed and which file, table or commit shows it. Use only contributions confirmed in the report's "Individual contributions" section. A presentation role is not a contribution.
+**About segment 10.** Each member states, in their own words, what they actually built or analysed and which file, table or commit shows it. Use only contributions confirmed in the report's "Contributions" section. A presentation role is not a contribution.
 
 ## How to film it simply
 
