@@ -1,0 +1,7 @@
+race,negatives,positives,n,in_scope
+African-American,444,482,926,True
+Caucasian,396,262,658,True
+Hispanic,98,55,153,True
+Other,61,40,101,False
+Asian,7,4,11,False
+Native American,3,0,3,False

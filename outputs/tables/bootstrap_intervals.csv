@@ -1,0 +1,55 @@
+quantity,model,capacity,lo,hi,share_above_0
+recall,Logistic regression,0.1000,0.1611,0.1883,
+precision,Logistic regression,0.1000,0.7351,0.8541,
+gap,Logistic regression,0.1000,0.0057,0.0605,
+fpr_a,Logistic regression,0.1000,0.0399,0.0815,
+fpr_b,Logistic regression,0.1000,0.0129,0.0449,
+recall,Logistic regression,0.2000,0.3111,0.3493,
+precision,Logistic regression,0.2000,0.7054,0.7946,
+gap,Logistic regression,0.2000,0.0258,0.1070,
+fpr_a,Logistic regression,0.2000,0.1022,0.1614,
+fpr_b,Logistic regression,0.2000,0.0425,0.0889,
+recall,Logistic regression,0.3000,0.4511,0.4982,
+precision,Logistic regression,0.3000,0.6817,0.7554,
+gap,Logistic regression,0.3000,0.0495,0.1475,
+fpr_a,Logistic regression,0.3000,0.1777,0.2463,
+fpr_b,Logistic regression,0.3000,0.0846,0.1432,
+recall,Random forest,0.1000,0.1509,0.1786,
+precision,Random forest,0.1000,0.6918,0.8108,
+gap,Random forest,0.1000,0.0244,0.0792,
+fpr_a,Random forest,0.1000,0.0511,0.0962,
+fpr_b,Random forest,0.1000,0.0078,0.0347,
+recall,Random forest,0.2000,0.3125,0.3500,
+precision,Random forest,0.2000,0.7054,0.7973,
+gap,Random forest,0.2000,0.0192,0.0993,
+fpr_a,Random forest,0.2000,0.0977,0.1550,
+fpr_b,Random forest,0.2000,0.0424,0.0909,
+recall,Random forest,0.3000,0.4370,0.4851,
+precision,Random forest,0.3000,0.6600,0.7356,
+gap,Random forest,0.3000,0.0328,0.1323,
+fpr_a,Random forest,0.3000,0.1829,0.2532,
+fpr_b,Random forest,0.3000,0.1041,0.1671,
+recall,COMPAS decile (benchmark),0.1000,0.1498,0.1770,
+precision,COMPAS decile (benchmark),0.1000,0.6809,0.8054,
+gap,COMPAS decile (benchmark),0.1000,0.0161,0.0730,
+fpr_a,COMPAS decile (benchmark),0.1000,0.0504,0.0946,
+fpr_b,COMPAS decile (benchmark),0.1000,0.0128,0.0442,
+recall,COMPAS decile (benchmark),0.2000,0.3048,0.3443,
+precision,COMPAS decile (benchmark),0.2000,0.6919,0.7838,
+gap,COMPAS decile (benchmark),0.2000,0.0511,0.1325,
+fpr_a,COMPAS decile (benchmark),0.2000,0.1180,0.1792,
+fpr_b,COMPAS decile (benchmark),0.2000,0.0349,0.0810,
+recall,COMPAS decile (benchmark),0.3000,0.4292,0.4754,
+precision,COMPAS decile (benchmark),0.3000,0.6475,0.7230,
+gap,COMPAS decile (benchmark),0.3000,0.1154,0.2169,
+fpr_a,COMPAS decile (benchmark),0.3000,0.2284,0.3016,
+fpr_b,COMPAS decile (benchmark),0.3000,0.0714,0.1271,
+diff_recall,RF - LR,0.1000,-0.0232,0.0036,0.0625
+diff_gap,RF - LR,0.1000,-0.0107,0.0468,0.8905
+diff_precision,RF - LR,0.1000,-0.1027,0.0162,0.0625
+diff_recall,RF - LR,0.2000,-0.0120,0.0153,0.5305
+diff_gap,RF - LR,0.2000,-0.0408,0.0270,0.3275
+diff_precision,RF - LR,0.2000,-0.0270,0.0351,0.5305
+diff_recall,RF - LR,0.3000,-0.0274,0.0012,0.0335
+diff_gap,RF - LR,0.3000,-0.0517,0.0204,0.2065
+diff_precision,RF - LR,0.3000,-0.0414,0.0018,0.0335

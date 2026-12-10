@@ -1,0 +1,7 @@
+variant,model,recall20,precision20,roc_auc,fpr_African-American,fpr_Caucasian,fpr_gap,fnr_African-American,fnr_Caucasian
+main (all allowlisted features),Logistic regression,0.3298,0.7514,0.7203,0.1306,0.0657,0.0650,0.5830,0.7824
+main (all allowlisted features),Random forest,0.3298,0.7514,0.7257,0.1261,0.0682,0.0579,0.5954,0.7863
+without sex,Logistic regression,0.3321,0.7568,0.7202,0.1239,0.0682,0.0557,0.5809,0.7824
+without sex,Random forest,0.3321,0.7568,0.7248,0.1284,0.0606,0.0678,0.5892,0.7786
+without sex and age,Logistic regression,0.3132,0.7135,0.6888,0.1532,0.0859,0.0673,0.6037,0.7748
+without sex and age,Random forest,0.3096,0.7054,0.6907,0.1644,0.0808,0.0836,0.6203,0.7710

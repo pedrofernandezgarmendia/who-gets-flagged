@@ -1,0 +1,2 @@
+tau,delta,capacity,random_expected_recall,lr_recall,lr_recall_lo,lr_recall_hi,lr_qualifies,lr_abs_gap_lo,lr_abs_gap_hi,lr_fairness,rf_recall,rf_recall_lo,rf_recall_hi,rf_qualifies,rf_abs_gap_lo,rf_abs_gap_hi,rf_fairness,rf_minus_lr_recall,diff_lo,diff_hi,rf_margin_met,decision
+0.1000,0.0200,0.2000,0.1998,0.3298,0.3111,0.3493,True,0.0258,0.1070,INCONCLUSIVE,0.3298,0.3125,0.3500,True,0.0192,0.0993,PASS,0.0000,-0.0120,0.0153,False,HOLD both

@@ -1,0 +1,9 @@
+model,group,n,deferred,deferral_rate,lo,hi
+Logistic regression,African-American,926,111,0.1199,0.1005,0.1424
+Logistic regression,Caucasian,658,47,0.0714,0.0541,0.0937
+Logistic regression,Hispanic,153,18,0.1176,0.0757,0.1783
+Logistic regression,All,1852,186,0.1004,0.0876,0.1150
+Random forest,African-American,926,116,0.1253,0.1055,0.1482
+Random forest,Caucasian,658,53,0.0805,0.0621,0.1039
+Random forest,Hispanic,153,9,0.0588,0.0313,0.1080
+Random forest,All,1852,186,0.1004,0.0876,0.1150
