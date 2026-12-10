@@ -6,9 +6,10 @@
 
 > **Bottom line.** **Hold both candidate models** and do not advance either to further independent evaluation yet.
 >
-> - **The random forest adds nothing.** At the same 20% flagging share it captures exactly as many recorded two-year rearrests as logistic regression: 278 of 843, recall 33.0% for both. The paired 95% interval for the difference is −1.2 to +1.5 points.
+> - **Both models caught 278 recorded rearrests and flagged different people.** At 20% flagged, each caught 278 of 843 recorded two-year rearrests (33.0% recall). They agreed on 299 of their 370 flags; each flagged 71 cases the other did not. The forest's estimated recall gain is 0.0 points (paired 95% interval −1.2 to +1.5), short of the required 2-point improvement.
 > - **Logistic regression clearly beats random ranking:** 33.0% recall against 20.0% expected from random selection.
-> - **But it flags Black defendants who had no recorded rearrest about twice as often as white defendants:** 13.1% vs 6.6%. We cannot rule out that this gap exceeds our pre-set 10-point tolerance (95% interval 2.6 to 10.7 points), so its fairness check is **inconclusive**.
+> - **Its disparity check is inconclusive.** Logistic regression flags Black defendants who had no recorded rearrest about twice as often as white defendants: 13.1% vs 6.6%. The estimated gap is 6.5 points (95% interval 2.6–10.7), which crosses the 10-point tolerance set before held-out evaluation.
+> - **The forest narrowly passed its disparity check** (upper bound 9.93 points against the 10-point tolerance) but fell short of the required recall improvement. Under the evaluation criteria, the decision is to **hold both**.
 > - This is a retrospective audit of historical records. It says nothing about any real person's guilt, bail or sentence.
 
 *Title note:* the proposal's working title was "When Accurate AI Becomes Unfair." We changed it because the evidence does not support that framing as a finding. The models are only moderately accurate (ROC-AUC 0.72), and the disparity result is inconclusive under our contract rather than an established failure.
@@ -64,7 +65,7 @@ The full data card is in `docs/DATA_CARD.md`.
 - Preprocessing is fitted on training data only.
 - Hyperparameters were chosen by 5-fold CV on training data only.
 
-## 4. Evaluation contract (recorded before held-out results)
+## 4. Evaluation contract (recorded before held-out evaluation)
 
 **Status**
 - Recorded 2026-12-10 in `config/evaluation_contract.json` and committed in Git *before any model code existed*. The pipeline stamps the contract's hash into every results file.
@@ -76,7 +77,7 @@ The full data card is in `docs/DATA_CARD.md`.
 | Primary metric | **Recall at 20% flagged:** recorded rearrests among the top-ranked 20% ÷ all recorded rearrests in the held-out set (denominator 843). 20% is an illustrative capacity, not one an agency supplied. |
 | Ranking rule | k = floor(0.2 · 1,852 + 0.5) = 370 cases. Ties are broken by a fixed random key drawn independently of outcomes. This matters for the 10-level COMPAS decile. |
 | Reference | Random ranking. Expected recall = k / n = 20.0%. |
-| Fairness diagnostic | **False-positive rate (FPR)** by race = flagged ÷ cases with **no** recorded rearrest in that group. Pre-specified comparison: African-American vs Caucasian. False-negative rates, counts and intervals are also reported. |
+| Fairness diagnostic | **False-positive rate (FPR)** by race = flagged ÷ cases with **no** recorded rearrest in that group. Comparison named in the contract: African-American vs Caucasian. False-negative rates, counts and intervals are also reported. |
 | Small groups | Rates are reported only for groups with ≥ 50 held-out cases in *each* outcome class: African-American, Caucasian, Hispanic. Other (n = 101), Asian (11) and Native American (3) are shown as counts only. |
 | Uncertainty | Paired bootstrap over the held-out cases (2,000 resamples, same resample for every model, models not refit). Wilson intervals for individual group rates. |
 | Qualify | Lower 95% bound of recall@20% ≥ random + 10 points (≥ 30.0%). |
@@ -112,10 +113,11 @@ The full data card is in `docs/DATA_CARD.md`.
 | COMPAS decile (benchmark only) | 32.3% (30.5–34.4) · 272/843 | 73.5% | 9.7% | 0.700 | – |
 
 **What we learned**
-- **The random forest is not worth its complexity.**
-  - Its recall advantage is 0.0 points (paired 95% CI −1.2 to +1.5).
+- **Both models caught 278 recorded rearrests and flagged different people.**
+  - The forest's estimated recall gain at 20% is 0.0 points (paired 95% CI −1.2 to +1.5). The contract required at least +2 points with an interval above zero, so it fell short.
   - At 10% and 30% flagged it is 1.1 and 1.3 points *behind*.
-  - Its ROC-AUC is 0.006 higher, which does not change who is flagged at the capacity that matters.
+  - Its ROC-AUC is 0.006 higher (0.726 vs 0.720). That does not change how many recorded rearrests it captures at the capacity that matters.
+  - **Equal recall does not mean the same people.** Of the 370 cases each model flags, 299 are flagged by both and 71 by only one model. Each model's 71 unique flags include 50 recorded rearrests. Logistic regression flags 259 Black defendants; the forest flags 251 (`outputs/tables/flag_overlap.csv`).
 - **Both candidates qualify on performance:** their recall lower bounds (31.1%, 31.2%) clear 30.0%.
 - **Calibration:** the logistic probabilities track observed rates reasonably well (`fig6_calibration.png`). We still call RF outputs "scores," not probabilities.
 
@@ -133,7 +135,7 @@ The full data card is in `docs/DATA_CARD.md`.
 - **False positives:** Black defendants with no recorded rearrest were flagged about **twice as often** as white defendants with none. The gap is 6.5 points (bootstrap 95% CI 2.6–10.7), and its lower bound is above zero.
 - **False negatives run the other way:** white defendants with a recorded rearrest were more often missed (78.2% vs 58.3%).
 - **Precision is higher for Black defendants** (77.6% vs 68.7%). With base rates of 52% vs 39%, equal FPR, equal FNR and equal precision cannot all hold at once. That is a known trade-off, not a coding error.
-- **The random forest shows the same pattern:** 12.6% vs 6.8%. The COMPAS decile shows a wider gap: 15.3% vs 5.6%.
+- **The random forest shows a similar gap:** 12.6% vs 6.8%. The COMPAS decile shows a wider gap: 15.3% vs 5.6%.
 
 **Other groupings (descriptive, LR at 20%)**
 - Men's FPR is 11.0%, women's is 2.3%.
@@ -152,7 +154,7 @@ The full data card is in `docs/DATA_CARD.md`.
 | Check (20% flagged) | Logistic regression | Random forest |
 |---|---|---|
 | Recall lower bound ≥ 30.0% | 31.1% ✓ | 31.2% ✓ |
-| abs(FPR gap), 95% bounds vs τ = 0.10 | 0.026–0.107 → **INCONCLUSIVE** | 0.019–0.099 → PASS (by 0.001) |
+| abs(FPR gap), 95% bounds vs τ = 0.10 | 0.026–0.107 → **INCONCLUSIVE** | 0.019–0.099 → PASS, narrowly (upper bound 9.93 points) |
 | RF − LR ≥ 2 points, CI > 0 | – | 0.0 points (−1.2 to +1.5) ✗ |
 | **Outcome** | **HOLD both** | |
 
@@ -184,11 +186,12 @@ The full data card is in `docs/DATA_CARD.md`.
 | Without sex and age | 31.3% | 6.7 points |
 
 - Without sex and age, AUC falls from 0.720 to 0.689 and both groups' FPRs rise (15.3% and 8.6%).
-- **The disparity does not come from the demographic inputs.** It persists when only criminal-history counts and charge degree remain, which is consistent with prior-arrest counts carrying the group difference.
+- **Removing age and sex did not resolve the gap.** For logistic regression it went from 6.5 to 6.7 points.
+- **This test does not identify what caused the gap.** It shows only that these two inputs are not needed for the gap to appear. The remaining inputs, the recorded label and differences between the groups could each contribute; we did not test them separately.
 
 ## 7. Error analysis (Experiment D) and known failure modes
 
-**Illustrative held-out error: audit ID T-0627.** The case was selected by a rule fixed in the contract: the logistic false positive closest to the median rank of all 92 LR false positives at 20%. That makes it typical, not extreme.
+**Illustrative held-out error: audit ID T-0627.** This is one illustrative held-out false positive, selected using the rule in the evaluation contract: the logistic false positive whose rank is closest to the median rank of all 92 logistic false positives at 20% flagged. It was near the median rank among logistic regression's false positives. One case illustrates how an error can happen; it is not evidence about how often errors happen or to whom.
 
 **The record**
 - Man, age band 25–45, 9 prior arrests, no juvenile counts, current felony charge.
@@ -200,18 +203,16 @@ The full data card is in `docs/DATA_CARD.md`.
 - The random forest also flagged it (rank 144). The COMPAS decile (4) did not (rank 992).
 
 **Why the score was high**
-- The fitted coefficients show the score is driven almost entirely by **prior arrests**: +0.79 log-odds relative to the average training case, out of a total of +0.92.
+- **Prior count was the largest contributor to this case's logistic score:** +0.79 log-odds relative to the average training case, out of a total of +0.92, computed from the fitted coefficients.
 - Felony charge, age and sex each add less than 0.07.
-- These are model associations, not causes.
+- These are model associations for this one case. They do not explain the group disparity.
 
 ![Error case](../outputs/figures/fig5_error_case_contributions.png)
 
-**Known failure mode: is the error part of a pattern?**
-- Prior-arrest counts dominate both models.
-- People with many recorded priors but no recorded rearrest are flagged.
-- That kind of error falls more often on Black defendants: their FPR is 13.1% vs 6.6% (Section 5.2).
-- The single case shows *how* the error happens. Only the group rates show whether it is a pattern.
-- Because prior arrests are themselves records of police contact, this failure mode can carry historical enforcement patterns forward.
+**Separate finding: subgroup false-positive rates.** This group-level result comes from all held-out cases, not from the example.
+- At 20% flagged, logistic regression flags 13.1% (58/444) of Black defendants and 6.6% (26/396) of white defendants who had no recorded rearrest (Section 5.2).
+- The example case is a white defendant, so it does not illustrate the group gap. It shows one way a false positive arises.
+- What causes the gap is untested. Prior arrests are records of police contact, so differences in recorded priors are one hypothesis for a future audit. This audit did not test it.
 
 **Simulated abstention (Experiment E, optional)**
 - Setup: defer the cases ranked within ±5% of n around the 20% cutoff, 186 cases (10%), to a hypothetical review queue.
@@ -240,8 +241,8 @@ The full data card is in `docs/DATA_CARD.md`.
 ## 9. Recommendation and the evidence that would change it
 
 **Recommendation to the oversight team**
-1. **Do not advance the random forest.** It adds complexity with no gain in recorded rearrests captured at any tested capacity.
-2. **Hold logistic regression.** It is the better-justified candidate, but the evidence is inadequate on the pre-specified fairness check. Black defendants without a recorded rearrest are flagged at about twice the rate of white defendants, and we cannot rule out a gap above the tolerance.
+1. **Do not advance the random forest.** At 20% flagged it caught the same 278 of 843 recorded rearrests as logistic regression (estimated gain 0.0 points, 95% interval −1.2 to +1.5), short of the required 2-point improvement. It was 1.1 and 1.3 points behind at 10% and 30%. It passed the disparity check only narrowly (upper bound 9.93 points).
+2. **Hold logistic regression.** It is the simpler candidate, but its disparity check, set before held-out evaluation, is inconclusive. Black defendants without a recorded rearrest are flagged at about twice the rate of white defendants, and we cannot rule out a gap above the tolerance.
 
 **What would have changed the recommendation**
 - **Advance logistic regression** if the upper bound of LR's FPR-gap interval at 20% had been ≤ 10 points with recall unchanged. With roughly the same interval width, that means a point estimate of about 5.8 points or less, against the observed 6.5.
@@ -264,33 +265,29 @@ The full data card is in `docs/DATA_CARD.md`.
   - Setup steps are in `README.md`. Each claim is mapped to its file in `docs/RESULTS_MAP.md`.
 - **Demo:**
   - Open `outputs/audit_view.html` in any browser. It works offline with no server.
-  - Toggle 10%, 20% or 30% flagged to see recall, precision, number flagged and group error rates for both models.
-  - The view shows the contract decision, the illustrative error case and the use boundary. Every number is read from `results.json`.
+  - Toggle 10%, 20% or 30% flagged to see recall, precision, number flagged, how many cases each group has flagged by each model, and group error rates.
+  - The view shows equal overall recall first, then the different subgroup flag counts, then the illustrative error case and the decision under the evaluation criteria, with the use boundary throughout. Every number is read from `results.json`.
   - The script is in `docs/DEMO_SCRIPT.md`.
 - **Code reference:** see the Blackboard text entry. The verified commit is recorded there, not in this PDF.
 
-## 11. Generative AI use disclosure
+### Generative AI use disclosure
 
-We used Claude (Anthropic), run as a coding assistant in the Claude desktop app, to write the audit pipeline, the offline audit view and the documentation, to draft this report and the slides, and to propose the evaluation contract. We kept race out of both models and used it only to audit their errors, because a model that never sees race can still treat groups differently through prior-arrest counts: dropping sex and age still left a 6.7-point false-positive gap, so leaving columns out did not remove the disparity. We judged the models on recall at 20% flagged rather than on accuracy or ROC-AUC, because the oversight question is who ends up in a fixed number of reviewed files. The random forest had the slightly higher AUC (0.726 vs 0.720) but flagged exactly as many recorded rearrests (278 of 843), so we did not advance it. We fixed the fairness tolerance (10 points), the recall margin (2 points) and the rule for choosing the illustrative error case before looking at held-out results, so case T-0627 is a typical false positive, not one picked to make a point. We checked the assistant's work against sources and reruns rather than taking it on trust:
-- the cohort count (6,172) and race counts against ProPublica's own notebook;
-- the data checksum;
-- two fresh clones that reproduced every table exactly;
-- an automated check that the report's numbers match the pipeline output.
+We used ChatGPT in Codex to connect the premise of *Mercy* to an audit of criminal justice risk scores, sharpen the research question, draft the implementation brief, and review both versions of the package against the rubric. We used Claude to build the Python pipeline and offline demo, draft the report and slides, and propose the evaluation criteria. We compared the models using recall at 20% flagged because the oversight team needs to know how many recorded rearrests each model captures when both can flag the same number of cases. The random forest had a slightly higher ROC-AUC (0.726 vs. 0.720), but both models caught 278 of 843 recorded rearrests and flagged different people. The forest narrowly passed the false-positive-rate disparity check and fell short of the required recall improvement. Logistic regression’s disparity check was inconclusive, so the evaluation criteria led us to hold both models. We also tested whether the disparity persisted after removing age and sex. For logistic regression, the gap went from 6.5 to 6.7 percentage points, so removing those inputs did not resolve it. Codex reran Claude’s pipeline in a clean Python environment, checked the source data checksum, reproduced all 24 tables and figures exactly, and tested the demo controls at 10%, 20%, and 30%. That review also caught two places where the report went beyond the evidence: equal recall does not tell us whether the same people were flagged, and removing two features does not tell us what caused the disparity. The main limitation is that the data capture recorded rearrests in one county and period, so our next step would be to repeat the audit on newer, independent data and check how rearrests are recorded across groups.
 
-We added that last check after the assistant rounded one interval bound wrongly (31.3% instead of 31.2%). The main limitation is that the label is a recorded rearrest, not offending itself, so our next step would be testing on recent independent data and auditing how rearrests are recorded. [TEAM TO CONFIRM before submission, then delete this bracket: We decided which suggestions to keep after reviewing the outputs and calculations, and we reviewed the final models, the robustness results and the recommendation.] The full prompt summary, checks and corrections are in `AI_USE.md`.
+The detailed log of prompts, checks and corrections is in `AI_USE.md`.
 
-## 12. Individual contributions
+## 11. Individual contributions
 
 *[TEAM TO COMPLETE.]* Each member writes 2–3 sentences on what they actually did and the evidence (commits, files, analyses), and confirms them. Credit must not be assigned from presentation roles.
 
 | Member | Contribution (to be written and confirmed by the member) | Confirmed |
 |---|---|---|
-| Kamyl Mamri | [TO CONFIRM] | ☐ |
-| Giel Grouwels | [TO CONFIRM] | ☐ |
-| Pedro Fernandez | [TO CONFIRM]. Record available: the AI-assisted build session of 2026-12-10 was run from Pedro's account (`AI_USE.md`). | ☐ |
-| Rogelio Garza | [TO CONFIRM] | ☐ |
+| Kamyl Mamri | **[STATEMENT NOT YET PROVIDED]** | ☐ |
+| Giel Grouwels | **[STATEMENT NOT YET PROVIDED]** | ☐ |
+| Pedro Fernandez | **[STATEMENT NOT YET PROVIDED]**. Session record only: the Claude build sessions of 2026-12-10 were run from Pedro's account (`AI_USE.md`). That record is not a contribution statement. | ☐ |
+| Rogelio Garza | **[STATEMENT NOT YET PROVIDED]** | ☐ |
 
-**Shared work on record:** all four members co-authored the proposal and team contract (dated 11 November 2026).
+**Shared work on record:** all four members are listed as authors of the proposal and team contract, dated 11 November 2026. The signature lines in the copy we have are blank.
 
 **Sources:**
 - ProPublica, *How We Analyzed the COMPAS Recidivism Algorithm* (2016): <https://www.propublica.org/article/how-we-analyzed-the-compas-recidivism-algorithm>

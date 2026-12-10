@@ -31,22 +31,23 @@ start outputs\audit_view.html
 |---|---|---|---|
 | 1 | Top banner | "This is a retrospective audit of historical records. It doesn't judge anyone. The label is a *recorded* arrest within two years." | Yellow use-boundary note |
 | 2 | **20%** button (default) | "Both models flag the same 370 of 1,852 held-out cases, the top 20% by score." | "370 of 1852 held-out cases flagged; 843 had a recorded rearrest, 1009 did not." |
-| 3 | Section 2 tiles | "The forest catches exactly as many recorded rearrests as the logistic model: 278 of 843, 33%. Random selection would get 20%." | LR 33.0%, RF 33.0%, Random 20.0%; difference 0.0 pp (CI −1.2 to 1.5) |
-| 4 | Section 3 chart. Hover the African-American and Caucasian blue bars. | "Among people with **no** recorded rearrest, the logistic model flags 13.1% of Black defendants and 6.6% of white defendants: 58 of 444 vs 26 of 396." | Tooltips show the counts |
-| 5 | Click **10%**, then **30%** | "Move the cutoff and the burden moves. The gap is 3.3 points at 10% and 10 points at 30%." | 10%: LR AA 6.1% / C 2.8%. 30%: AA 21.4% / C 11.4% |
-| 6 | Click **20%** again; scroll to Section 4 | "Under the contract we wrote before seeing results, the forest adds nothing. The logistic model's gap could be above our 10-point tolerance. So: hold both." | HOLD both pill; LR INCONCLUSIVE |
-| 7 | Section 5 (error case) | Use the 45-second script below | Case T-0627 |
-| 8 | (Optional, if time) Section 6 | "If we sent the borderline 10% to human review, 12% of Black and 7% of white defendants would be deferred. We can't say what reviewers would decide." | Abstention table |
+| 3 | Section 2 tiles | "Both models caught 278 of 843 recorded rearrests, 33%. Random selection would get 20%. The forest's estimated gain is zero, with an interval from −1.2 to +1.5 points." | LR 33.0%, RF 33.0%, Random 20.0%; difference 0.0 pp (CI −1.2 to 1.5) |
+| 4 | Section 3 table | "Same recall, but not the same people. 299 cases are flagged by both; each model flags 71 the other doesn't. The logistic model flags 259 Black defendants, the forest 251." | All groups: Both 299, LR only 71, RF only 71. African-American: LR 259, RF 251 |
+| 5 | Section 4 chart. Hover the African-American and Caucasian blue bars. | "A separate finding, from all held-out cases: among people with **no** recorded rearrest, the logistic model flags 13.1% of Black defendants and 6.6% of white defendants, 58 of 444 vs 26 of 396." | Tooltips show the counts |
+| 6 | Click **10%**, then **30%** | "Move the cutoff and the counts move. The logistic gap is 3.3 points at 10% and 10 points at 30%." | 10%: LR AA 6.1% / C 2.8%; overlap 105 both. 30%: AA 21.4% / C 11.4%; overlap 478 both |
+| 7 | Click **20%** again; Section 5 (error case) | Use the 45-second script below | Case T-0627 |
+| 8 | Section 6 (decision) | "Under the criteria we recorded before held-out evaluation, the logistic model's disparity check is inconclusive: 6.5 points, interval 2.6 to 10.7. The forest passed narrowly, at 9.93 against 10, but fell short of the 2-point recall gain. So: hold both, and neither is used to decide about anyone." | HOLD both pill; LR INCONCLUSIVE; RF PASS |
+| 9 | (Optional, if time) Section 7 | "If we sent the borderline 10% to human review, 12% of Black and 7% of white defendants would be deferred. We can't say what reviewers would decide." | Abstention table |
 
 ## Error-case script (≈ 45 seconds)
 
-> "This is held-out case **T-0627**. We didn't hand-pick it: our contract said to take the typical logistic false positive, the one closest to the median rank of all 92 false positives.
+> "This is held-out case **T-0627**, one illustrative false positive. We selected it using the rule in our evaluation contract: the logistic false positive closest to the median rank of all 92.
 >
 > He's a man aged 25 to 45 with **nine prior arrests** and a felony charge. The logistic score is 0.68, which ranks him 219th of 1,852. The 20% cutoff is at rank 370, so he's **flagged**. The historical record shows **no rearrest within two years**, so relative to the label this is a **false positive**.
 >
-> Why was the score high? Almost all of it comes from the prior-arrest count: +0.79 log-odds out of +0.92. That's a model association, not a cause.
+> Why was the score high? Prior count was the largest contributor: +0.79 log-odds out of +0.92. That's a model association, not a cause.
 >
-> Is this one error part of a pattern? The case itself is white. The group numbers show that this kind of error, being flagged with no recorded rearrest, happens about twice as often to Black defendants. The single case shows *how* the error happens. The group rates show *how often*, and to whom."
+> One case shows how a false positive can arise. It can't explain the group difference we just saw; that comes from all held-out cases, and this audit doesn't identify its cause."
 
 ## Reset
 

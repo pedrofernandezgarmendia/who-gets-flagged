@@ -23,6 +23,13 @@
 - Python versions other than 3.11.9.
 - A clone from the team's remote repository: none exists yet. All clones above were made from the local repository.
 
+## Reported by the team, not observed by the AI assistant
+
+| Run | Who | Result as reported |
+|---|---|---|
+| Clean-environment rerun of the earlier package version | Codex (ChatGPT), run by the team | Reported: data checksum OK, tables and figures reproduced exactly, demo controls tested at 10%, 20% and 30%. Claude has no record of this run beyond the team's revision brief. The commit it used was not recorded. |
+| Revision of 2026-12-10 (adds `tables/flag_overlap.csv`) | Claude | Pipeline rerun under the pinned environment: every pre-existing table and figure byte-identical; one new table. Self-test 3 × OK. No fresh-clone run of this revision yet. |
+
 ## Team verification (to be filled in by each member)
 
 | Member | Date | OS / Python | Commit or tag | `selftest` 3 × OK? | Notes |

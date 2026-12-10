@@ -61,13 +61,15 @@ The LR gap is 6.5 points, but its 95% interval is 2.6–10.7. We cannot exclude 
 
 **8. Was the random forest worth its complexity?**
 
-No. At 20% it captured 278 recorded rearrests, the same as LR.
+Not on our criteria. At 20% it captured 278 recorded rearrests, the same as LR. Its estimated gain is 0.0 points, short of the required 2-point improvement.
 - The paired 95% interval for the difference is −1.2 to +1.5 points (`tables/bootstrap_intervals.csv`, `diff_recall`).
 - It was behind at 10% and at 30%.
 - Over 30 splits it was ahead 16 times and never by the 2-point margin.
 - Tuning made almost no difference (`tables/tuning_cv.csv`).
+- Equal recall does not mean the same people: 299 of the 370 flags are shared and each model flags 71 the other does not. LR flags 259 Black defendants, RF 251 (`tables/flag_overlap.csv`).
+- The forest passed its disparity check only narrowly (upper bound 9.93 points against 10).
 
-With seven mostly count features there is little non-linear structure to exploit. A less interpretable model with no gain fails the challenger rule.
+One possible reason is that seven mostly count features leave little non-linear structure to exploit; we did not test this. Under the criteria, a challenger needs at least +2 points of recall with an interval above zero, and the forest did not reach it.
 
 **9. How do you reproduce the outputs and launch the demo?**
 
@@ -107,11 +109,11 @@ Case T-0627: a man aged 25–45 with nine prior arrests and a felony charge.
 - The record shows no rearrest within two years, so he is a false positive relative to the label.
 - Prior arrests contribute +0.79 of the +0.92 log-odds above the average case.
 
-He was picked by a rule fixed in advance: the false positive at the median rank. That makes him typical, not cherry-picked. The model treats prior-arrest counts as strong evidence, and prior arrests are themselves records of police contact. This kind of error falls about twice as often on Black defendants.
+He is one illustrative held-out false positive, selected using the rule in the evaluation contract: the LR false positive closest to the median rank of all 92. Prior count was the largest contributor to his score. One case shows how an error can arise; it does not explain the group disparity. The subgroup false-positive rates (13.1% vs 6.6%) are a separate finding from all held-out cases.
 
 **12. Isn't excluding race enough to make the model fair?**
 
-No. The feature-sensitivity check drops sex, then sex and age, and the gap persists at 5.6 and 6.7 points (`tables/feature_sensitivity.csv`). Criminal-history counts carry the group difference. Fairness has to be measured on outcomes; leaving a column out does not establish it.
+No. The feature-sensitivity check drops sex, then sex and age, and the gap persists at 5.6 and 6.7 points (`tables/feature_sensitivity.csv`). That shows these two inputs are not needed for the gap to appear. It does not identify what causes it; we did not test the remaining inputs or the label separately. Fairness has to be measured on outcomes; leaving a column out does not establish it.
 
 **13. Why FPR parity and not calibration or predictive parity?**
 
@@ -128,7 +130,7 @@ We do not claim anything about COMPAS beyond this cohort.
 **15. What would change your recommendation?**
 
 - **Advance LR** if new, independent data gave a gap whose 95% upper bound is ≤ 10 points with similar recall. At today's interval width, that means a point estimate of about 5.8 or below.
-- **Advance LR** if the team had pre-set τ = 0.15.
+- **Advance LR** if the criteria recorded before held-out evaluation had used τ = 0.15.
 - **Advance RF** if it had beaten LR by ≥ 2 points with an interval above zero.
 
 Beyond the contract, real use would also need:

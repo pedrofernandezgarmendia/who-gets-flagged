@@ -10,7 +10,7 @@ It is **not** an AI judge. It does not assess guilt, bail or sentencing, and it 
 **Result (held-out set of 1,852 cases, 20% flagged): HOLD both models.**
 - The random forest captures no more recorded rearrests than logistic regression: 33.0% vs 33.0%. The paired 95% CI for the difference is −1.2 to +1.5 points.
 - Logistic regression flags 13.1% of Black defendants who had no recorded rearrest, compared with 6.6% of white defendants.
-- The 95% interval for that gap, 2.6–10.7 points, crosses the pre-set 10-point tolerance. The fairness check is therefore inconclusive.
+- The 95% interval for that gap, 2.6–10.7 points, crosses the 10-point tolerance recorded before held-out evaluation. The fairness check is therefore inconclusive.
 - Full write-up: [`report/report.md`](report/report.md) and the exported PDF in `report/`.
 
 ## Quick start (clean setup)

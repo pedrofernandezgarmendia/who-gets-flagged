@@ -20,7 +20,7 @@ An algorithmic oversight team must decide whether to **advance a candidate model
 | Primary metric | Recall at 20% flagged | This fits a fixed-capacity review decision: of the people with a recorded rearrest, how many land in the top 20%? 20% is an illustrative capacity, not one supplied by an agency. |
 | Rounding and ties | k = floor(0.2·n + 0.5); ties broken by a fixed random key independent of the outcome | This makes the metric exactly reproducible, which matters for COMPAS's 10-level decile score. |
 | Random reference | Expected recall = k/n | A ranking that carries no information. |
-| Fairness diagnostic | FPR by race at 20% flagged; pre-specified comparison African-American vs Caucasian | These are the two groups with enough held-out support for interval estimates. |
+| Fairness diagnostic | FPR by race at 20% flagged; comparison named in advance: African-American vs Caucasian | These are the two groups with enough held-out support for interval estimates. |
 | Small groups | Rates are reported only if the group has ≥50 held-out negatives and ≥50 positives | Below that, an FPR interval would be too wide to read. These groups are shown with counts only. |
 | Uncertainty | Paired bootstrap over held-out cases, B = 2000 | This captures test-sample variability. It does not capture training variability, which the repeated-split check covers. |
 
@@ -43,14 +43,14 @@ An algorithmic oversight team must decide whether to **advance a candidate model
 
 These are not legal standards. Passing one disparity metric does not make a model fair. Other criteria, such as FNR parity and calibration within groups, can conflict with FPR parity when base rates differ.
 
-## Robustness (pre-specified)
+## Robustness (recorded before held-out evaluation)
 
 - 30 alternative split seeds, with the selected hyperparameters held fixed.
 - Feature sensitivity: drop `sex`; then drop `sex` and `age`.
 
-## Illustrative error case (pre-specified selection rule)
+## Illustrative error case (selection rule recorded before held-out evaluation)
 
-The case is the held-out logistic-regression false positive at 20% whose rank is closest to the median rank of all LR false positives. The rule picks a typical error and avoids cherry-picking an extreme one.
+The case is the held-out logistic-regression false positive at 20% whose rank is closest to the median rank of all LR false positives. The rule fixes the choice in advance, so the case is not chosen for effect. It yields one illustrative case; it is not evidence about how often errors occur or to whom.
 
 ## Team confirmation
 

@@ -73,7 +73,7 @@ All are recorded at or before screening. None is missing in the cohort (`results
 | `c_charge_desc` | 389 free-text charge descriptions. Sparse, and partially redundant with degree. Not used in the main model |
 | `days_b_screening_arrest`, `c_days_from_compas` | Data-linkage fields. Used only for the cohort filter |
 
-**Sex and age** are demographic attributes. We keep them as inputs because they are known at screening and used by comparable tools. A pre-specified sensitivity analysis drops `sex`, then `sex` and `age` [`tables/feature_sensitivity.csv`].
+**Sex and age** are demographic attributes. We keep them as inputs because they are known at screening and used by comparable tools. A sensitivity analysis, recorded in the contract before held-out evaluation, drops `sex`, then `sex` and `age` [`tables/feature_sensitivity.csv`].
 
 **Omitting race does not make a model fair.** Prior-arrest counts, age and the recorded label itself can all carry information related to race, for example through policing intensity. That is why we measure group error rates directly.
 

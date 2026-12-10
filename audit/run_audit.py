@@ -253,6 +253,29 @@ def decide(overall, boot, contract, tau, delta, q=0.20):
     return out
 
 
+def flag_overlap(test, scores, tie, caps, groups):
+    """Are the two candidates flagging the same people? Counts of cases flagged by both / only one."""
+    y, g = test[TARGET].to_numpy(), test[GROUP].to_numpy()
+    rows = []
+    for q in caps:
+        fl = core.flags_at(scores[LR], tie, q)
+        fr = core.flags_at(scores[RF], tie, q)
+        for gv in ["All"] + list(groups):
+            m = np.ones(len(y), bool) if gv == "All" else g == gv
+            rows.append({
+                "capacity": q, "group": gv, "n": int(m.sum()),
+                "lr_flagged": int((fl & m).sum()), "rf_flagged": int((fr & m).sum()),
+                "both_flagged": int((fl & fr & m).sum()),
+                "lr_only": int((fl & ~fr & m).sum()), "rf_only": int((fr & ~fl & m).sum()),
+                "both_flagged_recorded_rearrest": int((fl & fr & m & (y == 1)).sum()),
+                "lr_only_recorded_rearrest": int((fl & ~fr & m & (y == 1)).sum()),
+                "rf_only_recorded_rearrest": int((fr & ~fl & m & (y == 1)).sum()),
+            })
+    df = pd.DataFrame(rows)
+    save_table(df, "flag_overlap")
+    return df
+
+
 def capacity_curve(test, scores, tie, groups):
     y, g = test[TARGET].to_numpy(), test[GROUP].to_numpy()
     rows = []
@@ -586,6 +609,7 @@ def main():
     print("DECISION:", main_dec["decision"])
 
     curve = capacity_curve(test, scores, tie, groups)
+    overlap = flag_overlap(test, scores, tie, caps, groups)
     reps = repeated_splits(cohort, best, contract, groups)
     fsens = feature_sensitivity(train, test, best, contract, tie)
     case = error_case(test, scores, tie, models, train)
@@ -626,6 +650,7 @@ def main():
             "compas_gap_median": reps.compas_fpr_gap20.median(),
             "lr_recall_median": reps.lr_recall20.median(), "rf_recall_median": reps.rf_recall20.median(),
         },
+        "flag_overlap": overlap.to_dict(orient="records"),
         "feature_sensitivity": fsens.to_dict(orient="records"),
         "error_case": case,
         "abstention": {"by_group": ab.to_dict(orient="records"), "summary": ab_s.to_dict(orient="records")},
