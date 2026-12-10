@@ -28,7 +28,8 @@
 | Run | Who | Result as reported |
 |---|---|---|
 | Clean-environment rerun of the earlier package version | Codex (ChatGPT), run by the team | Reported: data checksum OK, tables and figures reproduced exactly, demo controls tested at 10%, 20% and 30%. Claude has no record of this run beyond the team's revision brief. The commit it used was not recorded. |
-| Revision of 2026-12-10 (adds `tables/flag_overlap.csv`) | Claude | Pipeline rerun under the pinned environment: every pre-existing table and figure byte-identical; one new table. Self-test 3 × OK. No fresh-clone run of this revision yet. |
+| Revision of 2026-12-10 (adds `tables/flag_overlap.csv`) | Claude | Pipeline rerun under the pinned environment: every pre-existing table and figure byte-identical; one new table. Self-test 3 × OK. |
+| Fresh clone #3 of commit `c1bf5e5` into a new folder; new `venv` from the pinned `requirements.txt` | Claude | Data checksum OK; **HOLD both**; self-test 3 × OK; report PDF and slides built. All 17 tables and 7 figures byte-identical to the committed ones. `results.json` differed only in `generated_utc`, `runtime_seconds` and one Brier score in the 17th significant digit (0.2115312865126284 vs 0.21153128651262837), which rounds to the same reported value (0.212). Install plus pipeline took about 4 minutes. |
 
 ## Team verification (to be filled in by each member)
 
