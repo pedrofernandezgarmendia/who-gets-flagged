@@ -1,0 +1,16 @@
+# Raw row-level data: contains names/DOB; no redistribution license stated upstream
+data/
+*.db
+# Local environments and caches
+.venv/
+venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+# Secrets / local settings
+.env
+*.key
+.claude/settings.local.json
+# Local build scratch
+report/_build/
+slides/_build/

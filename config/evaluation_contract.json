@@ -1,0 +1,71 @@
+{
+  "contract_version": "1.0",
+  "recorded_on": "2026-12-10",
+  "status": "Analyst-proposed classroom criteria (proposed by the AI assistant, NOT yet confirmed by the team). Recorded before any model was fit or any held-out result was computed.",
+  "data": {
+    "source_file": "compas-scores-two-years.csv",
+    "source_revision": "propublica/compas-analysis@bafff5da3f2e45eca6c2d5055faad269defd135a",
+    "sha256": "c451db85908b2f7fef1d83203bedf6b71ecda0d5af468d82ae62178f91d0cc7d",
+    "cohort_filters": [
+      "-30 <= days_b_screening_arrest <= 30 (rows with missing value excluded)",
+      "is_recid != -1",
+      "c_charge_degree != 'O'",
+      "score_text != 'N/A'"
+    ],
+    "target": "two_year_recid",
+    "features_allowlist": ["age", "sex", "priors_count", "juv_fel_count", "juv_misd_count", "juv_other_count", "c_charge_degree"],
+    "audit_only_columns": ["race"],
+    "benchmark_only_columns": ["decile_score"]
+  },
+  "split": {
+    "method": "single stratified random train/test split on the target (no repeated persons found by name+dob, id is unique)",
+    "test_size": 0.30,
+    "seed": 20261210
+  },
+  "tuning": {
+    "method": "5-fold stratified CV on the training set only; select the grid point with the highest mean CV recall at 20% flagged; ties -> simpler setting (earlier in grid)",
+    "cv_seed": 7,
+    "logistic_regression_grid": {"C": [0.01, 0.1, 1.0, 10.0]},
+    "random_forest_grid": {"max_depth": [4, 6, 8, null], "min_samples_leaf": [5, 20, 50]},
+    "random_forest_fixed": {"n_estimators": 500, "max_features": "sqrt", "random_state": 7}
+  },
+  "flagging": {
+    "capacities": [0.10, 0.20, 0.30],
+    "primary_capacity": 0.20,
+    "k_rule": "k = floor(q * n + 0.5) cases flagged out of n evaluated",
+    "tie_rule": "sort by score descending; ties broken by a tie-break key drawn once per row from numpy default_rng(seed=99) in audit-ID order (independent of the outcome); smaller key ranks first",
+    "random_reference": "uniform random selection of k cases; expected recall = k / n"
+  },
+  "primary_metric": "recall at 20% flagged = (# recorded two-year recidivists among the k flagged) / (# recorded two-year recidivists in the held-out set)",
+  "fairness": {
+    "primary_diagnostic": "false-positive rate (FPR) by race at the primary capacity: flagged among held-out cases with no recorded two-year recidivism",
+    "prespecified_comparison": ["African-American", "Caucasian"],
+    "group_support_rule": "a race group is reported with rates and intervals only if it has >= 50 held-out negatives AND >= 50 held-out positives; other groups are shown with counts only and labelled 'insufficient support'",
+    "also_reported": ["false-negative rate by group", "counts and denominators", "Wilson 95% intervals per group"]
+  },
+  "uncertainty": {
+    "method": "paired nonparametric bootstrap over held-out cases (same resample applied to every model); k recomputed per resample with the same k_rule; models are NOT refit",
+    "n_bootstrap": 2000,
+    "seed": 2024,
+    "interval": "percentile 95%"
+  },
+  "decision_rule": {
+    "qualification": "a candidate qualifies on performance if the lower 95% bound of its recall@20% exceeds the random expected recall by >= 0.10",
+    "fairness_tolerance_tau": 0.10,
+    "fairness_outcome": "PASS if the upper 95% bound of |FPR_African-American - FPR_Caucasian| <= tau; FAIL if the lower 95% bound > tau; otherwise INCONCLUSIVE",
+    "challenger_margin_delta": 0.02,
+    "challenger_rule": "advance the random forest only if (RF - LR recall@20%) >= delta AND the paired 95% interval of that difference is entirely above 0 AND the RF qualifies AND its fairness outcome is PASS",
+    "baseline_rule": "if the challenger does not advance, advance logistic regression only if it qualifies AND its fairness outcome is PASS",
+    "otherwise": "HOLD both candidates for more evidence (an INCONCLUSIVE fairness outcome counts as not passing)",
+    "sensitivity_grid": {"tau": [0.05, 0.10, 0.15], "delta": [0.01, 0.02, 0.05]},
+    "interpretation": "These are illustrative classroom criteria, not legal standards. Passing one disparity metric does not make a model fair. 'Advance' means advance to further independent evaluation only, never to use on real people."
+  },
+  "secondary_metrics": ["precision among flagged at each capacity", "ROC-AUC", "Brier score (LR probability; RF reported as an uncalibrated score)", "calibration by decile", "COMPAS decile_score as a descriptive benchmark on the same held-out cases"],
+  "robustness": {
+    "repeated_splits": "re-run the full split + fit (selected hyperparameters held fixed) for 30 alternative split seeds (1..30); report distribution of RF-LR recall difference and FPR gap at 20%",
+    "feature_sensitivity": "refit both models without 'sex' and, separately, without 'sex' and 'age' (criminal-history + charge degree only); same split and evaluation"
+  },
+  "error_case_rule": "illustrative case = the held-out logistic-regression false positive at 20% flagged whose rank is closest to the median rank of all LR false positives (ties -> lower audit ID)",
+  "abstention_experiment": "optional: defer cases whose rank lies within +/- 5% of n around the 20% cutoff; report deferral rate by group and metrics on retained cases with denominators",
+  "prior_exposure_disclosure": "Before recording this contract the analyst had viewed full-cohort descriptive statistics only (row count 6172, overall prevalence 0.455, race counts and race-level prevalence, missingness). No model had been fit and no held-out metric had been computed."
+}

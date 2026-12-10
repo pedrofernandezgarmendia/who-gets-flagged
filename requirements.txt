@@ -1,0 +1,11 @@
+# Python 3.11. Pinned versions used for the verified run (see docs/REPRODUCIBILITY_LOG.md)
+numpy==2.4.3
+pandas==2.2.2
+scikit-learn==1.8.0
+scipy==1.17.1
+matplotlib==3.10.8
+joblib==1.6.0
+threadpoolctl==3.8.0
+# Only needed to rebuild the report/slides (not needed for the audit or demo)
+markdown-it-py==4.2.0
+python-pptx==1.0.2
