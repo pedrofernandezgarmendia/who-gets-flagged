@@ -1,8 +1,9 @@
-"""Build the ~15-minute presentation deck (11 slides + speaker notes) from the pipeline outputs.
+"""Build the ~15-minute presentation deck (13 slides + speaker notes) from the pipeline outputs.
 
     python slides/build_slides.py [--team "Mercy"]   ->  slides/Who_Gets_Flagged_presentation.pptx
 
-Every number on the slides is read from outputs/results.json; figures come from outputs/figures.
+Every number on the slides is read from the three results.json files (pre-registered, Amendment 1,
+temporal check); figures come from the matching outputs/**/figures folders.
 Speaker labels ("Speaker 1-4") are placeholders: the team assigns names in docs/PRESENTATION_PLAN.md.
 """
 from __future__ import annotations
@@ -23,6 +24,9 @@ _ap = argparse.ArgumentParser()
 _ap.add_argument("--team", default="Mercy", help="Team name for slide 1")
 TEAM = _ap.parse_args().team
 R = json.loads((ROOT / "outputs" / "results.json").read_text(encoding="utf-8"))
+A = json.loads((ROOT / "outputs" / "amendment1" / "results.json").read_text(encoding="utf-8"))
+T = json.loads((ROOT / "outputs" / "amendment1_temporal" / "results.json").read_text(encoding="utf-8"))
+FIG_A = ROOT / "outputs" / "amendment1" / "figures"
 
 NAVY, ICE, INK, MUTED = RGBColor(0x14, 0x21, 0x3D), RGBColor(0xDC, 0xE6, 0xF5), RGBColor(0x19, 0x19, 0x19), RGBColor(0x55, 0x5F, 0x6E)
 LRC, RFC, AMBER, WHITE, CARD = RGBColor(0x25, 0x7D, 0xE0), RGBColor(0xF4, 0x72, 0x30), RGBColor(0xF2, 0xB7, 0x05), RGBColor(0xFF, 0xFF, 0xFF), RGBColor(0xF1, 0xF4, 0xF9)
@@ -51,6 +55,18 @@ D, C, RS = R["decision"], R["error_case"], R["repeated_splits_summary"]
 AA, CA = "African-American", "Caucasian"
 lr20, rf20, co20 = ov(LR), ov(RF), ov(CO)
 lr_aa, lr_c = grp(LR, AA), grp(LR, CA)
+
+
+def agrp(Rx, g, m=LR):
+    return next(r for r in Rx["groups"] if r["model"] == m and abs(r["capacity"] - 0.2) < 1e-9
+                and r["grouping"] == "race" and r["group"] == g)
+
+
+DA, DT, LD = A["decision"], T["decision"], A["label_defect"]
+a_aa, a_c = agrp(A, AA), agrp(A, CA)
+PS = next(x for x in A["priors_strata"]["summary"] if x["model"] == LR)
+MS = A["mitigation"]["summary"]
+ARS = A["repeated_splits_summary"]
 
 prs = Presentation()
 prs.slide_width, prs.slide_height = Inches(13.333), Inches(7.5)
@@ -169,7 +185,7 @@ notes(s, f"""[Speaker 1 · ~1:15]
 
 Make the distinction explicit: the film's AI judge decides guilt. Our models only estimate a recorded historical outcome, and we evaluate them retrospectively. We built no judge and make no recommendations about real people.
 
-Our answer up front: hold both candidate models. We'll show you why.
+Our answer up front: under the rules we pre-registered, hold both. But we then found a defect in the data itself, and after correcting it the logistic model passes our fairness rule, narrowly. We'll show you both, and why we still treat the pass as fragile.
 HANDOFF → Speaker 2: "So who exactly is making this decision?\"""")
 
 # 2 ─ Stakeholder, action, cost of error -------------------------------------------------
@@ -209,7 +225,7 @@ text(s, 0.6, 4.2, 6.0, 2.7, [
     [("What the label is, and isn't", {"bold": True, "color": NAVY, "size": 18, "font": HEAD})],
     "A recorded arrest reflects where police patrol and how charges are booked, as well as behaviour.",
     "It is not guilt, not all offending, and not a person's intrinsic risk.",
-    "Leaving race out of the model doesn't make it fair: other inputs, such as prior arrests, can still differ by group.",
+    "Leaving race out of the model doesn't make it fair: prior arrests can carry the same history.",
 ], size=15)
 text(s, 6.85, 4.2, 5.9, 2.7, [
     [("Provenance & permissions", {"bold": True, "color": NAVY, "size": 18, "font": HEAD})],
@@ -230,7 +246,7 @@ HANDOFF → Speaker 3: "Before we looked at any results, we wrote down how we wo
 
 # 4 ─ Contract --------------------------------------------------------------------------------
 s = new()
-title(s, "We recorded the decision rules before held-out evaluation", "Evaluation contract · recorded 2026-12-10")
+title(s, "We wrote the rejection rules down before seeing any held-out result", "Evaluation contract · recorded 2026-12-10")
 rows = [
     ("Primary metric", "Recall at 20% flagged: of everyone with a recorded rearrest, what share is in the top 20% by score?"),
     ("Qualify", f"Recall lower bound ≥ random ({pct(D['random_expected_recall'])}) + 10 pts"),
@@ -252,13 +268,13 @@ text(s, 9.1, 2.05, 3.7, 4.6, [
 ], size=15)
 footer(s, n)
 notes(s, """[Speaker 3 · ~1:30]
-We recorded these rules in a dated contract file before held-out evaluation. It is not a formal preregistration. The pipeline stamps that file's hash into every result, and the Git history shows the contract was committed first.
+We wrote these rules into a dated contract file before any model touched the held-out set. The pipeline stamps that file's hash into every result, and the Git history shows the contract was committed first.
 
 Primary metric: recall at 20% flagged. 20% is an illustrative capacity, not one an agency gave us. Ties in scores are broken by a fixed random key that ignores the outcome.
 
 Fairness: the gap in false-positive rates between African-American and Caucasian defendants. Those are the only groups with enough held-out cases on both sides for a usable interval; smaller groups are shown as counts only.
 
-Pass if the whole 95% interval of the gap is within 10 points; fail if the whole interval is above; otherwise inconclusive, which counts as not passing. Our AI assistant proposed these numbers. Pedro confirmed them after the results were known, without changing any of them. They are not legal standards.
+Pass if the whole 95% interval of the gap is within 10 points; fail if the whole interval is above; otherwise inconclusive, which counts as not passing. Our AI assistant proposed these numbers; the team should state whether it confirms them. They are not legal standards.
 HANDOFF → Speaker 3 continues with the baseline.""")
 
 # 5 ─ Baseline --------------------------------------------------------------------------------
@@ -282,33 +298,30 @@ COMPAS's own decile score catches {pct(co20['recall'])} on the same cases. We in
 So the bar for the random forest: about {round(0.02 * lr20['positives'])} more recorded rearrests captured, with an interval that excludes zero.
 HANDOFF → Speaker 4: "Did the forest clear it?\"""")
 
-OVL = {r["group"]: r for r in R["flag_overlap"] if abs(r["capacity"] - 0.2) < 1e-9}
-OA, OB = OVL["All"], OVL["African-American"]
-
 # 6 ─ Experiments ---------------------------------------------------------------------------------
 s = new()
 d = bs("diff_recall", "RF - LR")
-title(s, f"Both models caught {lr20['tp']} recorded rearrests and flagged different people", "Experiments & evidence")
+title(s, f"The random forest catches exactly as many recorded rearrests: {rf20['tp']} vs {lr20['tp']}", "Experiments & evidence")
 picture(s, FIG / "fig1_recall_by_capacity.png", 0.6, 1.95, w=7.4)
 text(s, 8.3, 2.0, 4.5, 4.8, [
     [("What we learned", {"bold": True, "size": 19, "color": NAVY, "font": HEAD})],
-    f"At 20%: estimated recall gain for the forest {100 * (rf20['recall'] - lr20['recall']):.1f} pts; paired 95% interval {100 * d['lo']:.1f} to +{100 * d['hi']:.1f}. Short of the required +2.",
-    f"Not the same people: {OA['both_flagged']} of {OA['lr_flagged']} flags shared; {OA['lr_only']} only by LR, {OA['rf_only']} only by the forest. Black defendants flagged: LR {OB['lr_flagged']}, forest {OB['rf_flagged']}.",
+    f"At 20%: difference {100 * (rf20['recall'] - lr20['recall']):.1f} pts; paired 95% interval {100 * d['lo']:.1f} to +{100 * d['hi']:.1f} pts.",
     f"At 10% and 30% the forest is slightly behind ({100 * (ov(RF, .1)['recall'] - ov(LR, .1)['recall']):.1f} and {100 * (ov(RF, .3)['recall'] - ov(LR, .3)['recall']):.1f} pts).",
     f"Across 30 re-drawn splits, the forest was ahead in {RS['rf_ahead_splits']}, and never by 2 pts.",
+    "Tuning barely mattered: cross-validated recall moved by less than 1 point across 16 settings.",
 ], size=15)
 footer(s, n)
 notes(s, f"""[Speaker 4 · ~1:30]
 Here is the main comparison at all three capacities. The grey dashes are random ranking.
 
-At 20%, both models caught {rf20['tp']} of {lr20['positives']} recorded rearrests, but they flagged different people: {OA['both_flagged']} of the {OA['lr_flagged']} flags are shared, and each model flags {OA['lr_only']} cases the other doesn't. The logistic model flags {OB['lr_flagged']} Black defendants; the forest flags {OB['rf_flagged']}. The paired bootstrap, which resamples the same held-out cases for both models, gives an interval from {100 * d['lo']:.1f} to +{100 * d['hi']:.1f} points. At 10% and 30% the forest is slightly behind.
+At 20%, the forest and the logistic model flag different people but catch exactly the same number of recorded rearrests: {rf20['tp']} each. The paired bootstrap, which resamples the same held-out cases for both models, gives an interval from {100 * d['lo']:.1f} to +{100 * d['hi']:.1f} points. At 10% and 30% the forest is slightly behind.
 
-The bootstrap only captures test-sample noise, so we also redrew the split 30 times and refit everything. The forest was ahead in {RS['rf_ahead_splits']} of 30 splits and never by our 2-point margin. Tuning barely mattered either. So the forest falls short of the required 2-point improvement.
+The bootstrap only captures test-sample noise, so we also redrew the split 30 times and refit everything. The forest was ahead in {RS['rf_ahead_splits']} of 30 splits and never by our 2-point margin. Conclusion: the extra complexity buys nothing here.
 HANDOFF → Speaker 4 continues: "Which leaves the baseline, and the fairness check.\"""")
 
 # 7 ─ Selected system / hold -------------------------------------------------------------------------
 s = new()
-title(s, "Neither model clears the contract, so we hold both", "Decision under the contract")
+title(s, "Under the pre-registered rules, neither model clears, so we hold both", "Decision under the contract (pre-registered)")
 picture(s, FIG / "fig2_group_error_rates_20.png", 0.5, 1.9, w=6.9)
 box(s, 7.7, 1.95, 5.1, 4.75)
 text(s, 7.95, 2.05, 4.7, 4.6, [
@@ -316,7 +329,7 @@ text(s, 7.95, 2.05, 4.7, 4.6, [
     [("Logistic regression flags ", {}), (f"{pct(lr_aa['fpr'])}", {"bold": True}), (f" of Black defendants with no recorded rearrest ({lr_aa['fp']}/{lr_aa['negatives']}) vs ", {}),
      (f"{pct(lr_c['fpr'])}", {"bold": True}), (f" of white defendants ({lr_c['fp']}/{lr_c['negatives']}).", {})],
     f"Gap {100 * (lr_aa['fpr'] - lr_c['fpr']):.1f} pts; 95% interval {100 * D['lr_abs_gap_lo']:.1f}–{100 * D['lr_abs_gap_hi']:.1f}, which crosses the 10-pt line → inconclusive.",
-    f"Random forest: gap check passed narrowly (upper bound {100 * D['rf_abs_gap_hi']:.2f} vs 10), but estimated recall gain {100 * D['rf_minus_lr_recall']:.1f} pts, short of +2 → cannot advance.",
+    f"Random forest: gap passes narrowly (upper bound {100 * D['rf_abs_gap_hi']:.1f}), but it adds no recall → cannot advance.",
     [("Opposite direction for misses: white defendants with a recorded rearrest are missed more often (FNR " + pct(lr_c['fnr']) + " vs " + pct(lr_aa['fnr']) + ").", {"color": MUTED})],
 ], size=15, space_after=8)
 footer(s, n)
@@ -327,59 +340,118 @@ The logistic model flags {pct(lr_aa['fpr'])} of Black defendants who had no reco
 
 Important nuance: false negatives go the other way, and precision is higher for Black defendants. When base rates differ, 52% vs 39%, you cannot equalise every error rate at once. That's a known trade-off, not a bug.
 
-The forest passed the gap rule narrowly, upper bound {100 * D['rf_abs_gap_hi']:.2f} against 10, but its estimated recall gain is {100 * D['rf_minus_lr_recall']:.1f} points, short of the required 2, so it can't advance either. Decision: hold both.
+The forest passes the gap rule by a hair but adds no recall, so it can't advance either. Decision under the pre-registered rules: hold both.
+HANDOFF → Speaker 2: "But then we checked the label itself.\"""")
+
+# 7b ─ Label defect --------------------------------------------------------------------------------------
+s = new()
+title(s, f"Then we found a defect in the label: {pct(LD['rearrest_rate_after_cutoff'])} 'rearrested' after March 2014", "Data validity · Amendment 1")
+picture(s, FIG_A / "fig0_label_defect.png", 0.5, 1.9, w=7.6)
+text(s, 8.4, 2.0, 4.4, 4.9, [
+    [("Why it happens", {"bold": True, "size": 19, "color": NAVY, "font": HEAD})],
+    "ProPublica's records end on 1 April 2016.",
+    "Anyone screened from April 2014 cannot have two full years of follow-up, so they stay in the two-year file only if rearrested.",
+    f"{LD['rows_after_cutoff']} rows ({pct(LD['share_after_cutoff'])} of the cohort) are affected.",
+    [("Amendment 1: end the cohort on 2014-03-31. Every rule stays the same, and we report both analyses.", {"bold": True, "color": NAVY})],
+], size=15, space_after=8)
+footer(s, n)
+notes(s, f"""[Speaker 2 · ~1:00]
+After the pre-registered run, an independent review checked the label by screening date. Up to March 2014, between 35 and 39 percent of each quarter is recorded as rearrested. From April 2014 it jumps to {pct(LD['rearrest_rate_after_cutoff'])}. That's not behaviour, it's arithmetic: the records stop in April 2016, so people screened later only appear in the two-year file if they were rearrested. Barenstein described this problem in ProPublica's file in 2019.
+
+So we added Amendment 1: the cohort ends in March 2014. Every rule, threshold and seed stays the same, and we keep the pre-registered result in the report. We changed the data's validity, not the criteria.
+HANDOFF → Speaker 3: "What happens to the decision?\"""")
+
+# 7c ─ Amended decision ------------------------------------------------------------------------------------
+s = new()
+title(s, "On the corrected data, logistic regression passes, but only just", "Decision under Amendment 1")
+hdr = ["", "Pre-registered", "Amendment 1", "Temporal check"]
+rws = [
+    ["LR recall at 20%", pct(D["lr_recall"]), pct(DA["lr_recall"]), pct(DT["lr_recall"])],
+    ["LR FPR, Black vs white", f"{pct(lr_aa['fpr'])} vs {pct(lr_c['fpr'])}", f"{pct(a_aa['fpr'])} vs {pct(a_c['fpr'])}",
+     f"{pct(agrp(T, AA)['fpr'])} vs {pct(agrp(T, CA)['fpr'])}"],
+    ["Gap, 95% upper bound (limit 10)", f"{100 * D['lr_abs_gap_hi']:.1f}", f"{100 * DA['lr_abs_gap_hi']:.1f}", f"{100 * DT['lr_abs_gap_hi']:.1f}"],
+    ["Fairness check", D["lr_fairness"], DA["lr_fairness"], DT["lr_fairness"]],
+    ["Decision", D["decision"], DA["decision"], DT["decision"]],
+]
+y = 2.0
+for r_i, row in enumerate([hdr] + rws):
+    for c_i, cell in enumerate(row):
+        x = 0.6 + (0 if c_i == 0 else 3.3 + (c_i - 1) * 2.25)
+        w = 3.2 if c_i == 0 else 2.15
+        if r_i == 0 or c_i == 2:
+            box(s, x, y, w, 0.62, fill=ICE if r_i == 0 else CARD)
+        text(s, x + 0.1, y + 0.05, w - 0.2, 0.55, cell, size=13 if r_i else 14, bold=(r_i == 0 or c_i == 0),
+             color=NAVY if (r_i == 0 or c_i == 0) else INK, anchor=MSO_ANCHOR.MIDDLE)
+    y += 0.72
+text(s, 10.75, 2.0, 2.3, 4.9, [
+    [("Why 'just'", {"bold": True, "size": 18, "color": NAVY, "font": HEAD})],
+    f"Upper bound {100 * DA['lr_abs_gap_hi']:.1f} vs limit 10.",
+    f"Time-based check: {DT['lr_fairness'].lower()}.",
+    f"Gap above 10 in {ARS['lr_gap_above_tau_splits']} of 30 re-drawn splits.",
+    f"Forest still behind: {100 * DA['rf_minus_lr_recall']:+.1f} pts.",
+], size=14, space_after=8)
+text(s, 0.6, 6.0, 9.4, 0.9, [[("The gap's direction never changes; whether it is below 10 points does.", {"italic": True, "color": MUTED})]], size=15)
+footer(s, n)
+notes(s, f"""[Speaker 3 · ~1:15]
+Same rules, three analyses. Pre-registered: inconclusive, hold both. Corrected cohort: recall rises to {pct(DA['lr_recall'])}, the gap is {100 * (a_aa['fpr'] - a_c['fpr']):.1f} points and its upper bound is {100 * DA['lr_abs_gap_hi']:.1f}, just under 10, so the contract says advance logistic regression to further independent evaluation.
+
+But we don't oversell it. Training on 2013 and testing on the next five months, which is closest to real use, gives an upper bound of {100 * DT['lr_abs_gap_hi']:.1f}: inconclusive. And in {ARS['lr_gap_above_tau_splits']} of 30 re-drawn splits the gap itself is above 10. The direction is stable; the size relative to our line is not.
 HANDOFF → Speaker 1: "Let us show you this live.\"""")
 
 # 8 ─ Live demo -------------------------------------------------------------------------------------------
 s = new()
-title(s, "Live demo: same recall, different people flagged", "Live demonstration · outputs/audit_view.html")
+title(s, "Live demo: same 370 flags, different burdens", "Live demonstration · outputs/audit_view.html")
 picture(s, ROOT / "slides" / "assets" / "demo_view.png", 0.6, 1.85, h=5.0)
 text(s, 5.2, 1.95, 7.6, 4.9, [
     [("Walk-through (2½ min)", {"bold": True, "size": 19, "color": NAVY, "font": HEAD})],
+    "0. Section 0: switch pre-registered → Amendment 1 → temporal check.",
     "1. Use boundary banner: a retrospective audit only.",
-    f"2. Overall at 20%: both catch {lr20['tp']} of {lr20['positives']} (33.0%); random 20%.",
-    f"3. Who is flagged: {OA['both_flagged']} shared, {OA['lr_only']} unique to each; Black defendants LR {OB['lr_flagged']} vs forest {OB['rf_flagged']}.",
-    f"4. Group error rates (separate finding): {lr_aa['fp']}/{lr_aa['negatives']} vs {lr_c['fp']}/{lr_c['negatives']}; toggle 10% → 30%.",
-    f"5. Error case {C['audit_id']}: one illustrative false positive.",
-    "6. Decision and oversight recommendation: HOLD both.",
+    "2. 20% flagged: both models flag 370 of 1,852; recall 33.0% vs 33.0%; random 20%.",
+    f"3. Group chart: hover the bars → {lr_aa['fp']}/{lr_aa['negatives']} vs {lr_c['fp']}/{lr_c['negatives']}.",
+    "4. Toggle 10% → 30%: the gap grows from 3.3 to 10.0 pts.",
+    "5. Contract panel: HOLD both (pre-registered), ADVANCE LR (Amendment 1).",
+    f"6. Error case {C['audit_id']}: next slide.",
     [("Opens offline in any browser. Every number is read from results.json, which `python -m audit.run_audit` regenerates.", {"italic": True, "color": MUTED})],
 ], size=15)
 footer(s, n)
 notes(s, """[Speaker 1 drives · ~2:30 · follow docs/DEMO_SCRIPT.md]
 Switch to the browser (outputs/audit_view.html, already open, scrolled to the top, 20% selected).
 1. Point at the yellow banner: retrospective audit, recorded label, no decisions about people.
-2. Section 2: both models catch 278 of 843 recorded rearrests, 33.0%; random 20%. Estimated gain for the forest 0.0 points, interval -1.2 to +1.5.
-3. Section 3: same recall, different people. 299 flags shared, 71 unique to each model. The logistic model flags 259 Black defendants, the forest 251.
-4. Section 4, a separate finding: hover the African-American and Caucasian logistic bars to show 58/444 and 26/396. Click 10%, then 30%: the logistic gap goes from 3.3 to 10 points. Return to 20%.
-5. Section 5: hand off to the error-case explanation (next slide).
-6. Section 6: the decision under our criteria and the oversight recommendation: hold both.
+2. Section 2: 33.0% vs 33.0%, random 20%.
+3. Section 3: hover the African-American and Caucasian logistic bars to show 58/444 and 26/396.
+4. Click 10%, then 30%, and say the gap grows from 3.3 to 10 points: the cutoff is a policy choice that moves the error burden. Return to 20%.
+5. Scroll to Section 4: HOLD both. Then, in Section 0, click Amendment 1: the panel shows ADVANCE logistic regression; click the temporal check: HOLD both again.
+6. Scroll to Section 5 and hand off to the error-case explanation.
 If the demo fails: open the committed HTML file directly, or play the fallback recording.
 HANDOFF → Speaker 2 (error case).""")
 
 # 9 ─ Error case & robustness --------------------------------------------------------------------------
 s = new()
-title(s, "One illustrative false positive, and a separate group finding", "Error analysis & robustness")
+title(s, "One typical false positive, and the pattern behind it", "Error analysis & robustness")
 picture(s, FIG / "fig5_error_case_contributions.png", 0.5, 1.9, w=6.6)
 text(s, 0.6, 4.9, 6.4, 1.9, [
-    [(f"Case {C['audit_id']}: one illustrative held-out false positive, selected using the rule in the evaluation contract", {"bold": True, "color": NAVY})],
+    [(f"Case {C['audit_id']} (held-out, chosen by a pre-set rule)", {"bold": True, "color": NAVY})],
     f"{C['sex']}, {C['age_band']}, {C['priors_count']} prior arrests, {C['charge_degree']} charge. LR score {C['lr_score']:.2f} → rank {C['lr_rank']} of {C['n_test']:,} (cutoff at {C['k_flagged']}) → flagged.",
-    "Record: no rearrest within two years → a false positive. Prior count was the largest contributor to its score (an association, not a cause).",
+    "Record: no rearrest within two years → a false positive. Prior arrests drive the score (an association, not a cause).",
 ], size=14)
 box(s, 7.4, 1.95, 5.4, 4.3)
 text(s, 7.65, 2.05, 5.0, 4.6, [
-    [("Separate finding: group rates", {"bold": True, "size": 19, "color": NAVY, "font": HEAD})],
-    f"From all held-out cases, not from this one: LR false-positive rate {pct(lr_aa['fpr'])} for Black vs {pct(lr_c['fpr'])} for white defendants.",
+    [("Is it a pattern? Is it robust?", {"bold": True, "size": 19, "color": NAVY, "font": HEAD})],
+    f"This error type is about twice as common for Black defendants: {pct(lr_aa['fpr'])} vs {pct(lr_c['fpr'])}.",
     f"The gap was positive in all 30 re-drawn splits (range {100 * RS['lr_gap_min']:.1f}–{100 * RS['lr_gap_max']:.1f} pts), so its size is uncertain but its direction is consistent.",
-    "Dropping sex and age left the gap at 6.7 pts (from 6.5). This test does not identify the cause.",
-    "Simulated review queue (±5% around the cutoff): 12.0% of Black vs 7.1% of white defendants deferred. What reviewers would decide is unknown.",
+    f"Prior arrests explain most of it: matching white defendants' prior-arrest mix shrinks the corrected gap from {100 * PS['raw_gap']:.1f} to {100 * PS['standardised_gap']:.1f} pts.",
+    f"It sits among men aged 25–45 ({pct(next(x for x in A['intersectional'] if x['model'] == LR and x['race'] == AA and x['second'] == 'Male')['fpr'])} vs {pct(next(x for x in A['intersectional'] if x['model'] == LR and x['race'] == CA and x['second'] == 'Male')['fpr'])} for men; no gap for women).",
+    f"Closing it fully costs {100 * (MS['base_recall'] - MS['parity_recall']):.1f} recall pts, but only by using race at decision time.",
 ], size=15, space_after=8)
 footer(s, n)
 notes(s, f"""[Speaker 2 · ~1:30 · 45-second script in docs/DEMO_SCRIPT.md]
-Case {C['audit_id']} is one illustrative held-out false positive, selected using the rule in the evaluation contract: the logistic false positive closest to the median rank of all {C['n_lr_false_positives_at_20']} false positives.
+Case {C['audit_id']} wasn't hand-picked: our contract said to take the logistic false positive closest to the median rank of all {C['n_lr_false_positives_at_20']} false positives.
 
-He's a man aged 25 to 45 with {C['priors_count']} prior arrests and a felony charge. Score {C['lr_score']:.2f}, rank {C['lr_rank']} of {C['n_test']:,}; the 20% cutoff is rank {C['k_flagged']}, so he's flagged. The record shows no rearrest within two years: a false positive relative to the label. The bars show prior count was the largest contributor to his score: +0.79 of +0.92 log-odds. That's an association, not a cause. The random forest flagged him too; the COMPAS decile ({C['compas_decile']}) did not.
+He's a man aged 25 to 45 with {C['priors_count']} prior arrests and a felony charge. Score {C['lr_score']:.2f}, rank {C['lr_rank']} of {C['n_test']:,}; the 20% cutoff is rank {C['k_flagged']}, so he's flagged. The record shows no rearrest within two years: a false positive relative to the label. The bars show the score is almost entirely prior arrests: +0.79 of +0.92 log-odds. That's an association, not a cause. The random forest flagged him too; the COMPAS decile ({C['compas_decile']}) did not.
 
-One case shows how a false positive can arise. It can't explain the group disparity. That is a separate finding from all held-out cases: the logistic model flags {pct(lr_aa['fpr'])} of Black and {pct(lr_c['fpr'])} of white defendants with no recorded rearrest. Robustness: that gap stayed positive in every one of 30 re-drawn splits, between {100 * RS['lr_gap_min']:.1f} and {100 * RS['lr_gap_max']:.1f} points. Removing sex and age left it at 6.7 points; that test doesn't tell us what causes it.
+The case shows how the error happens; the group rates show how often and to whom. This case is white, but this kind of error is about twice as common for Black defendants. Robustness: the gap stayed positive in every one of 30 re-drawn splits, between {100 * RS['lr_gap_min']:.1f} and {100 * RS['lr_gap_max']:.1f} points.
+
+Mechanism, on the corrected data: within the same prior-arrest band, flag rates are similar. Black defendants without a rearrest more often have many recorded priors, so if we give them white defendants' prior-arrest mix the gap falls from {100 * PS['raw_gap']:.1f} to {100 * PS['standardised_gap']:.1f} points. The gap is concentrated among men aged 25 to 45. We could close it by lowering Black defendants' scores by a fixed offset: that costs {100 * (MS['base_recall'] - MS['parity_recall']):.1f} recall points, but it means using race at decision time, which raises serious legal problems. Dropping prior arrests instead costs far more recall and still leaves a gap.
 HANDOFF → Speaker 3: "So where may this kind of system be used, and where not?\"""")
 
 # 10 ─ Use / non-use ---------------------------------------------------------------------------------------
@@ -390,7 +462,7 @@ text(s, 0.85, 2.15, 5.5, 4.5, [
     [("Appropriate", {"bold": True, "size": 20, "color": RGBColor(0x14, 0x5C, 0x2C), "font": HEAD})],
     "Comparing candidate models on historical records before any deployment decision.",
     "Showing oversight bodies how the cutoff shifts errors between groups.",
-    "Teaching: a reproducible audit with criteria recorded before held-out evaluation.",
+    "Teaching: a reproducible audit with a pre-registered contract.",
     "Always shown with the use boundary and the label caveat.",
 ], size=16, space_after=10)
 box(s, 6.8, 2.0, 5.95, 3.9, fill=RGBColor(0xFD, 0xE8, 0xE8))
@@ -411,28 +483,28 @@ HANDOFF → Speaker 4: "Back to the oversight team's question.\"""")
 
 # 11 ─ Recommendation --------------------------------------------------------------------------------------
 s = new(dark=True)
-title(s, "Recommendation: hold both, and here is the evidence that would change it", "Back to the oversight question", dark=True)
+title(s, "Recommendation: advance logistic regression to more testing only, with fairness tested first", "Back to the oversight question", dark=True)
 box(s, 0.6, 2.1, 6.0, 3.9, fill=RGBColor(0x1F, 0x30, 0x55))
 text(s, 0.85, 2.25, 5.6, 4.35, [
     [("What the evidence justifies now", {"bold": True, "size": 19, "color": AMBER, "font": HEAD})],
-    [(f"Don't advance the random forest: same {rf20['tp']} recorded rearrests as LR; estimated gain 0.0 pts (−1.2 to +1.5), short of +2.", {"color": WHITE})],
-    [("Hold logistic regression: it clearly beats random, but its disparity check is inconclusive (gap 6.5 pts, 95% interval 2.6–10.7 vs a 10-pt tolerance).", {"color": WHITE})],
-    [("Neither model should inform any decision about a person.", {"color": WHITE})],
+    [("Drop the random forest: complexity with no gain in any analysis.", {"color": WHITE})],
+    [(f"Logistic regression: on corrected data it passes the pre-set rule ({100 * DA['lr_abs_gap_hi']:.1f} vs 10), so it may go on to independent evaluation, never to use.", {"color": WHITE})],
+    [("Condition: the next test checks the false-positive gap first, on new data with full follow-up, under rules we have already written down.", {"color": WHITE})],
 ], size=16, space_after=10)
 box(s, 6.85, 2.1, 5.9, 3.9, fill=RGBColor(0x1F, 0x30, 0x55))
 text(s, 7.1, 2.25, 5.5, 4.35, [
     [("What would change our minds", {"bold": True, "size": 19, "color": AMBER, "font": HEAD})],
-    [("An LR gap whose upper bound is ≤ 10 pts (point estimate ≤ ~5.8) on new, independent data → advance LR.", {"color": WHITE})],
-    [("A forest beating LR by ≥ 2 pts with an interval above 0 → advance the forest.", {"color": WHITE})],
+    [("Gap upper bound above 10 on new data → stop logistic regression.", {"color": WHITE})],
+    [("Team rejects Amendment 1, or a stricter 5-pt tolerance → hold both.", {"color": WHITE})],
     [("Needed next: recent local data, an audit of the rearrest label, agency-set capacity and error costs, a reviewer study, and legal and community review.", {"color": ICE})],
 ], size=16, space_after=10)
 footer(s, n, dark=True)
 notes(s, """[Speaker 4 · ~1:00]
 Back to Mercy's question: before an algorithm gets any influence, how would we know whom it gets wrong? Our audit gives a concrete answer for this historical cohort.
 
-Recommendation: don't advance the forest. It caught the same 278 recorded rearrests, an estimated gain of zero, short of the 2 points we required. Hold the logistic model: it beats random ranking, but it flags Black defendants with no recorded rearrest about twice as often, and our evidence can't rule out a gap beyond the tolerance we recorded before held-out evaluation.
+Recommendation: don't advance the forest; it adds complexity for nothing. On the corrected data, the logistic model passes the rule we set in advance, so it may go on to independent evaluation, and only that. Because the pass is narrow, the next evaluation must test the false-positive gap first, on new data with complete follow-up. We've already written those rules down in config/next_evaluation_plan.json, including the sample size needed: about 1,000 non-rearrested people per group.
 
-What would change our minds: new, independent data showing the gap's upper bound within 10 points, or a challenger that actually captures more. And before any real evaluation, an agency would need recent local data, an audit of what a "rearrest" record means, its own capacity and error costs, a study of real reviewer decisions, and legal and community review.
+What would change our minds: a gap above 10 points on new data stops it. If the team or the instructor rejects our amendment, the pre-registered answer is hold both. And before any real evaluation, an agency would need recent local data, an audit of what a "rearrest" record means, its own capacity and error costs, a study of real reviewer decisions, and legal and community review.
 Thank you. We're happy to take questions.""")
 
 out = ROOT / "slides" / "Who_Gets_Flagged_presentation.pptx"

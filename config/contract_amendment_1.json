@@ -1,0 +1,16 @@
+{
+  "amendment_version": "1",
+  "amends_contract_version": "1.0",
+  "recorded_on": "2026-12-10",
+  "status": "POST-RESULTS data-validity amendment. Proposed by the AI assistant after the pre-registered results were seen; NOT yet confirmed by the team. The original contract (config/evaluation_contract.json) is unchanged and its analysis is still reported first.",
+  "what_changes": "The cohort only. Screenings after 2014-03-31 are removed. Every metric, capacity, tolerance (tau), margin (delta), qualification rule, tie rule, seed, tuning grid and group-support rule is unchanged.",
+  "reason": "The source file was linked to criminal records only through 2016-04-01 (ProPublica methodology). A screening on or after 2014-04-01 therefore cannot have a complete two-year follow-up. In the two-year file, such people appear only if they were rearrested, so the label is close to 1 for all of them: recorded rearrest rate 98.9-100% per quarter from 2014 Q2, against 35-39% per quarter before (outputs/amendment1/tables/label_rate_by_quarter.csv). This is a selection artifact in the label, not a property of the people. It is described in the literature as a data-processing problem in ProPublica's two-year file (Barenstein, 'ProPublica's COMPAS Data Revisited', arXiv:1906.04711, 2019).",
+  "why_this_cutoff": "The cutoff follows from the documented end of follow-up (2016-04-01 minus two years), not from model results.",
+  "cohort_screening_max": "2014-03-31",
+  "analyses": {
+    "amendment1": "Same pipeline and same stratified 70/30 random split rule (seed 20261210) on the amended cohort. Same decision rule.",
+    "amendment1_temporal": "Robustness: train on screenings before 2013-11-01, test on screenings 2013-11-01 to 2014-03-31 (about 70/30 by time). Hyperparameters re-selected by 5-fold CV on the earlier period only. Same decision rule, reported as a robustness check, not as a second primary test."
+  },
+  "temporal_cut": "2013-11-01",
+  "interpretation": "Because this amendment was made after the pre-registered results were seen, both results are reported side by side. The amendment changes data validity, not the criteria; the criteria were not tuned to reach a different decision."
+}

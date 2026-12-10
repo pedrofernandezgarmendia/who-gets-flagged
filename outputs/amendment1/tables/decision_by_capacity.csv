@@ -1,0 +1,4 @@
+tau,delta,capacity,random_expected_recall,lr_recall,lr_recall_lo,lr_recall_hi,lr_qualifies,lr_abs_gap_lo,lr_abs_gap_hi,lr_fairness,rf_recall,rf_recall_lo,rf_recall_hi,rf_qualifies,rf_abs_gap_lo,rf_abs_gap_hi,rf_fairness,rf_minus_lr_recall,diff_lo,diff_hi,rf_margin_met,decision
+0.1000,0.0200,0.1000,0.1000,0.2065,0.1858,0.2247,False,0.0000,0.0535,PASS,0.2048,0.1844,0.2243,False,0.0178,0.0691,PASS,-0.0017,-0.0213,0.0196,False,HOLD both
+0.1000,0.0200,0.2000,0.2000,0.3873,0.3644,0.4176,True,0.0172,0.0936,PASS,0.3718,0.3446,0.3986,True,0.0159,0.0969,PASS,-0.0155,-0.0373,0.0000,False,ADVANCE logistic regression
+0.1000,0.0200,0.3000,0.3000,0.5215,0.4922,0.5530,True,0.0510,0.1607,INCONCLUSIVE,0.5060,0.4752,0.5361,True,0.0356,0.1432,INCONCLUSIVE,-0.0155,-0.0344,0.0018,False,HOLD both

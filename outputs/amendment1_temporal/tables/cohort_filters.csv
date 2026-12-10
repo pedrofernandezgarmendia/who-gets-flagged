@@ -1,0 +1,7 @@
+step,rows
+raw file,7214
+-30 <= days_b_screening_arrest <= 30 (missing excluded),6172
+is_recid != -1,6172
+c_charge_degree != 'O',6172
+score_text != 'N/A',6172
+amendment 1: compas_screening_date <= 2014-03-31,5297

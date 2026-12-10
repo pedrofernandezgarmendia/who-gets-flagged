@@ -12,6 +12,6 @@ Random forest,"max_depth=6, min_samples_leaf=50",,0.3352,0.0100,6.0000,50.0000
 Random forest,"max_depth=8, min_samples_leaf=5",,0.3332,0.0091,8.0000,5.0000
 Random forest,"max_depth=8, min_samples_leaf=20",,0.3352,0.0129,8.0000,20.0000
 Random forest,"max_depth=8, min_samples_leaf=50",,0.3357,0.0113,8.0000,50.0000
-Random forest,"max_depth=None, min_samples_leaf=5",,0.3291,0.0122,,5.0000
+Random forest,"max_depth=None, min_samples_leaf=5",,0.3286,0.0113,,5.0000
 Random forest,"max_depth=None, min_samples_leaf=20",,0.3357,0.0114,,20.0000
 Random forest,"max_depth=None, min_samples_leaf=50",,0.3367,0.0112,,50.0000

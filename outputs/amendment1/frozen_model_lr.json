@@ -1,0 +1,100 @@
+{
+  "what": "Frozen logistic regression selected under Amendment 1 (screenings to 2014-03-31, random split). For further independent evaluation only; never for decisions about real people.",
+  "features_numeric": [
+    "age",
+    "priors_count",
+    "juv_fel_count",
+    "juv_misd_count",
+    "juv_other_count"
+  ],
+  "features_categorical": [
+    "sex",
+    "c_charge_degree"
+  ],
+  "scaler_mean": [
+    34.897760992716485,
+    3.0231993525762073,
+    0.0517939034259509,
+    0.0879417318586458,
+    0.10115996762881035
+  ],
+  "scaler_scale": [
+    11.803240919373202,
+    4.45333702335231,
+    0.3907673244345744,
+    0.5248944285838545,
+    0.43858449142740513
+  ],
+  "onehot_categories": [
+    [
+      "Female",
+      "Male"
+    ],
+    [
+      "F",
+      "M"
+    ]
+  ],
+  "onehot_drop": "if_binary",
+  "feature_names_out": [
+    "age",
+    "priors_count",
+    "juv_fel_count",
+    "juv_misd_count",
+    "juv_other_count",
+    "sex_Male",
+    "c_charge_degree_M"
+  ],
+  "coef": [
+    -0.43545104021429215,
+    0.574603428976077,
+    0.02043740277946752,
+    0.06337295615257016,
+    0.09092290381280714,
+    0.23195408367487821,
+    -0.16608055420352538
+  ],
+  "intercept": -0.7253975317307878,
+  "C": 0.01,
+  "train_rows": 3707,
+  "train_screening_dates": [
+    "2013-01-01",
+    "2014-03-31"
+  ],
+  "heldout_cutoff_score_at_20pct": 0.46782417974478624,
+  "score_formula": "p = 1 / (1 + exp(-(intercept + coef . [ (x_num - mean) / scale , onehot(x_cat) ])))",
+  "synthetic_reference_inputs": [
+    {
+      "age": 19,
+      "priors_count": 0,
+      "juv_fel_count": 0,
+      "juv_misd_count": 1,
+      "juv_other_count": 0,
+      "sex": "Female",
+      "c_charge_degree": "M"
+    },
+    {
+      "age": 30,
+      "priors_count": 4,
+      "juv_fel_count": 0,
+      "juv_misd_count": 0,
+      "juv_other_count": 1,
+      "sex": "Male",
+      "c_charge_degree": "F"
+    },
+    {
+      "age": 52,
+      "priors_count": 12,
+      "juv_fel_count": 1,
+      "juv_misd_count": 0,
+      "juv_other_count": 0,
+      "sex": "Male",
+      "c_charge_degree": "F"
+    }
+  ],
+  "synthetic_reference_predictions": [
+    0.3523764728971161,
+    0.49657340323402394,
+    0.5129646238022082
+  ]
+}

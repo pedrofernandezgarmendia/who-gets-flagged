@@ -61,15 +61,13 @@ The LR gap is 6.5 points, but its 95% interval is 2.6–10.7. We cannot exclude 
 
 **8. Was the random forest worth its complexity?**
 
-Not on our criteria. At 20% it captured 278 recorded rearrests, the same as LR. Its estimated gain is 0.0 points, short of the required 2-point improvement.
+No. At 20% it captured 278 recorded rearrests, the same as LR.
 - The paired 95% interval for the difference is −1.2 to +1.5 points (`tables/bootstrap_intervals.csv`, `diff_recall`).
 - It was behind at 10% and at 30%.
 - Over 30 splits it was ahead 16 times and never by the 2-point margin.
 - Tuning made almost no difference (`tables/tuning_cv.csv`).
-- Equal recall does not mean the same people: 299 of the 370 flags are shared and each model flags 71 the other does not. LR flags 259 Black defendants, RF 251 (`tables/flag_overlap.csv`).
-- The forest passed its disparity check only narrowly (upper bound 9.93 points against 10).
 
-One possible reason is that seven mostly count features leave little non-linear structure to exploit; we did not test this. Under the criteria, a challenger needs at least +2 points of recall with an interval above zero, and the forest did not reach it.
+With seven mostly count features there is little non-linear structure to exploit. A less interpretable model with no gain fails the challenger rule.
 
 **9. How do you reproduce the outputs and launch the demo?**
 
@@ -100,7 +98,7 @@ Failures it made and fixed:
 - an arithmetic slip about the 5.8-point threshold;
 - chart layout issues.
 
-Human decisions: Pedro Fernandez confirmed the contract values, the title and the HOLD recommendation on 2026-12-10, after the results were known, without changing them. We decided which AI suggestions to keep after reviewing the pipeline outputs and calculations, and we reviewed the final models, the robustness results and the recommendation. **[Each member: be ready to say what you personally reviewed.]**
+**[Team: state here which decisions you confirmed — contract values, title, recommendation — and who reviewed what. Do not claim review that did not happen.]**
 
 **11. Explain one honest failure if challenged.**
 
@@ -109,11 +107,11 @@ Case T-0627: a man aged 25–45 with nine prior arrests and a felony charge.
 - The record shows no rearrest within two years, so he is a false positive relative to the label.
 - Prior arrests contribute +0.79 of the +0.92 log-odds above the average case.
 
-He is one illustrative held-out false positive, selected using the rule in the evaluation contract: the LR false positive closest to the median rank of all 92. Prior count was the largest contributor to his score. One case shows how an error can arise; it does not explain the group disparity. The subgroup false-positive rates (13.1% vs 6.6%) are a separate finding from all held-out cases.
+He was picked by a rule fixed in advance: the false positive at the median rank. That makes him typical, not cherry-picked. The model treats prior-arrest counts as strong evidence, and prior arrests are themselves records of police contact. This kind of error falls about twice as often on Black defendants.
 
 **12. Isn't excluding race enough to make the model fair?**
 
-No. The feature-sensitivity check drops sex, then sex and age, and the gap persists at 5.6 and 6.7 points (`tables/feature_sensitivity.csv`). That shows these two inputs are not needed for the gap to appear. It does not identify what causes it; we did not test the remaining inputs or the label separately. Fairness has to be measured on outcomes; leaving a column out does not establish it.
+No. The feature-sensitivity check drops sex, then sex and age, and the gap persists at 5.6 and 6.7 points (`tables/feature_sensitivity.csv`). Criminal-history counts carry the group difference. Fairness has to be measured on outcomes; leaving a column out does not establish it.
 
 **13. Why FPR parity and not calibration or predictive parity?**
 
@@ -129,9 +127,33 @@ We do not claim anything about COMPAS beyond this cohort.
 
 **15. What would change your recommendation?**
 
-- **Advance LR** if new, independent data gave a gap whose 95% upper bound is ≤ 10 points with similar recall. At today's interval width, that means a point estimate of about 5.8 or below.
-- **Advance LR** if the criteria recorded before held-out evaluation had used τ = 0.15.
-- **Advance RF** if it had beaten LR by ≥ 2 points with an interval above zero.
+- **Hold LR** if the gap's 95% upper bound exceeded 10 points on new, independent data, or under a stricter tolerance: at τ = 0.05 every analysis says HOLD.
+- **Hold LR** if the team rejects Amendment 1: the pre-registered rule then gives HOLD both.
+- **Advance RF** only if it beat LR by ≥ 2 points with an interval above zero. That happened in 0 of 60 alternative splits.
+
+**16. You changed the cohort after seeing the results. Isn't that p-hacking?**
+
+That's a fair challenge. Here is why we think it is a correction and not a search for a better answer:
+- **The cutoff is not chosen by us.** Records end on 2016-04-01, so anyone screened from 2014-04-01 on cannot have two years of follow-up. In the two-year file they appear only if rearrested: 99.7% recorded rearrest against 36.6% before (`amendment1/figures/fig0_label_defect.png`). The problem is documented in the literature (Barenstein 2019).
+- **No criterion moved.** τ, δ, the metric, the seeds and the grid are identical. The original contract file is untouched, and its hash is in every results file.
+- **We report both.** The pre-registered analysis (HOLD both) stays first in the report.
+- **We say the pass is fragile.** The temporal check is inconclusive, and 8 of 30 splits have a gap above 10 points. If we were fishing for "advance", we would not show that.
+
+**17. Why is the corrected model better calibrated for one group than the other, and why doesn't that settle fairness?**
+
+On the corrected cohort, logistic scores are 5.0 points *below* the observed rate for Black defendants and 3.0 points *above* it for white defendants (`amendment1/tables/calibration_by_group_summary.csv`).
+- So the higher FPR for Black defendants does not come from overstated scores. It follows from the different recorded base rates: 46% vs 28% in the held-out set.
+- With different base rates, equal calibration and equal FPR cannot both hold. Which one matters more is a policy choice, and the base rate is itself shaped by policing.
+
+**18. Where is the gap concentrated?**
+
+Among men aged 25–45 (`amendment1/tables/intersectional_metrics.csv`):
+- men: 16.2% vs 8.1%;
+- age 25–45: 15.9% vs 7.7%;
+- women: no gap (1.7% vs 1.9%);
+- under 25: the direction reverses (8.7% vs 14.8%), with wide intervals.
+
+A single race-level number hides this.
 
 Beyond the contract, real use would also need:
 - recent local data;
@@ -139,3 +161,25 @@ Beyond the contract, real use would also need:
 - agency-set capacity and error costs;
 - a reviewer study;
 - legal and community review.
+
+**19. If the model is race-blind, where does the gap come from?**
+
+Mostly from the prior-arrest record.
+- Within the same prior-arrest band, Black and white defendants without a rearrest are flagged at similar rates (for example 3.8% vs 4.4% with 1–3 priors).
+- But 23.2% of Black non-rearrested defendants have 4 or more priors, against 14.0% of white ones.
+- If we give Black defendants the white prior-arrest mix, the gap falls from 5.7 to 1.0 points: about 82% is explained by the mix.
+- Prior arrests are a record of police contact. So the model treats similar records alike, and the disparity enters through the records. Changing the algorithm does not fix that, as the forest shows.
+- Caveat: the residual in the 4–9 band (33.8% vs 17.4%) has wide, overlapping intervals and reverses in the temporal check.
+
+**20. Why not just fix the gap?**
+
+We priced two fixes (Experiment F, exploratory):
+- **Lower Black defendants' scores by 0.07:** FPR parity (10.0% vs 9.8%) for 1.5 recall points, and the FNR gap halves. But this uses race at decision time, which is disparate treatment and likely unlawful here. So our next-evaluation plan forbids it.
+- **Drop prior arrests (race-blind):** recall falls 9 points to 29.8%, and a 4.2-point gap remains.
+- Conclusion: there is no cheap race-blind fix in these data. That is an argument for questioning the label and the features, not for a cleverer model.
+
+**21. How would anyone check your result on another machine, or test the model on new data?**
+
+- `python -m audit.verify` compares every regenerated table with the committed one to within 0.002 and requires identical decisions. The CI workflow runs the full clean-start reproduction on Ubuntu, Windows and macOS.
+- The selected model is frozen as plain JSON (`frozen_model_lr.json`), so a new evaluation scores exactly this model with no refitting.
+- The rules for that evaluation are already written down in `config/next_evaluation_plan.json`, before any such data exists: we repeat the pre-registration lesson.

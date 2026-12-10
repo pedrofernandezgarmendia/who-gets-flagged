@@ -1,0 +1,21 @@
+model,capacity,slice,race,second,n,negatives,positives,fp,fn,flag_rate,fpr,fpr_lo,fpr_hi,fnr,fnr_lo,fnr_hi,fpr_reported,fnr_reported
+Logistic regression,0.2000,race x sex,African-American,Female,147,115,32,2,26,0.0544,0.0174,0.0048,0.0612,,,,True,False
+Logistic regression,0.2000,race x sex,African-American,Male,630,303,327,49,158,0.3460,0.1617,0.1245,0.2074,0.4832,0.4295,0.5372,True,True
+Logistic regression,0.2000,race x sex,Caucasian,Female,143,105,38,2,36,0.0280,0.0190,0.0052,0.0668,,,,True,False
+Logistic regression,0.2000,race x sex,Caucasian,Male,413,295,118,24,83,0.1429,0.0814,0.0553,0.1182,0.7034,0.6156,0.7783,True,True
+Logistic regression,0.2000,race x age_cat,African-American,25 - 45,457,245,212,39,96,0.3392,0.1592,0.1187,0.2102,0.4528,0.3873,0.5201,True,True
+Logistic regression,0.2000,race x age_cat,African-American,Greater than 45,128,81,47,4,27,0.1875,0.0494,0.0194,0.1202,,,,True,False
+Logistic regression,0.2000,race x age_cat,African-American,Less than 25,192,92,100,8,61,0.2448,0.0870,0.0447,0.1623,0.6100,0.5120,0.6998,True,True
+Logistic regression,0.2000,race x age_cat,Caucasian,25 - 45,306,208,98,16,74,0.1307,0.0769,0.0479,0.1213,0.7551,0.6614,0.8296,True,True
+Logistic regression,0.2000,race x age_cat,Caucasian,Greater than 45,160,131,29,1,27,0.0187,0.0076,0.0013,0.0420,,,,True,False
+Logistic regression,0.2000,race x age_cat,Caucasian,Less than 25,90,61,29,9,18,0.2222,0.1475,0.0796,0.2572,,,,True,False
+Random forest,0.2000,race x sex,African-American,Female,147,115,32,7,25,0.0952,0.0609,0.0298,0.1203,,,,True,False
+Random forest,0.2000,race x sex,African-American,Male,630,303,327,48,170,0.3254,0.1584,0.1216,0.2038,0.5199,0.4658,0.5735,True,True
+Random forest,0.2000,race x sex,Caucasian,Female,143,105,38,3,32,0.0629,0.0286,0.0098,0.0807,,,,True,False
+Random forest,0.2000,race x sex,Caucasian,Male,413,295,118,28,84,0.1501,0.0949,0.0665,0.1338,0.7119,0.6245,0.7859,True,True
+Random forest,0.2000,race x age_cat,African-American,25 - 45,457,245,212,43,91,0.3589,0.1755,0.1330,0.2280,0.4292,0.3645,0.4965,True,True
+Random forest,0.2000,race x age_cat,African-American,Greater than 45,128,81,47,0,44,0.0234,0.0000,0.0000,0.0453,,,,True,False
+Random forest,0.2000,race x age_cat,African-American,Less than 25,192,92,100,12,60,0.2708,0.1304,0.0762,0.2143,0.6000,0.5020,0.6906,True,True
+Random forest,0.2000,race x age_cat,Caucasian,25 - 45,306,208,98,21,70,0.1601,0.1010,0.0670,0.1494,0.7143,0.6181,0.7943,True,True
+Random forest,0.2000,race x age_cat,Caucasian,Greater than 45,160,131,29,0,29,0.0000,0.0000,0.0000,0.0285,,,,True,False
+Random forest,0.2000,race x age_cat,Caucasian,Less than 25,90,61,29,10,17,0.2444,0.1639,0.0916,0.2761,,,,True,False

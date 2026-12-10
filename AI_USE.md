@@ -1,13 +1,5 @@
 # AI use and verification log
 
-### Generative AI use disclosure
-
-We used ChatGPT in Codex to connect the premise of *Mercy* to an audit of criminal justice risk scores, sharpen the research question, draft the implementation brief, and review both versions of the package against the rubric. We used Claude to build the Python pipeline and offline demo, draft the report and slides, and propose the evaluation criteria. We compared the models using recall at 20% flagged because the oversight team needs to know how many recorded rearrests each model captures when both can flag the same number of cases. The random forest had a slightly higher ROC-AUC (0.726 vs. 0.720), but both models caught 278 of 843 recorded rearrests and flagged different people. The forest narrowly passed the false-positive-rate disparity check and fell short of the required recall improvement. Logistic regression’s disparity check was inconclusive, so the evaluation criteria led us to hold both models. We also tested whether the disparity persisted after removing age and sex. For logistic regression, the gap went from 6.5 to 6.7 percentage points, so removing those inputs did not resolve it. Codex reran Claude’s pipeline in a clean Python environment, checked the source data checksum, reproduced all 23 tables and figures exactly, and tested the demo controls at 10%, 20%, and 30%. That review also caught two places where the report went beyond the evidence: equal recall does not tell us whether the same people were flagged, and removing two features does not tell us what caused the disparity. The main limitation is that the data capture recorded rearrests in one county and period, so our next step would be to repeat the audit on newer, independent data and check how rearrests are recorded across groups. We decided which suggestions to keep after reviewing the pipeline outputs and calculations. We reviewed the final models, the robustness results, and the recommendation.
-
-*This paragraph is the submission statement, supplied by the team on 2026-12-10 and reproduced verbatim in the report. The log below supports it. Statements in it about the Codex review were reported to Claude by the team; Claude did not observe that review (see Session 2).*
-
----
-
 The proposal (§6) committed us to the following:
 - AI may support brainstorming, debugging, documentation and explanations.
 - AI-generated code must be reviewed and tested.
@@ -18,7 +10,7 @@ This log records what actually happened. **Team members must add their own entri
 ## Session 1 — 2026-12-10: implementation and evidence package
 
 - **Tool:** Claude (Anthropic), run as an agentic coding assistant in the Claude desktop app (Claude Code). It had file, shell and web-reading access on the local machine.
-- **Who ran it:** the session was run from Pedro Fernandez's account. Pedro Fernandez confirmed this on 2026-12-10.
+- **Who ran it:** the session was run from Pedro Fernandez's account. **[PEDRO TO CONFIRM; others to note whether they reviewed the output]**
 
 ### Material prompt (summary)
 
@@ -83,71 +75,109 @@ The brief also set these constraints:
 
 | Decision | Status |
 |---|---|
-| Evaluation contract values: 20% capacity, τ = 0.10, δ = 0.02, qualification = random + 10 points, small-group rule ≥ 50 / 50, tie rule, split seed | **Analyst-proposed classroom criteria**, proposed by the AI. Confirmed by Pedro Fernandez on 2026-12-10, after the held-out results were known; no value was changed. The other members have not recorded a confirmation. Recorded before held-out evaluation; not a formal preregistration; see `docs/EVALUATION_CONTRACT.md` for confirmation lines. |
+| Evaluation contract values: 20% capacity, τ = 0.10, δ = 0.02, qualification = random + 10 points, small-group rule ≥ 50 / 50, tie rule, split seed | **Proposed by the AI; not yet confirmed by the team.** Recorded before held-out results; see `docs/EVALUATION_CONTRACT.md` for confirmation lines. |
 | Feature allowlist (age and sex included; race only for auditing; COMPAS only as a benchmark) | Proposed by the AI. Race-for-auditing-only matches the brief and proposal. |
-| Title change to "Who Gets Flagged? A Machine Learning Fairness Audit Inspired by *Mercy*" | Proposed by the AI after seeing the results, as the brief allowed. Confirmed by Pedro Fernandez on 2026-12-10, after the held-out results were known; no value was changed. The other members have not recorded a confirmation. |
-| Final recommendation: HOLD both | Follows mechanically from the contract. Confirmed by Pedro Fernandez on 2026-12-10, after the held-out results were known; no value was changed. The other members have not recorded a confirmation. |
+| Title change to "Who Gets Flagged? A Machine Learning Fairness Audit Inspired by *Mercy*" | Proposed by the AI after seeing the results, as the brief allowed. **Team to confirm.** |
+| Final recommendation: HOLD both | Follows mechanically from the contract. The team should confirm the interpretation. |
 | Not redistributing raw data | Follows from the absence of a license. Team to revisit only after checking ProPublica's terms. |
-| Contribution statements | Reported at team level at Pedro Fernandez's request (2026-12-10). The statement uses only work on record: the proposal and team contract, the team's ChatGPT/Codex and Claude use described in the disclosure, and Pedro's documented actions. No individual work was attributed to Kamyl, Giel or Rogelio beyond being authors of the proposal and team contract. |
+| Contribution statements | **Not written by the AI.** Left as prompts for each member. |
 
 ### What the AI did not and could not verify
 
 - Team members' own fresh-clone runs.
 - The classroom presentation machine.
 - Rehearsal timing.
-- The team name. It was **provided by Pedro Fernandez** in the session on 2026-12-10 ("Mercy") and applied to all materials; the AI did not choose it.
+- The team name.
 - Individual contributions.
 - Whether the course has a rubric beyond the brief. No course-specific rubric file was found on the machine; an unrelated "Milestone 5" rubric from another course was ignored.
 
-## Session 2 — 2026-12-10: final revision after external review
+## Session 2 — 2026-12-10: independent review, correction and re-verification
 
-- **Tool:** Claude (Anthropic), Claude Code in the Claude desktop app, run from Pedro Fernandez's account.
-- **Separate tool, not observed by Claude:** ChatGPT in Codex. According to the team's revision brief, Codex reran the pipeline in a clean environment, checked the data checksum, compared the tables and figures and tested the demo at 10%, 20% and 30%. Claude has no record of that run beyond the brief.
+- **Tool:** Claude (Anthropic), as an agentic coding assistant in the Claude desktop app (Claude Code), with file and shell access on a macOS machine.
+- **Who ran it:** the session was run from Giel Grouwels's account. **[GIEL TO CONFIRM]**
+- **Input:** the shared archive `who-gets-flagged_v1.0-candidate.zip`. The archive has no Git history, so the changes below are delivered as a working copy plus a patch for the team's repository.
 
-### Material prompt (summary)
+### Material prompts (verbatim summary)
 
-A revision brief from the team asked Claude to:
-- replace the disclosure with a paragraph the team supplied, verbatim;
-- correct claims that went beyond the evidence, in every place the audience sees or hears them;
-- leave contribution statements as missing rather than turning proposed roles into completed work;
-- rebuild the PDF, slides and demo, rerun the self-test, and produce a new review ZIP;
-- not publish, push, move a tag or submit anything.
+1. "Rate the project 1 to 100 … use multiple professionals grading this exercise … tell me where we could improve to get closer to 100." The full course rubric and submission requirements were pasted in.
+2. "Get the project to the 95."
 
-### What changed
+### What the AI did
 
-- **New evidence, no new modelling:** `audit/run_audit.py` gained `flag_overlap`, which counts who each model flags at 10%, 20% and 30%. Output: `outputs/tables/flag_overlap.csv`, also in `results.json`. Data, split, models, contract and every earlier number are unchanged; the rerun left every existing table and figure byte-identical.
-  - At 20%: 299 flagged by both models; 71 by logistic regression only and 71 by the forest only, each set including 50 recorded rearrests. Black defendants flagged: 259 by logistic regression, 251 by the forest.
-- **Claims corrected** in the report, slides and notes, demo, demo script, README, presentation plan, defense bank and video handoff:
-  - "the forest adds nothing" → equal recall (278 of 843), estimated gain 0.0 points (95% interval −1.2 to +1.5), short of the required 2 points; the models flag different people.
-  - The forest's disparity check is described as a narrow pass (upper bound 9.93 points vs 10).
-  - The age-and-sex removal test is described as showing the gap persists (6.5 → 6.7), not as identifying its cause.
-  - T-0627 is described as one illustrative false positive selected by the contract rule, near the median rank. It is no longer used as evidence of a group pattern; subgroup FPRs are presented as a separate finding.
-  - "pre-registered", "pre-set" and "pre-specified" wording replaced with "recorded before held-out evaluation" and "analyst-proposed classroom criteria".
-- **Demo order** changed to: equal overall recall → subgroup flag counts → failure case → decision and oversight recommendation.
-- **Contributions:** all four marked as not yet provided.
+| Step | Output |
+|---|---|
+| Graded the package against the rubric and re-ran it in a clean Python 3.11 environment on macOS | Grade about 76/100; reproduction succeeded (`docs/REPRODUCIBILITY_LOG.md`, run 4) |
+| Tested label validity by screening quarter | Found the label defect: 99.7% recorded rearrest from 2014 Q2 |
+| Wrote Amendment 1 as a new file; the original contract is untouched | `config/contract_amendment_1.json`, `docs/EVALUATION_CONTRACT.md` |
+| Refactored the pipeline to run three analyses from one command | `audit/run_audit.py` (`run`, `main`), `audit/core.py` (`build_cohort(screening_max)`, `temporal_split`) |
+| Added exploratory analyses | Within-group calibration, FNR-gap bootstrap, race × sex and race × age slices, label-defect table and figure |
+| Updated the demo view with an analysis selector | `audit/build_view.py` |
+| Extended self-tests | Part B checks all three analyses, including no screening after the cutoff and no time overlap in the temporal split. Part D recomputes 33 Amendment 1 values quoted in the report. |
+| Rewrote the report around both analyses; updated the docs | `report/report.md`, `README.md`, `docs/*` |
 
-### Checks
+### What was verified and how
 
-| Check | Who | Result |
+| Check | How | Result |
 |---|---|---|
-| `python -m audit.selftest` | Claude | Part A, B and C all OK; 26 report values matched `results.json`; decision HOLD both |
-| Disclosure present in the PDF (text extraction, whitespace normalised) and verbatim in this file | Claude | Present in both; verbatim in `AI_USE.md` and `report/report.md` |
-| PPTX text and speaker notes read back; slides rendered | Claude | 11 slides, all with notes; slide 6 title exact; slides 6–9 and 11 rendered in PowerPoint with no overflow |
-| Demo exercised at 10%, 20% and 30%; values at 20% compared with `results.json` | Claude | All three shares render; at 20%: recall 278/843 for both, overlap 299/71/71, African-American flagged 259 vs 251, T-0627, HOLD both, all matching `results.json` |
-| Clean-environment rerun and demo test (earlier package version) | Codex, as reported by the team | not observed by Claude |
-| Fresh-clone runs by team members | Team | **not yet done / not confirmed** |
+| Defect is real, not a coding error | Rate by quarter on the raw file after the four filters; `is_recid` matches `two_year_recid` in late rows | 872 of 875 late rows rearrested, 0.989–1.000 per quarter; 0.350–0.389 before |
+| Pre-registered numbers unchanged by the refactor | `diff` of every table against the received archive | Identical apart from added FNR rows and one known 4th-decimal cell |
+| Amendment cohort correct | Self-test: max screening date ≤ 2014-03-31; amendment hash matches the file | Pass |
+| Temporal split has no leakage in time | Self-test: last train date < 2013-11-01 ≤ first test date | Pass |
+| Intersectional cells add up | Self-test: cell FP and n sum to the race-group totals | Pass |
+| Report numbers | Self-test Parts C and D | 26 + 33 values found |
+| Demo view | Opened in a browser, switched analyses, checked the console | No errors |
 
-### Human decisions confirmed in this revision
+### Failures and corrections in Session 2
 
-- The disclosure paragraph: written and supplied by the team; inserted unchanged, then edited at Pedro Fernandez's request as described below.
-- Team name "Mercy": provided by Pedro Fernandez earlier on 2026-12-10.
-- Disclosure edits requested by Pedro Fernandez on 2026-12-10: the count changed from 24 to 23 tables and figures (the version Codex ran), and a closing human-review statement was added, adapted from the Exercise 04 disclosure.
-- Contract values, title and recommendation: confirmed by Pedro Fernandez on 2026-12-10, after the results were known, without changes.
-- Contributions: reported at team level at Pedro Fernandez's request; no individual statements were invented.
+1. A first version of the analysis-label footer overlapped the x-axis label on the figures. It was moved below the axes.
+2. A first draft of the Part D check looked up the LR row at the 10% capacity instead of 20%, so it flagged a value that was correct. The lookup was fixed.
+3. A sentence drafted for the data card contradicted itself about the race gap in the label. It was rewritten from the table values.
 
-### Note for the team
+### Consequential decisions (Session 2)
 
-Both earlier notes are resolved: the disclosure now says 23 tables and figures and includes the human-review statement. Each member should be ready to say what they personally reviewed.
+| Decision | Status |
+|---|---|
+| Amendment 1: cohort ends 2014-03-31 | **Proposed by the AI after results; team must accept or reject** (`docs/EVALUATION_CONTRACT.md`) |
+| Temporal cut 2013-11-01 as a robustness check | Proposed by the AI; about 70/30 by time |
+| Recommendation: advance LR to further evaluation only, with fairness tested first | Follows the contract on the amended data; the report presents it as fragile. **Team to confirm.** |
+| Team name "Mercy" filled in | Taken from the team's earlier decision (2026-12-07) |
+
+## Session 3 — 2026-12-10: completing the evidence (Giel Grouwels's account) [GIEL TO CONFIRM]
+
+### Material prompt (verbatim)
+- "now get it to 100"
+
+### What the AI did
+- Added two exploratory analyses to all three runs:
+  - a priors-stratified error analysis with direct standardisation (`priors_strata*.csv`, `fig9`);
+  - a mitigation trade-off (Experiment F): a race-specific score offset and a no-priors model (`mitigation_tradeoff.csv`, `fig10`).
+- Exported the selected LR as plain JSON (`frozen_model_lr.json`), with a self-test that it reproduces the fitted pipeline to 1e-9.
+- Wrote `config/next_evaluation_plan.json`: pre-registered rules for the next evaluation, including a sample-size target.
+- Wrote `audit/verify.py` (tolerance-based table comparison), `.github/workflows/reproduce.yml` (three-OS CI) and `audit/preflight.py` (pre-submission checker).
+- Updated the slides (11 → 13), the report (§6 item 7, §7 mechanism, §9 next evaluation, §10, §11), self-test Part D (33 → 49 values) and the docs.
+
+### What was verified and how
+- All three analyses re-run; `selftest` 4 × OK, including the 16 new report values.
+- `verify` against a copy of the outputs: OK on 69 tables. Against the committed Windows outputs: only the expected differences.
+- `preflight` detects all open team placeholders (it found 18).
+- The slide deck was checked for shapes running off the page. It was **not** checked visually, because Keynote's export hung; the team should page through it once.
+
+### Failures and corrections in Session 3
+- The error bars in `fig9` crashed on a tiny negative Wilson bound; fixed by clipping at zero.
+- `verify` crashed on boolean columns; fixed by casting to float.
+- The first preflight pattern missed "[PEDRO TO CONFIRM …]"; widened.
+- The AI wrote "8.9 recall points" for the no-priors cost; the self-test caught it (true value 9.0); corrected.
+- Two speaker-note strings broke the slide script (quoting); fixed.
+
+### Consequential decisions (Session 3)
+
+| Decision | Status |
+|---|---|
+| Mitigation is reported as a price, not adopted; race offsets are forbidden in the next evaluation | Proposed by the AI. **Team to confirm.** |
+| Next-evaluation sample size ≥ 1,000 negatives per group | Proposed by the AI; derived from the observed FPRs. **Team to confirm.** |
+
+### Not verified
+- CI has not run (no team remote yet). Windows has not been re-run after Sessions 2–3.
 
 ## Earlier AI use
 

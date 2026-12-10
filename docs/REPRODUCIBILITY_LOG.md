@@ -23,17 +23,30 @@
 - Python versions other than 3.11.9.
 - A clone from the team's remote repository: none exists yet. All clones above were made from the local repository.
 
-## Reported by the team, not observed by the AI assistant
+## Verified by the AI assistant on 2026-12-10 (Session 2, second machine)
 
-| Run | Who | Result as reported |
+- **Machine:** macOS 26 (Apple silicon), Python 3.11.16 in a new virtual environment created with `uv`, from the pinned `requirements.txt`.
+- **Input:** the shared archive `who-gets-flagged_v1.0-candidate.zip` (no Git history inside), unpacked into an empty folder.
+
+| # | Run | Result |
 |---|---|---|
-| Clean-environment rerun of the earlier package version | Codex (ChatGPT), run by the team | Reported: data checksum OK, tables and figures reproduced exactly, demo controls tested at 10%, 20% and 30%. Claude has no record of this run beyond the team's revision brief. The commit it used was not recorded. |
-| Revision of 2026-12-10 (adds `tables/flag_overlap.csv`) | Claude | Pipeline rerun under the pinned environment: every pre-existing table and figure byte-identical; one new table. Self-test 3 × OK. |
-| Fresh clone #3 of commit `c1bf5e5` into a new folder; new `venv` from the pinned `requirements.txt` | Claude | Data checksum OK; **HOLD both**; self-test 3 × OK; report PDF and slides built. All 17 tables and 7 figures byte-identical to the committed ones. `results.json` differed only in `generated_utc`, `runtime_seconds` and one Brier score in the 17th significant digit (0.2115312865126284 vs 0.21153128651262837), which rounds to the same reported value (0.212). Install plus pipeline took about 4 minutes. |
+| 4 | Candidate as received: `python -m audit.run_audit`; `python -m audit.selftest` | Checksum OK; 6,172 rows; **HOLD both**; self-test 3 × OK. 15 of 16 tables byte-identical to the committed (Windows) ones. `tuning_cv.csv` differed in one random-forest cell in the 4th decimal (0.3286 vs 0.3291), which does not change the selected settings. `fig3_errors_vs_capacity.png` differed in bytes; the other 6 figures were byte-identical. Pipeline 31.5 s. |
+| 5 | After Amendment 1 and the exploratory additions: full run of all three analyses, then `selftest` | Pre-registered tables unchanged, apart from added FNR rows in `bootstrap_intervals.csv` and the same 4th-decimal cell. `error_case.json` differs from the Windows file only in the last (16th) significant digit of three floats. Amendment 1 gives **ADVANCE logistic regression**; the temporal check gives **HOLD both**. Self-test 4 × OK. About 85 s for all three analyses. |
+
+**Not verified in Session 2:** Windows after the changes, Linux, and the team's remote repository.
+
+## Session 3 (same macOS machine)
+
+| # | Run | Result |
+|---|---|---|
+| 6 | Full run with the priors-strata, mitigation and frozen-model additions; `selftest`; `verify --reference` against a copy of the outputs | Decisions unchanged (HOLD both / ADVANCE LR / HOLD both). Self-test 4 × OK (Part D: 49 values). `verify`: OK, 69 tables. |
+| 7 | `verify` against the committed Windows v1.0 outputs (`--allow-missing`) | Only expected differences: the added FNR rows in `bootstrap_intervals.csv`. At a strict 1e-5 tolerance it also flags the known random-forest tuning cell, which shows the check is sensitive. |
+
+**Cross-platform CI:** `.github/workflows/reproduce.yml` runs the clean-start reproduction on Ubuntu, Windows and macOS. **It has not run yet**; check it after the first push.
 
 ## Team verification (to be filled in by each member)
 
-| Member | Date | OS / Python | Commit or tag | `selftest` 3 × OK? | Notes |
+| Member | Date | OS / Python | Commit or tag | `selftest` 4 × OK? | Notes |
 |---|---|---|---|---|---|
 | Kamyl Mamri | | | | | |
 | Giel Grouwels | | | | | |

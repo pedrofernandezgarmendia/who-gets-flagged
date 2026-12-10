@@ -2,7 +2,7 @@
 
 **What to submit:** one MP4/MOV, a Blackboard Video Studio recording, or an accessible unlisted link. It is a separate submission from the evidence package. The team may submit twice; the latest attempt is graded.
 
-**Filename and submission title:** `Mercy_Kamyl-Mamri_Giel-Grouwels_Pedro-Fernandez_Rogelio-Garza_Capstone_Video.mp4`.
+**Filename and submission title:** `<TeamName>_Kamyl-Mamri_Giel-Grouwels_Pedro-Fernandez_Rogelio-Garza_Capstone_Video.mp4`. Use the confirmed team name.
 
 ## Recording outline (~15 min; reuse the same deck, notes and demo)
 
@@ -10,16 +10,16 @@
 |---|---|---|---|---|
 | 1 | Decision context: *Mercy* hook, oversight team, advance vs hold | 1–2 | Speaker 1 → 2 | 2:15 |
 | 2 | Data and target: Broward 2013–14, recorded rearrest as a proxy, provenance, no redistribution | 3 | Speaker 2 | 1:30 |
-| 3 | Evaluation contract: recall@20%, FPR gap, τ / δ, recorded before held-out evaluation | 4 | Speaker 3 | 1:30 |
-| 4 | Baseline and final system: random 20%; both models catch 278 of 843 but flag different people; RF gain 0.0 (−1.2 to +1.5), short of +2 | 5–6 | Speaker 3 → 4 | 2:30 |
-| 5 | Results and decision: 13.1% vs 6.6%, interval 2.6–10.7, HOLD both | 7 | Speaker 4 | 1:15 |
-| 6 | Demonstration: screen recording of `audit_view.html` (`DEMO_SCRIPT.md` steps 1–8) | 8 | Speaker 1 | 2:30 |
+| 3 | Evaluation contract: recall@20%, FPR gap, τ / δ, recorded before results | 4 | Speaker 3 | 1:30 |
+| 4 | Baseline and final system: random 20%, LR 33%, RF adds nothing | 5–6 | Speaker 3 → 4 | 2:30 |
+| 5 | Results and decision: 13.1% vs 6.6%, interval 2.6–10.7, HOLD both (pre-registered); label defect; Amendment 1 ADVANCE LR (9.4 vs 10) | 7–9 | Speakers 4, 2, 3 | 3:15 |
+| 6 | Demonstration: screen recording of `audit_view.html` (`DEMO_SCRIPT.md` steps 1–7) | 8 | Speaker 1 | 2:30 |
 | 7 | Failures and limitations: case T-0627, robustness, label, small groups | 9 | Speaker 2 | 1:30 |
 | 8 | Responsible-use boundaries | 10 | Speaker 3 | 1:00 |
 | 9 | Recommendation and what would change it | 11 | Speaker 4 | 1:00 |
 | 10 | **Individual contribution (30–40 s each, all four members)** | — | each member | 2:00–2:40 |
 
-**About segment 10.** Each member states, in their own words, what they actually built or analysed and which file, table or commit shows it. Use only contributions confirmed in the report's "Contributions" section. A presentation role is not a contribution.
+**About segment 10.** Each member states, in their own words, what they actually built or analysed and which file, table or commit shows it. Use only contributions confirmed in report §12. A presentation role is not a contribution.
 
 ## How to film it simply
 

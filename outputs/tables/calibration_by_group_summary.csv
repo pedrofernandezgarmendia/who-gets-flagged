@@ -1,0 +1,7 @@
+model,group,n,mean_score,observed_rate,score_minus_observed,brier
+Logistic regression,African-American,926,0.5036,0.5205,-0.0169,0.2113
+Logistic regression,Caucasian,658,0.4012,0.3982,0.0030,0.2221
+Logistic regression,Hispanic,153,0.4090,0.3595,0.0496,0.1980
+Random forest,African-American,926,0.4999,0.5205,-0.0206,0.2103
+Random forest,Caucasian,658,0.4111,0.3982,0.0129,0.2202
+Random forest,Hispanic,153,0.4108,0.3595,0.0513,0.1961

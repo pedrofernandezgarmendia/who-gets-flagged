@@ -46,6 +46,11 @@ footer{font-size:12px;color:var(--ink2);padding:6px 28px 24px;max-width:1180px;m
 <div class="boundary" role="note"><strong>Use boundary:</strong> this is a retrospective audit for understanding model behaviour on historical records.
 It does not assess guilt, bail, sentencing or any decision about a real person. The label is a <em>recorded</em> new arrest within two years, not proof of offending.</div>
 <main>
+<section class="card"><h2>0 · Choose the analysis</h2>
+<div class="controls"><div class="seg" role="group" aria-label="Analysis" id="aseg"></div></div>
+<p class="small" id="anote"></p>
+<div id="acomp"></div>
+</section>
 <section class="card"><h2>1 · Choose the flagging share</h2>
 <div class="controls"><span>Share of held-out cases flagged:</span>
 <div class="seg" role="group" aria-label="Flagging share" id="seg"></div>
@@ -53,41 +58,39 @@ It does not assess guilt, bail, sentencing or any decision about a real person. 
 <p class="small muted">Both models flag exactly the same number of cases: the top-k by score (k = floor(q·n + 0.5)); ties broken by a fixed outcome-independent key. 20% is an illustrative capacity, not an agency's.</p>
 </section>
 
-<section class="card"><h2>2 · Overall: how many recorded rearrests does each model catch?</h2>
+<section class="card"><h2>2 · Overall: does the forest catch more recorded rearrests?</h2>
 <div class="grid" id="tiles"></div>
 <p class="small muted" id="diffline"></p>
 </section>
 
-<section class="card"><h2>3 · Who each model flags at this share</h2>
-<p class="small" id="overlapline"></p>
-<div id="overlap"></div>
-<p class="small muted">Counts of held-out cases flagged, by group. "Both" = flagged by both models; "LR only" / "RF only" = flagged by one model and not the other. Equal overall recall does not mean the same people are flagged.</p>
-</section>
-
 <section class="card two">
-<div><h2>4 · Group error rates at this share (a separate finding)</h2>
+<div><h2>3 · Group error rates at this share</h2>
 <div id="fprchart"></div>
 <p class="small muted">False-positive rate = flagged ÷ held-out cases with <em>no</em> recorded rearrest in that group. Bars show 95% Wilson intervals. Hover a mark for counts.</p></div>
 <div><h3>Counts and denominators</h3><div id="grptable"></div>
 <p class="small muted" id="smallgroups"></p></div>
 </section>
 
+<section class="card"><h2 id="dechead">4 · Contract decision at 20% flagged</h2><div id="decision"></div></section>
+
 <section class="card two"><div><h2>5 · One held-out error (illustrative only)</h2><div id="case"></div></div>
 <div><h3>Why the logistic score was high (model association, not cause)</h3><div id="contrib"></div>
 <p class="small muted">Contribution of each feature to the logistic log-odds relative to the average training case, computed from the fitted coefficients. Sum + baseline reproduces the model's score exactly.</p></div></section>
 
-<section class="card"><h2>6 · Decision under the evaluation criteria (20% flagged) and oversight recommendation</h2><div id="decision"></div></section>
-
-<section class="card"><h2>7 · Simulated abstention (optional experiment)</h2><div id="abst"></div></section>
+<section class="card"><h2>6 · Simulated abstention (optional experiment)</h2><div id="abst"></div></section>
 
 <section class="card"><details><summary>Data, provenance and reproducibility</summary><div id="prov" class="small"></div></details></section>
 </main>
 <footer id="foot"></footer>
 <script>
-const R = __RESULTS__;
+const ALL = __RESULTS__;
+const KEYS = Object.keys(ALL);
+const SHORT = {preregistered:"Pre-registered (full cohort)", amendment1:"Amendment 1 (cohort to 2014-03-31)", amendment1_temporal:"Amendment 1, temporal check"};
+let key = KEYS[0];
+let R = ALL[key];
 const LR="Logistic regression", RF="Random forest", CO="COMPAS decile (benchmark)";
 const COL={[LR]:"#257de0",[RF]:"#f47230",[CO]:"#00a383"};
-const caps = R.contract.flagging.capacities;
+let caps = R.contract.flagging.capacities;
 let q = R.contract.flagging.primary_capacity;
 const pct=(x,d=1)=>x==null?"–":(100*x).toFixed(d)+"%";
 const f3=x=>x==null?"–":x.toFixed(3);
@@ -111,13 +114,6 @@ function tiles(){const t=document.getElementById("tiles");const rnd=ov("Random r
  const d=bs("diff_recall","RF - LR",q),dv=ov(RF,q).recall-ov(LR,q).recall;
  document.getElementById("diffline").innerHTML=`Random forest − logistic regression recall: <strong>${(dv*100).toFixed(1)} percentage points</strong> (paired bootstrap 95% CI ${(d.lo*100).toFixed(1)} to ${(d.hi*100).toFixed(1)} pp, same held-out cases; models not refit). COMPAS decile is a descriptive benchmark only.`;}
 
-function overlap(){const rows=(R.flag_overlap||[]).filter(r=>Math.abs(r.capacity-q)<1e-9);
- const a=rows.find(r=>r.group==="All");
- document.getElementById("overlapline").innerHTML=`Of the ${a.lr_flagged} cases each model flags, <strong>${a.both_flagged} are flagged by both</strong>; ${a.lr_only} only by logistic regression (${a.lr_only_recorded_rearrest} with a recorded rearrest) and ${a.rf_only} only by the random forest (${a.rf_only_recorded_rearrest} with a recorded rearrest).`;
- let t=`<table><tr><th>Group (held-out n)</th><th>LR flagged</th><th>RF flagged</th><th>Both</th><th>LR only</th><th>RF only</th></tr>`;
- rows.forEach(r=>{t+=`<tr><td>${esc(r.group==="All"?"All groups":r.group)} (${r.n})</td><td>${r.lr_flagged}</td><td>${r.rf_flagged}</td><td>${r.both_flagged}</td><td>${r.lr_only}</td><td>${r.rf_only}</td></tr>`});
- document.getElementById("overlap").innerHTML=t+"</table>";}
-
 function fprchart(){const gs=R.in_scope_groups, ms=[LR,RF,CO];
  const W=520,rowH=26,pad=150,H=gs.length*(ms.length*rowH+18)+40,X=v=>pad+v*(W-pad-20)/0.5;
  let s=`<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="False-positive rate by group and model">`;
@@ -139,24 +135,22 @@ function fprchart(){const gs=R.in_scope_groups, ms=[LR,RF,CO];
 function decision(){const D=R.decision;const cls=D.decision.startsWith("HOLD")?"HOLD":"ADVANCE";
  const a=R.contract.fairness.prespecified_comparison;
  document.getElementById("decision").innerHTML=`<p><span class="pill ${cls}">${esc(D.decision)}</span>
- &nbsp;Analyst-proposed classroom criteria (τ = ${D.tau} FPR-gap tolerance, δ = ${D.delta} recall margin), recorded before held-out evaluation. Not legal standards.</p>
+ &nbsp;Analyst-proposed classroom criteria (τ = ${D.tau} FPR-gap tolerance, δ = ${D.delta} recall margin), recorded before held-out results. Not legal standards.</p>
  <table><tr><th>Check at 20% flagged</th><th>Logistic regression</th><th>Random forest</th></tr>
  <tr><td>Recall@20% (95% CI) — must have lower bound ≥ random ${pct(D.random_expected_recall)} + 10 pp</td><td>${pct(D.lr_recall)} (${pct(D.lr_recall_lo)}–${pct(D.lr_recall_hi)}) ${D.lr_qualifies?"✓":"✗"}</td><td>${pct(D.rf_recall)} (${pct(D.rf_recall_lo)}–${pct(D.rf_recall_hi)}) ${D.rf_qualifies?"✓":"✗"}</td></tr>
  <tr><td>|FPR ${esc(a[0])} − FPR ${esc(a[1])}| 95% bounds vs τ</td><td>${f3(D.lr_abs_gap_lo)}–${f3(D.lr_abs_gap_hi)} <span class="pill ${D.lr_fairness}">${D.lr_fairness}</span></td><td>${f3(D.rf_abs_gap_lo)}–${f3(D.rf_abs_gap_hi)} <span class="pill ${D.rf_fairness}">${D.rf_fairness}</span></td></tr>
  <tr><td>RF − LR recall ≥ δ and paired CI above 0</td><td colspan="2" style="text-align:center">${(100*D.rf_minus_lr_recall).toFixed(1)} pp (CI ${(100*D.diff_lo).toFixed(1)} to ${(100*D.diff_hi).toFixed(1)}) ${D.rf_margin_met?"✓":"✗ not met"}</td></tr></table>
- <p class="small">Logistic regression: disparity check <strong>${D.lr_fairness.toLowerCase()}</strong> (95% bounds on the gap ${(100*D.lr_abs_gap_lo).toFixed(1)}–${(100*D.lr_abs_gap_hi).toFixed(1)} points against a ${(100*D.tau).toFixed(0)}-point tolerance). Random forest: disparity check passed narrowly (upper bound ${(100*D.rf_abs_gap_hi).toFixed(2)} points) but recall gain ${(100*D.rf_minus_lr_recall).toFixed(1)} points, short of the required ${(100*D.delta).toFixed(0)}.</p>
- <p class="small"><strong>Recommendation to the oversight team:</strong> hold both models. Do not use either to make or inform a decision about a person. Advancing logistic regression would need new, independent data showing a gap whose upper bound is within the tolerance at similar recall.</p>
  <p class="small muted">Sensitivity: ${R.decision_sensitivity.map(s=>`τ=${s.tau}, δ=${s.delta} → ${s.decision}`).join(" · ")}</p>`;}
 
 function caseview(){const C=R.error_case;
- document.getElementById("case").innerHTML=`<p><strong>Audit ID ${esc(C.audit_id)}</strong> (one illustrative held-out false positive, selected using the rule in the evaluation contract: the logistic false positive whose rank is closest to the median rank of all ${C.n_lr_false_positives_at_20} LR false positives at 20%).</p>
+ document.getElementById("case").innerHTML=`<p><strong>Audit ID ${esc(C.audit_id)}</strong> (held-out; selected by a pre-set rule: the typical logistic false positive, closest to the median rank of all ${C.n_lr_false_positives_at_20} LR false positives at 20%).</p>
  <table><tr><td>Record</td><td>${esc(C.sex)}, age band ${esc(C.age_band)}, ${C.priors_count} prior arrests, ${C.juvenile_counts_total} juvenile counts, current charge: ${esc(C.charge_degree)}</td></tr>
  <tr><td>Group (audit only, not a model input)</td><td>${esc(C.race_group)}</td></tr>
  <tr><td>Logistic score</td><td>${C.lr_score.toFixed(3)} → rank ${C.lr_rank} of ${C.n_test}; cutoff at 20% = rank ${C.k_flagged} (score ${C.lr_cutoff_score.toFixed(3)}) → <strong>flagged</strong></td></tr>
  <tr><td>Random forest</td><td>score ${C.rf_score.toFixed(3)}, rank ${C.rf_rank} → ${C.rf_flagged_at_20?"also flagged":"not flagged"}</td></tr>
  <tr><td>COMPAS decile (benchmark)</td><td>${C.compas_decile} → rank ${C.compas_rank} → ${C.compas_flagged_at_20?"flagged":"not flagged"}</td></tr>
  <tr><td>Historical record</td><td>${esc(C.recorded_outcome)} → <strong>false positive</strong> relative to the recorded label</td></tr></table>
- <p class="small">Prior count was the largest contributor to this case's logistic score. One case shows how a false positive can arise; it does not explain the group differences in section 4, which come from all held-out cases.</p>`;
+ <p class="small">Is this kind of error more common for some groups? At 20% flagged, the logistic model's false-positive rate is ${pct(grp(LR,0.2,"African-American").fpr)} for African-American and ${pct(grp(LR,0.2,"Caucasian").fpr)} for Caucasian defendants without a recorded rearrest (section 3). One case illustrates the failure mode; only the group rates show whether it is a pattern.</p>`;
  const labels={priors_count:`Prior arrests (${C.priors_count})`,age:`Age (band ${C.age_band})`,sex_Male:`Sex (${C.sex})`,c_charge_degree_M:`Charge degree (${C.charge_degree})`,juv_fel_count:"Juvenile felonies",juv_misd_count:"Juvenile misdemeanors",juv_other_count:"Juvenile other"};
  const cs=C.contributions,W=460,pad=170,h=24,mx=Math.max(...cs.map(c=>Math.abs(c.log_odds_contribution))),X=v=>pad+(W-pad-50)/2+v*((W-pad-50)/2)/mx;
  let s=`<svg viewBox="0 0 ${W} ${cs.length*h+30}" width="100%" role="img" aria-label="Feature contributions">`;
@@ -174,19 +168,36 @@ function abst(){const A=R.abstention;let t=`<p class="small">Cases ranked within
  document.getElementById("abst").innerHTML=t+`</table><p class="small muted">Retained-case metrics are on a selected subset (cases far from the cutoff) and are not comparable to full-set metrics.</p>`;}
 
 function prov(){const d=R.data;document.getElementById("prov").innerHTML=`<p>Source: <a href="https://github.com/propublica/compas-analysis">propublica/compas-analysis</a> @ <code>${d.revision.slice(0,12)}</code>, file compas-scores-two-years.csv, SHA-256 <code>${d.sha256}</code>.
- Cohort: ${d.cohort_rows} of ${d.raw_rows} rows after ProPublica's filters; screening dates ${d.screening_date_min} to ${d.screening_date_max}. Split: ${d.train_rows} train / ${d.test_rows} held-out (stratified, seed ${R.contract.split.seed}).
+ Cohort: ${d.cohort_rows} of ${d.raw_rows} rows after ProPublica's filters; screening dates ${d.screening_date_min} to ${d.screening_date_max}. ${d.train_rows} train / ${d.test_rows} held-out rows.
  Features (allowlist): ${R.contract.data.features_allowlist.join(", ")}. Race is used only to group results. COMPAS scores are never model inputs.</p>
+ <p>Split: ${esc(d.split_method)}; train screenings ${esc(d.train_dates.join(" to "))}, held-out ${esc(d.test_dates.join(" to "))}.</p>
  <p>Selected settings (5-fold CV on training data): LR ${esc(R.selected[LR])}; RF ${esc(R.selected[RF])}. ROC-AUC (held-out): ${R.secondary.map(s=>`${esc(s.model)} ${s.roc_auc.toFixed(3)}`).join("; ")}.</p>`;
- document.getElementById("foot").innerHTML=`Generated ${R.generated_utc} by <code>python -m audit.run_audit</code> from outputs/results.json · contract SHA-256 ${R.contract_sha256.slice(0,16)}… · Python ${R.environment.python}, scikit-learn ${R.environment.sklearn}. No hard-coded results: every number on this page is read from results.json.`;}
+ document.getElementById("foot").innerHTML=`Generated ${R.generated_utc} by <code>python -m audit.run_audit</code> from this analysis's results.json · contract SHA-256 ${R.contract_sha256.slice(0,16)}…${R.amendment?` · amendment 1 SHA-256 ${R.amendment.sha256.slice(0,16)}…`:""} · Python ${R.environment.python}, scikit-learn ${R.environment.sklearn}. No hard-coded results: every number on this page is read from results.json.`;}
 
-function render(){seg();tiles();overlap();fprchart();}
-render();decision();caseview();abst();prov();
+function aseg(){const s=document.getElementById("aseg");s.innerHTML="";
+ KEYS.forEach(k=>{const b=document.createElement("button");b.textContent=SHORT[k]||k;b.setAttribute("aria-pressed",k===key);
+ b.onclick=()=>{key=k;R=ALL[k];caps=R.contract.flagging.capacities;renderAll()};s.appendChild(b)});
+ const A=R.amendment, a=R.analysis;
+ document.getElementById("anote").innerHTML = !A ? `<strong>${esc(a.label)}.</strong> The analysis exactly as the contract recorded it before results. It includes screenings after 2014-03-31, whose label is defective (see Amendment 1).`
+  : `<strong>${esc(a.label)}.</strong> <span class="pill INCONCLUSIVE">post-results amendment</span> Screenings after ${esc(A.cohort_screening_max)} are removed: records end 2016-04-01, so those people appear in the two-year file only if rearrested (recorded rearrest rate ${pct(ALL.amendment1&&ALL.amendment1.label_defect?ALL.amendment1.label_defect.rearrest_rate_after_cutoff:null)}). Every criterion is unchanged.${a.temporal_cut?` Temporal check: trained on screenings before ${esc(a.temporal_cut)}, tested on later ones.`:""}`;
+ let t=`<table><tr><th>Analysis</th><th>Held-out n</th><th>LR recall@20%</th><th>LR |FPR gap| 95% bounds</th><th>LR fairness</th><th>Decision</th></tr>`;
+ KEYS.forEach(k=>{const D=ALL[k].decision;t+=`<tr${k===key?' style="font-weight:600"':""}><td>${esc(SHORT[k]||k)}</td><td>${ALL[k].data.test_rows}</td><td>${pct(D.lr_recall)}</td><td>${f3(D.lr_abs_gap_lo)}–${f3(D.lr_abs_gap_hi)}</td><td><span class="pill ${D.lr_fairness}">${D.lr_fairness}</span></td><td><span class="pill ${D.decision.startsWith("HOLD")?"HOLD":"ADVANCE"}">${esc(D.decision)}</span></td></tr>`});
+ document.getElementById("acomp").innerHTML=t+"</table>";
+ document.getElementById("dechead").textContent=`4 · Contract decision at 20% flagged — ${SHORT[key]||key}`;}
+
+function render(){seg();tiles();fprchart();}
+function renderAll(){aseg();render();decision();caseview();abst();prov();}
+renderAll();
 </script></body></html>
 """
 
 
+ANALYSES = {"preregistered": OUT, "amendment1": OUT / "amendment1", "amendment1_temporal": OUT / "amendment1_temporal"}
+
+
 def build() -> Path:
-    results = json.loads((OUT / "results.json").read_text(encoding="utf-8"))
+    results = {k: json.loads((d / "results.json").read_text(encoding="utf-8"))
+               for k, d in ANALYSES.items() if (d / "results.json").exists()}
     payload = json.dumps(results).replace("</", "<\\/")
     html = TEMPLATE.replace("__RESULTS__", payload)
     path = OUT / "audit_view.html"

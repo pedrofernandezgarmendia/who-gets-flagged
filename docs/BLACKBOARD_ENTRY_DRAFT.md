@@ -15,8 +15,8 @@ Do not paste the commit SHA into any file inside the commit it identifies. Fill 
 1. `git clone ⟨URL⟩ && cd ⟨REPO⟩ && git checkout v1.0-final`
 2. `python -m venv .venv`, then activate it: `.\.venv\Scripts\Activate.ps1` on Windows or `source .venv/bin/activate` on macOS/Linux.
 3. `python -m pip install -r requirements.txt`
-4. `python -m audit.run_audit`. This downloads and checksum-verifies the public ProPublica file and regenerates every table, figure and the demo, in about 2 minutes.
-5. `python -m audit.selftest`. Expect three "OK" lines.
+4. `python -m audit.run_audit`. This downloads and checksum-verifies the public ProPublica file and regenerates all three analyses (pre-registered, Amendment 1 and the temporal check), every table and figure, and the demo, in about 1.5 minutes.
+5. `python -m audit.selftest`. Expect four "OK" lines.
 6. Open `outputs/audit_view.html` in any browser. It works offline. The committed copy can also be opened without running Python.
 
 **Special access / setup notes:**

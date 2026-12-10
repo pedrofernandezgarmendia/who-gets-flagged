@@ -25,6 +25,7 @@ NUMERIC = ["age", "priors_count", "juv_fel_count", "juv_misd_count", "juv_other_
 CATEGORICAL = ["sex", "c_charge_degree"]
 TARGET = "two_year_recid"
 GROUP = "race"
+DATE = "compas_screening_date"
 
 
 def load_contract() -> tuple[dict, str]:
@@ -37,8 +38,12 @@ def load_raw(path: Path) -> pd.DataFrame:
     return pd.read_csv(path)
 
 
-def build_cohort(raw: pd.DataFrame) -> tuple[pd.DataFrame, list[dict]]:
-    """Apply ProPublica's published filters, logging the row count after each step."""
+def build_cohort(raw: pd.DataFrame, screening_max: str | None = None) -> tuple[pd.DataFrame, list[dict]]:
+    """Apply ProPublica's published filters, logging the row count after each step.
+
+    screening_max (ISO date, inclusive) is used only by contract amendment 1: it drops screenings
+    that cannot have a complete two-year follow-up in the source data (see config/contract_amendment_1.json).
+    """
     steps = [{"step": "raw file", "rows": len(raw)}]
     df = raw.copy()
     m = df["days_b_screening_arrest"].between(-30, 30)  # NaN -> False (as in R filter)
@@ -50,7 +55,10 @@ def build_cohort(raw: pd.DataFrame) -> tuple[pd.DataFrame, list[dict]]:
     steps.append({"step": "c_charge_degree != 'O'", "rows": len(df)})
     df = df[df["score_text"] != "N/A"]
     steps.append({"step": "score_text != 'N/A'", "rows": len(df)})
-    keep = NUMERIC + CATEGORICAL + [TARGET, GROUP, "decile_score", "age_cat", "id"]
+    if screening_max is not None:
+        df = df[pd.to_datetime(df[DATE]) <= pd.Timestamp(screening_max)]
+        steps.append({"step": f"amendment 1: {DATE} <= {screening_max}", "rows": len(df)})
+    keep = NUMERIC + CATEGORICAL + [TARGET, GROUP, "decile_score", "age_cat", "id", DATE]
     return df[keep].reset_index(drop=True), steps
 
 
@@ -63,6 +71,21 @@ def split(cohort: pd.DataFrame, seed: int, test_size: float):
     test = test.iloc[rng.permutation(len(test))].reset_index(drop=True)
     test.insert(0, "audit_id", [f"T-{i + 1:04d}" for i in range(len(test))])
     return train.reset_index(drop=True), test
+
+
+def temporal_split(cohort: pd.DataFrame, cut: str, seed: int):
+    """Train on screenings before `cut`, test on screenings from `cut` on (amendment 1 robustness)."""
+    d = pd.to_datetime(cohort[DATE])
+    train, test = cohort[d < pd.Timestamp(cut)], cohort[d >= pd.Timestamp(cut)]
+    rng = np.random.default_rng(seed)
+    test = test.iloc[rng.permutation(len(test))].reset_index(drop=True)
+    test.insert(0, "audit_id", [f"T-{i + 1:04d}" for i in range(len(test))])
+    return train.reset_index(drop=True), test
+
+
+def load_json_hashed(path: Path) -> tuple[dict, str]:
+    raw = path.read_bytes().replace(b"\r\n", b"\n")
+    return json.loads(raw), hashlib.sha256(raw).hexdigest()
 
 
 # ------------------------------------------------------------------------- models

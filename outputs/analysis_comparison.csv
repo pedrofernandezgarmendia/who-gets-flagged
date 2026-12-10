@@ -1,0 +1,4 @@
+analysis,cohort_rows,test_rows,test_prevalence,lr_recall20,lr_recall20_lo,rf_recall20,rf_minus_lr,diff_lo,diff_hi,lr_auc,lr_fpr_aa,lr_fpr_c,lr_gap_lo,lr_gap_hi,lr_fnr_gap_lo,lr_fnr_gap_hi,lr_fairness,rf_fairness,decision
+"Pre-registered (contract v1.0, full 2013-2014 cohort)",6172,1852,0.4552,0.3298,0.3111,0.3298,0.0000,-0.0120,0.0153,0.7203,0.1306,0.0657,0.0258,0.1070,-0.2691,-0.1393,INCONCLUSIVE,PASS,HOLD both
+"Amendment 1 (screenings to 2014-03-31, random split)",5297,1590,0.3654,0.3873,0.3644,0.3718,-0.0155,-0.0373,0.0000,0.7423,0.1220,0.0650,0.0172,0.0936,-0.3425,-0.1679,PASS,PASS,ADVANCE logistic regression
+"Amendment 1, temporal validation (train before 2013-11-01)",5297,1640,0.3671,0.3804,0.3540,0.3721,-0.0083,-0.0243,0.0099,0.7372,0.1342,0.0714,0.0246,0.1064,-0.2709,-0.1063,INCONCLUSIVE,PASS,HOLD both

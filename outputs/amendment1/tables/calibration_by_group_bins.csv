@@ -1,0 +1,21 @@
+model,group,score_bin,n,mean_score,observed_rate,lo,hi,score_minus_observed
+Logistic regression,African-American,1,83,0.1752,0.1807,0.1127,0.2770,-0.0055
+Logistic regression,African-American,2,123,0.2710,0.1951,0.1348,0.2739,0.0759
+Logistic regression,African-American,3,161,0.3457,0.3230,0.2556,0.3986,0.0227
+Logistic regression,African-American,4,184,0.4130,0.5054,0.4338,0.5768,-0.0924
+Logistic regression,African-American,5,226,0.6217,0.7743,0.7155,0.8240,-0.1526
+Logistic regression,Caucasian,1,165,0.1661,0.1455,0.0997,0.2073,0.0207
+Logistic regression,Caucasian,2,129,0.2700,0.2171,0.1547,0.2958,0.0529
+Logistic regression,Caucasian,3,110,0.3437,0.3182,0.2385,0.4101,0.0255
+Logistic regression,Caucasian,4,89,0.4076,0.3596,0.2676,0.4631,0.0481
+Logistic regression,Caucasian,5,63,0.5810,0.5873,0.4642,0.7004,-0.0063
+Random forest,African-American,1,94,0.1991,0.1596,0.0992,0.2467,0.0395
+Random forest,African-American,2,118,0.2515,0.2373,0.1696,0.3216,0.0142
+Random forest,African-American,3,155,0.3363,0.3161,0.2481,0.3930,0.0202
+Random forest,African-American,4,191,0.4351,0.5393,0.4685,0.6085,-0.1042
+Random forest,African-American,5,219,0.5865,0.7489,0.6875,0.8017,-0.1623
+Random forest,Caucasian,1,156,0.1927,0.1346,0.0898,0.1970,0.0581
+Random forest,Caucasian,2,121,0.2529,0.2314,0.1652,0.3141,0.0215
+Random forest,Caucasian,3,123,0.3316,0.2602,0.1907,0.3441,0.0715
+Random forest,Caucasian,4,85,0.4308,0.4118,0.3132,0.5180,0.0190
+Random forest,Caucasian,5,71,0.5639,0.5634,0.4477,0.6725,0.0005

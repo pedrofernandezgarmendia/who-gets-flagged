@@ -1,0 +1,2 @@
+tau,delta,capacity,random_expected_recall,lr_recall,lr_recall_lo,lr_recall_hi,lr_qualifies,lr_abs_gap_lo,lr_abs_gap_hi,lr_fairness,rf_recall,rf_recall_lo,rf_recall_hi,rf_qualifies,rf_abs_gap_lo,rf_abs_gap_hi,rf_fairness,rf_minus_lr_recall,diff_lo,diff_hi,rf_margin_met,decision
+0.1000,0.0200,0.2000,0.2000,0.3873,0.3644,0.4176,True,0.0172,0.0936,PASS,0.3718,0.3446,0.3986,True,0.0159,0.0969,PASS,-0.0155,-0.0373,0.0000,False,ADVANCE logistic regression

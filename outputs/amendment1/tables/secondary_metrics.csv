@@ -1,0 +1,4 @@
+model,roc_auc,brier
+Logistic regression,0.7423,0.1944
+Random forest,0.7437,0.1954
+COMPAS decile (benchmark),0.7117,

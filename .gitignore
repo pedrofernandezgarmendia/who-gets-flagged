@@ -18,5 +18,5 @@ slides/_build/
 # Local filled-in submission notes (contain the SHA of a commit; keep out of that commit)
 BLACKBOARD_ENTRY_candidate.txt
 
-# Exported archives of this repository
+# Exported archives
 *.zip

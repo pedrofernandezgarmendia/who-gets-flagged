@@ -1,0 +1,65 @@
+{
+  "selection_rule": "LR false positive at 20% flagged whose rank is closest to the median rank of all LR false positives (ties -> lower audit ID)",
+  "n_lr_false_positives_at_20": 93,
+  "audit_id": "T-0744",
+  "recorded_outcome": "no recorded new arrest within two years (two_year_recid = 0)",
+  "race_group": "African-American",
+  "sex": "Male",
+  "age_band": "25 - 45",
+  "priors_count": 6,
+  "juvenile_counts_total": 0,
+  "charge_degree": "felony",
+  "lr_score": 0.555150003095235,
+  "lr_rank": 176,
+  "n_test": 1590,
+  "k_flagged": 318,
+  "lr_cutoff_score": 0.46782417974478624,
+  "lr_first_unflagged_score": 0.4677363674601437,
+  "rf_score": 0.6263125340631922,
+  "rf_rank": 89,
+  "rf_flagged_at_20": true,
+  "compas_decile": 6,
+  "compas_rank": 503,
+  "compas_flagged_at_20": false,
+  "lr_logit": 0.22150121334292094,
+  "lr_logit_average_case": -0.5971283863877703,
+  "contributions": [
+    {
+      "feature": "priors_count",
+      "log_odds_contribution": 0.3840894705293
+    },
+    {
+      "feature": "age",
+      "log_odds_contribution": 0.3651531261212039
+    },
+    {
+      "feature": "c_charge_degree_M",
+      "log_odds_contribution": 0.06088574943690073
+    },
+    {
+      "feature": "sex_Male",
+      "log_odds_contribution": 0.042799188894960004
+    },
+    {
+      "feature": "juv_other_count",
+      "log_odds_contribution": -0.020971462024309682
+    },
+    {
+      "feature": "juv_misd_count",
+      "log_odds_contribution": -0.01061761606442486
+    },
+    {
+      "feature": "juv_fel_count",
+      "log_odds_contribution": -0.002708857162938735
+    }
+  ],
+  "lr_coefficients_per_sd_or_category": {
+    "age": -0.43545104021429215,
+    "priors_count": 0.574603428976077,
+    "juv_fel_count": 0.02043740277946752,
+    "juv_misd_count": 0.06337295615257016,
+    "juv_other_count": 0.09092290381280714,
+    "sex_Male": 0.23195408367487821,
+    "c_charge_degree_M": -0.16608055420352538
+  }
+}

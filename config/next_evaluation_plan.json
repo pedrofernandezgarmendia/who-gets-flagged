@@ -1,0 +1,31 @@
+{
+  "plan_version": "1.0",
+  "recorded_on": "2026-12-10",
+  "status": "Pre-registration for the FURTHER INDEPENDENT EVALUATION that our recommendation calls for. Written before any such data exists, so it cannot be tuned to a result. Proposed by the AI assistant (Session 3); NOT yet confirmed by the team.",
+  "model_under_test": "outputs/amendment1/frozen_model_lr.json, frozen: no refitting, no recalibration, no threshold tuning on the new data",
+  "data_requirements": {
+    "population": "pretrial screenings in the jurisdiction that would use the tool, later than 2014-03-31",
+    "follow_up": "every case must have a complete two-year follow-up window before the outcome is read (checked by the same label-rate-by-quarter test as Amendment 1; any quarter whose rate differs from the median quarter by more than 10 points is investigated before analysis)",
+    "outcome": "same definition as two_year_recid; plus, if available, conviction within two years as a secondary outcome",
+    "minimum_support": "at least 1,000 people without a recorded rearrest in each of the two compared groups. Reason: with false-positive rates near 12% and 7%, this gives a 95% interval for the gap about +/-2.5 points wide, small enough to separate a 6-point gap from the 10-point tolerance. Our held-out sets had 400-450 per group (interval about +/-4 points).",
+    "groups": "African-American and Caucasian as before; Hispanic and other groups are analysed with rates if they reach 50 people in each outcome class"
+  },
+  "primary_test": {
+    "capacity": 0.20,
+    "k_rule": "k = floor(0.2 * n + 0.5), same tie rule",
+    "fairness_gate": "PASS if the upper 95% bound of |FPR(African-American) - FPR(Caucasian)| is <= 0.10 (paired bootstrap, 2,000 resamples); FAIL if the lower bound is > 0.10; otherwise INCONCLUSIVE",
+    "performance_gate": "lower 95% bound of recall@20% >= k/n + 0.10",
+    "decision": "Continue evaluation only if both gates PASS. INCONCLUSIVE or FAIL on fairness -> stop."
+  },
+  "must_also_report": [
+    "FPR and FNR by race x sex and race x age band, with counts, for cells with >= 50 people in the outcome class",
+    "FPR gap after direct standardisation to the Caucasian prior-arrest mix (as in tables/priors_strata_summary.csv)",
+    "calibration within each group (score quintiles)",
+    "label rate by screening quarter (defect check)",
+    "results at 10% and 30% flagged"
+  ],
+  "not_allowed": [
+    "changing tau, the capacity or the compared groups after seeing results",
+    "race-conditional score offsets (they use race at decision time; see tables/mitigation_tradeoff.csv for the trade-off only)"
+  ]
+}

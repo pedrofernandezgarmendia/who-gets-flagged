@@ -1,0 +1,54 @@
+quarter,group,rows,recorded_rearrests,recorded_rearrest_rate,no_full_two_year_followup
+2013Q1,All,1497,582,0.3888,False
+2013Q2,All,964,347,0.3600,False
+2013Q3,All,834,292,0.3501,False
+2013Q4,All,1050,372,0.3543,False
+2014Q1,All,952,344,0.3613,False
+2014Q2,All,275,272,0.9891,True
+2014Q3,All,256,256,1.0000,True
+2014Q4,All,344,344,1.0000,True
+2013Q1,African-American,812,366,0.4507,False
+2013Q1,Asian,10,2,0.2000,False
+2013Q1,Caucasian,475,151,0.3179,False
+2013Q1,Hispanic,120,43,0.3583,False
+2013Q1,Native American,3,0,0.0000,False
+2013Q1,Other,77,20,0.2597,False
+2013Q2,African-American,480,211,0.4396,False
+2013Q2,Asian,3,1,0.3333,False
+2013Q2,Caucasian,338,94,0.2781,False
+2013Q2,Hispanic,89,23,0.2584,False
+2013Q2,Native American,2,0,0.0000,False
+2013Q2,Other,52,18,0.3462,False
+2013Q3,African-American,407,175,0.4300,False
+2013Q3,Asian,4,0,0.0000,False
+2013Q3,Caucasian,289,84,0.2907,False
+2013Q3,Hispanic,77,20,0.2597,False
+2013Q3,Native American,1,1,1.0000,False
+2013Q3,Other,56,12,0.2143,False
+2013Q4,African-American,503,220,0.4374,False
+2013Q4,Asian,7,0,0.0000,False
+2013Q4,Caucasian,393,110,0.2799,False
+2013Q4,Hispanic,74,19,0.2568,False
+2013Q4,Native American,3,2,0.6667,False
+2013Q4,Other,70,21,0.3000,False
+2014Q1,African-American,475,192,0.4042,False
+2014Q1,Asian,3,1,0.3333,False
+2014Q1,Caucasian,333,109,0.3273,False
+2014Q1,Hispanic,87,23,0.2644,False
+2014Q1,Other,54,19,0.3519,False
+2014Q2,African-American,159,158,0.9937,True
+2014Q2,Caucasian,81,80,0.9877,True
+2014Q2,Hispanic,23,22,0.9565,True
+2014Q2,Native American,1,1,1.0000,True
+2014Q2,Other,11,11,1.0000,True
+2014Q3,African-American,155,155,1.0000,True
+2014Q3,Asian,3,3,1.0000,True
+2014Q3,Caucasian,66,66,1.0000,True
+2014Q3,Hispanic,15,15,1.0000,True
+2014Q3,Native American,1,1,1.0000,True
+2014Q3,Other,16,16,1.0000,True
+2014Q4,African-American,184,184,1.0000,True
+2014Q4,Asian,1,1,1.0000,True
+2014Q4,Caucasian,128,128,1.0000,True
+2014Q4,Hispanic,24,24,1.0000,True
+2014Q4,Other,7,7,1.0000,True

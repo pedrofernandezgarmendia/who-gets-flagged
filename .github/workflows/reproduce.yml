@@ -1,0 +1,35 @@
+# Clean-start reproduction on three operating systems.
+# Each job: fresh Python 3.11 + pinned requirements -> download + checksum the data -> rerun all three
+# analyses -> self-tests -> compare every regenerated table with the committed outputs (tolerance 0.002).
+name: reproduce
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  reproduce:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install pinned environment
+        run: python -m pip install -r requirements.txt
+      - name: Keep the committed outputs as the reference
+        run: cp -r outputs "$RUNNER_TEMP/reference"
+      - name: Rerun every analysis from the raw download
+        run: python -m audit.run_audit
+      - name: Self-tests (software, consistency, report numbers)
+        run: python -m audit.selftest
+      - name: Compare with committed outputs
+        run: python -m audit.verify --reference "$RUNNER_TEMP/reference"
