@@ -20,3 +20,6 @@ BLACKBOARD_ENTRY_candidate.txt
 
 # Exported archives
 *.zip
+
+# Presentation and submission materials (kept outside the graded repository)
+presentation_kit/

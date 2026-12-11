@@ -1,5 +1,5 @@
 {
-  "generated_utc": "2026-12-10T21:50:41Z",
+  "generated_utc": "2026-12-11T00:04:48Z",
   "analysis": {
     "key": "amendment1_temporal",
     "label": "Amendment 1, temporal validation (train before 2013-11-01)",
@@ -7,11 +7,11 @@
     "temporal_cut": "2013-11-01"
   },
   "environment": {
-    "python": "3.11.16",
+    "python": "3.11.9",
     "sklearn": "1.8.0",
     "pandas": "2.2.2",
     "numpy": "2.4.3",
-    "platform": "macOS-26.6.2-arm64-arm-64bit"
+    "platform": "Windows-10-10.0.26300-SP0"
   },
   "contract_sha256": "a6262abf408cc6dbe6620509ff9df15ef4a3e85318a4a47dc08d3027b1d60c24",
   "contract": {
@@ -395,8 +395,8 @@
       "model": "Random forest",
       "params": "max_depth=None, min_samples_leaf=5",
       "C": null,
-      "cv_recall20_mean": 0.351310861423221,
-      "cv_recall20_sd": 0.01930202056438223,
+      "cv_recall20_mean": 0.35205992509363293,
+      "cv_recall20_sd": 0.02023858589678847,
       "max_depth": null,
       "min_samples_leaf": 5.0
     },
@@ -4133,7 +4133,7 @@
       "model": "Logistic regression",
       "recall20": 0.3787375415282392,
       "precision20": 0.6951219512195121,
-      "roc_auc": 0.7298071937472396,
+      "roc_auc": 0.7297959915247185,
       "fpr_African-American": 0.13870246085011187,
       "fpr_Caucasian": 0.07142857142857142,
       "fpr_gap": 0.06727388942154044,
@@ -4177,6 +4177,125 @@
       "fnr_Caucasian": 0.7243243243243244
     }
   ],
+  "flag_overlap": [
+    {
+      "capacity": 0.1,
+      "group": "All",
+      "n": 1640,
+      "lr_flagged": 164,
+      "rf_flagged": 164,
+      "both_flagged": 116,
+      "lr_only": 48,
+      "rf_only": 48,
+      "both_flagged_recorded_rearrest": 92,
+      "lr_only_recorded_rearrest": 29,
+      "rf_only_recorded_rearrest": 35
+    },
+    {
+      "capacity": 0.1,
+      "group": "African-American",
+      "n": 793,
+      "lr_flagged": 122,
+      "rf_flagged": 119,
+      "both_flagged": 91,
+      "lr_only": 31,
+      "rf_only": 28,
+      "both_flagged_recorded_rearrest": 75,
+      "lr_only_recorded_rearrest": 17,
+      "rf_only_recorded_rearrest": 20
+    },
+    {
+      "capacity": 0.1,
+      "group": "Caucasian",
+      "n": 605,
+      "lr_flagged": 30,
+      "rf_flagged": 33,
+      "both_flagged": 19,
+      "lr_only": 11,
+      "rf_only": 14,
+      "both_flagged_recorded_rearrest": 13,
+      "lr_only_recorded_rearrest": 8,
+      "rf_only_recorded_rearrest": 10
+    },
+    {
+      "capacity": 0.2,
+      "group": "All",
+      "n": 1640,
+      "lr_flagged": 328,
+      "rf_flagged": 328,
+      "both_flagged": 275,
+      "lr_only": 53,
+      "rf_only": 53,
+      "both_flagged_recorded_rearrest": 196,
+      "lr_only_recorded_rearrest": 33,
+      "rf_only_recorded_rearrest": 28
+    },
+    {
+      "capacity": 0.2,
+      "group": "African-American",
+      "n": 793,
+      "lr_flagged": 217,
+      "rf_flagged": 207,
+      "both_flagged": 180,
+      "lr_only": 37,
+      "rf_only": 27,
+      "both_flagged_recorded_rearrest": 133,
+      "lr_only_recorded_rearrest": 24,
+      "rf_only_recorded_rearrest": 17
+    },
+    {
+      "capacity": 0.2,
+      "group": "Caucasian",
+      "n": 605,
+      "lr_flagged": 79,
+      "rf_flagged": 87,
+      "both_flagged": 67,
+      "lr_only": 12,
+      "rf_only": 20,
+      "both_flagged_recorded_rearrest": 44,
+      "lr_only_recorded_rearrest": 5,
+      "rf_only_recorded_rearrest": 9
+    },
+    {
+      "capacity": 0.3,
+      "group": "All",
+      "n": 1640,
+      "lr_flagged": 492,
+      "rf_flagged": 492,
+      "both_flagged": 434,
+      "lr_only": 58,
+      "rf_only": 58,
+      "both_flagged_recorded_rearrest": 281,
+      "lr_only_recorded_rearrest": 29,
+      "rf_only_recorded_rearrest": 23
+    },
+    {
+      "capacity": 0.3,
+      "group": "African-American",
+      "n": 793,
+      "lr_flagged": 319,
+      "rf_flagged": 306,
+      "both_flagged": 278,
+      "lr_only": 41,
+      "rf_only": 28,
+      "both_flagged_recorded_rearrest": 188,
+      "lr_only_recorded_rearrest": 23,
+      "rf_only_recorded_rearrest": 11
+    },
+    {
+      "capacity": 0.3,
+      "group": "Caucasian",
+      "n": 605,
+      "lr_flagged": 127,
+      "rf_flagged": 138,
+      "both_flagged": 114,
+      "lr_only": 13,
+      "rf_only": 24,
+      "both_flagged_recorded_rearrest": 65,
+      "lr_only_recorded_rearrest": 3,
+      "rf_only_recorded_rearrest": 8
+    }
+  ],
   "error_case": {
     "selection_rule": "LR false positive at 20% flagged whose rank is closest to the median rank of all LR false positives (ties -> lower audit ID)",
     "n_lr_false_positives_at_20": 99,
@@ -4188,11 +4307,11 @@
     "priors_count": 6,
     "juvenile_counts_total": 0,
     "charge_degree": "felony",
-    "lr_score": 0.5575122159730929,
+    "lr_score": 0.557512215973093,
     "lr_rank": 187,
     "n_test": 1640,
     "k_flagged": 328,
-    "lr_cutoff_score": 0.4639774362377081,
+    "lr_cutoff_score": 0.463977436237708,
     "lr_first_unflagged_score": 0.463436838212173,
     "rf_score": 0.5525719649263582,
     "rf_rank": 136,
@@ -4200,46 +4319,46 @@
     "compas_decile": 4,
     "compas_rank": 726,
     "compas_flagged_at_20": false,
-    "lr_logit": 0.23107155780551003,
+    "lr_logit": 0.23107155780551014,
     "lr_logit_average_case": -0.6198567628462721,
     "contributions": [
       {
         "feature": "priors_count",
-        "log_odds_contribution": 0.45401437759238833
+        "log_odds_contribution": 0.4540143775923884
       },
       {
         "feature": "age",
-        "log_odds_contribution": 0.31200652503291076
+        "log_odds_contribution": 0.3120065250329107
       },
       {
         "feature": "sex_Male",
-        "log_odds_contribution": 0.06040632116783766
+        "log_odds_contribution": 0.060406321167837576
       },
       {
         "feature": "c_charge_degree_M",
-        "log_odds_contribution": 0.05926287578032489
+        "log_odds_contribution": 0.05926287578032499
       },
       {
         "feature": "juv_other_count",
-        "log_odds_contribution": -0.027549798743946325
+        "log_odds_contribution": -0.02754979874394635
       },
       {
         "feature": "juv_misd_count",
-        "log_odds_contribution": -0.004749389706681729
+        "log_odds_contribution": -0.0047493897066817345
       },
       {
         "feature": "juv_fel_count",
-        "log_odds_contribution": -0.0024625904710513986
+        "log_odds_contribution": -0.0024625904710513908
       }
     ],
     "lr_coefficients_per_sd_or_category": {
-      "age": -0.5190200687447843,
-      "priors_count": 0.709901403777666,
-      "juv_fel_count": 0.01704967664940057,
-      "juv_misd_count": 0.025988330291845683,
-      "juv_other_count": 0.12403601113001764,
-      "sex_Male": 0.34570565964128686,
-      "c_charge_degree_M": -0.16381280176012708
+      "age": -0.5190200687447842,
+      "priors_count": 0.7099014037776661,
+      "juv_fel_count": 0.017049676649400516,
+      "juv_misd_count": 0.025988330291845708,
+      "juv_other_count": 0.12403601113001773,
+      "sex_Male": 0.34570565964128636,
+      "c_charge_degree_M": -0.16381280176012736
     }
   },
   "abstention": {
@@ -4371,22 +4490,22 @@
         "group": "African-American",
         "score_bin": 1,
         "n": 85,
-        "mean_score": 0.15048330150598607,
+        "mean_score": 0.15048330150598613,
         "observed_rate": 0.17647058823529413,
         "lo": 0.10996363520026738,
         "hi": 0.2709560312193565,
-        "score_minus_observed": -0.025987286729308057
+        "score_minus_observed": -0.025987286729308
       },
       {
         "model": "Logistic regression",
         "group": "African-American",
         "score_bin": 2,
         "n": 144,
-        "mean_score": 0.24704510156682533,
+        "mean_score": 0.24704510156682538,
         "observed_rate": 0.22916666666666666,
         "lo": 0.16808992231137246,
         "hi": 0.3043178813573718,
-        "score_minus_observed": 0.01787843490015867
+        "score_minus_observed": 0.017878434900158724
       },
       {
         "model": "Logistic regression",
@@ -4404,11 +4523,11 @@
         "group": "African-American",
         "score_bin": 4,
         "n": 187,
-        "mean_score": 0.4105689280356656,
+        "mean_score": 0.4105689280356655,
         "observed_rate": 0.47593582887700536,
         "lo": 0.4055623121163336,
         "hi": 0.5472781238520478,
-        "score_minus_observed": -0.06536690084133978
+        "score_minus_observed": -0.06536690084133984
       },
       {
         "model": "Logistic regression",
@@ -4426,11 +4545,11 @@
         "group": "Caucasian",
         "score_bin": 1,
         "n": 181,
-        "mean_score": 0.13908180611213544,
+        "mean_score": 0.13908180611213547,
         "observed_rate": 0.1712707182320442,
         "lo": 0.12336246302629986,
         "hi": 0.23284257495481112,
-        "score_minus_observed": -0.032188912119908764
+        "score_minus_observed": -0.032188912119908736
       },
       {
         "model": "Logistic regression",
@@ -4448,11 +4567,11 @@
         "group": "Caucasian",
         "score_bin": 3,
         "n": 116,
-        "mean_score": 0.32581851429627623,
+        "mean_score": 0.3258185142962763,
         "observed_rate": 0.3103448275862069,
         "lo": 0.2333722588640092,
         "hi": 0.39947600240772346,
-        "score_minus_observed": 0.015473686710069323
+        "score_minus_observed": 0.015473686710069379
       },
       {
         "model": "Logistic regression",
@@ -5589,5 +5708,5 @@
     }
   },
   "label_defect": null,
-  "runtime_seconds": 21.5
+  "runtime_seconds": 78.1
 }

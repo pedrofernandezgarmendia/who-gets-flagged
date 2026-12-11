@@ -1,0 +1,13 @@
+capacity,group,n,lr_flagged,rf_flagged,both_flagged,lr_only,rf_only,both_flagged_recorded_rearrest,lr_only_recorded_rearrest,rf_only_recorded_rearrest
+0.1000,All,1852,185,185,105,80,80,86,61,52
+0.1000,African-American,926,141,137,81,60,56,66,48,39
+0.1000,Caucasian,658,36,30,18,18,12,14,11,8
+0.1000,Hispanic,153,5,11,4,1,7,4,1,3
+0.2000,All,1852,370,370,299,71,71,228,50,50
+0.2000,African-American,926,259,251,215,44,36,169,32,26
+0.2000,Caucasian,658,83,83,60,23,23,42,15,14
+0.2000,Hispanic,153,20,20,16,4,4,11,3,4
+0.3000,All,1852,556,556,478,78,78,349,49,38
+0.3000,African-American,926,371,361,323,48,38,242,34,22
+0.3000,Caucasian,658,131,141,112,19,29,77,9,9
+0.3000,Hispanic,153,36,32,28,8,4,19,4,2

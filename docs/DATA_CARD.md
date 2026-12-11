@@ -42,13 +42,13 @@ The final count of 6,172 matches the count in ProPublica's notebook and article.
 
 **Upstream selection we inherit.** ProPublica's notebook says the two-year file keeps only people who either recidivated within two years or spent at least two years outside a correctional facility. That selection happened before our analysis, and we did not re-derive it.
 
-**Label defect caused by that selection (found after the pre-registered run; see Amendment 1).**
+**Label defect caused by that selection (found after the original run; see Amendment 1).**
 - Records were linked only through 2016-04-01. A person screened on or after 2014-04-01 cannot have spent two full years outside custody before that date.
 - So people screened from April 2014 onward stay in the file **only if they were rearrested**.
 - Result: 875 cohort rows (14.2%) with a recorded rearrest rate of 99.7%. Only 3 of them have no recorded rearrest. Before the cutoff the rate is 36.6%, and 35–39% in every quarter [`amendment1/tables/label_rate_by_quarter.csv`, `amendment1/figures/fig0_label_defect.png`].
 - The same problem is described by Barenstein, *ProPublica's COMPAS Data Revisited* (arXiv:1906.04711, 2019).
 - **Amendment 1** (`config/contract_amendment_1.json`) ends the cohort on 2014-03-31: 5,297 rows, prevalence 36.6%. By group: African-American 2,677 rows (43.5% recorded rearrest), Caucasian 1,828 (30.0%), Hispanic 447 (28.6%), Other 309, Asian 27, Native American 9 [`amendment1/tables/cohort_by_race.csv`]. The African-American vs Caucasian gap in the label is 13.2 points in the full cohort (52.3% vs 39.1%) and 13.5 points after the amendment (43.5% vs 30.0%). The defect raised both groups' rates by similar amounts.
-- The pre-registered analysis on the full cohort is still run and reported, unchanged.
+- The original analysis on the full cohort is still run and reported, unchanged.
 
 **Repeated individuals.** `id` is unique in the file, and no two rows share name and date of birth (0 duplicates). Person-level leakage across a random split is therefore not expected. This check depends on name and DOB being recorded consistently, which we cannot verify further.
 
@@ -81,7 +81,7 @@ All are recorded at or before screening. None is missing in the cohort (`results
 | `c_charge_desc` | 389 free-text charge descriptions. Sparse, and partially redundant with degree. Not used in the main model |
 | `days_b_screening_arrest`, `c_days_from_compas` | Data-linkage fields. Used only for the cohort filter |
 
-**Sex and age** are demographic attributes. We keep them as inputs because they are known at screening and used by comparable tools. A pre-specified sensitivity analysis drops `sex`, then `sex` and `age` [`tables/feature_sensitivity.csv`].
+**Sex and age** are demographic attributes. We keep them as inputs because they are known at screening and used by comparable tools. A sensitivity analysis, recorded in the contract before held-out evaluation, drops `sex`, then `sex` and `age` [`tables/feature_sensitivity.csv`].
 
 **Omitting race does not make a model fair.** Prior-arrest counts, age and the recorded label itself can all carry information related to race, for example through policing intensity. That is why we measure group error rates directly.
 

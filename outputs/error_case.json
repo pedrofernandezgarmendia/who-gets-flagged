@@ -13,7 +13,7 @@
   "lr_rank": 219,
   "n_test": 1852,
   "k_flagged": 370,
-  "lr_cutoff_score": 0.5805057564356685,
+  "lr_cutoff_score": 0.5805057564356683,
   "lr_first_unflagged_score": 0.5797343816207517,
   "rf_score": 0.7139798678662175,
   "rf_rank": 144,
@@ -21,7 +21,7 @@
   "compas_decile": 4,
   "compas_rank": 992,
   "compas_flagged_at_20": false,
-  "lr_logit": 0.7365116234471033,
+  "lr_logit": 0.7365116234471034,
   "lr_logit_average_case": -0.17985827467285184,
   "contributions": [
     {
@@ -30,7 +30,7 @@
     },
     {
       "feature": "c_charge_degree_M",
-      "log_odds_contribution": 0.06870443061437406
+      "log_odds_contribution": 0.06870443061437409
     },
     {
       "feature": "age",
@@ -38,28 +38,28 @@
     },
     {
       "feature": "sex_Male",
-      "log_odds_contribution": 0.04928779726832783
+      "log_odds_contribution": 0.04928779726832787
     },
     {
       "feature": "juv_other_count",
-      "log_odds_contribution": -0.03177247735676166
+      "log_odds_contribution": -0.03177247735676158
     },
     {
       "feature": "juv_fel_count",
-      "log_odds_contribution": -0.00808240648062327
+      "log_odds_contribution": -0.008082406480623276
     },
     {
       "feature": "juv_misd_count",
-      "log_odds_contribution": -0.0014322829824207877
+      "log_odds_contribution": -0.001432282982420783
     }
   ],
   "lr_coefficients_per_sd_or_category": {
     "age": -0.4443399485110907,
     "priors_count": 0.6519537919377508,
-    "juv_fel_count": 0.06351012942814138,
-    "juv_misd_count": 0.007481837939199368,
-    "juv_other_count": 0.12756300102803556,
-    "sex_Male": 0.2625441235501557,
-    "c_charge_degree_M": -0.1946250100026859
+    "juv_fel_count": 0.06351012942814142,
+    "juv_misd_count": 0.007481837939199344,
+    "juv_other_count": 0.12756300102803522,
+    "sex_Male": 0.2625441235501559,
+    "c_charge_degree_M": -0.19462501000268595
   }
 }

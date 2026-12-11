@@ -20,7 +20,7 @@ An algorithmic oversight team must decide whether to **advance a candidate model
 | Primary metric | Recall at 20% flagged | This fits a fixed-capacity review decision: of the people with a recorded rearrest, how many land in the top 20%? 20% is an illustrative capacity, not one supplied by an agency. |
 | Rounding and ties | k = floor(0.2·n + 0.5); ties broken by a fixed random key independent of the outcome | This makes the metric exactly reproducible, which matters for COMPAS's 10-level decile score. |
 | Random reference | Expected recall = k/n | A ranking that carries no information. |
-| Fairness diagnostic | FPR by race at 20% flagged; pre-specified comparison African-American vs Caucasian | These are the two groups with enough held-out support for interval estimates. |
+| Fairness diagnostic | FPR by race at 20% flagged; comparison named in advance: African-American vs Caucasian | These are the two groups with enough held-out support for interval estimates. |
 | Small groups | Rates are reported only if the group has ≥50 held-out negatives and ≥50 positives | Below that, an FPR interval would be too wide to read. These groups are shown with counts only. |
 | Uncertainty | Paired bootstrap over held-out cases, B = 2000 | This captures test-sample variability. It does not capture training variability, which the repeated-split check covers. |
 
@@ -43,29 +43,29 @@ An algorithmic oversight team must decide whether to **advance a candidate model
 
 These are not legal standards. Passing one disparity metric does not make a model fair. Other criteria, such as FNR parity and calibration within groups, can conflict with FPR parity when base rates differ.
 
-## Robustness (pre-specified)
+## Robustness (recorded before held-out evaluation)
 
 - 30 alternative split seeds, with the selected hyperparameters held fixed.
 - Feature sensitivity: drop `sex`; then drop `sex` and `age`.
 
-## Illustrative error case (pre-specified selection rule)
+## Illustrative error case (selection rule recorded before held-out evaluation)
 
-The case is the held-out logistic-regression false positive at 20% whose rank is closest to the median rank of all LR false positives. The rule picks a typical error and avoids cherry-picking an extreme one.
+The case is the held-out logistic-regression false positive at 20% whose rank is closest to the median rank of all LR false positives. The rule fixes the choice in advance, so the case is not chosen for effect. It yields one illustrative case; it is not evidence about how often errors occur or to whom.
 
 ## Team confirmation
 
 | Member | Confirms the criteria above (yes / proposes change) | Date |
 |---|---|---|
-| Kamyl Mamri | _[TEAM TO CONFIRM]_ | |
-| Giel Grouwels | _[TEAM TO CONFIRM]_ | |
-| Pedro Fernandez | _[TEAM TO CONFIRM]_ | |
-| Rogelio Garza | _[TEAM TO CONFIRM]_ | |
+| Kamyl Mamri | Not yet recorded | |
+| Giel Grouwels | Not yet recorded | |
+| Pedro Fernandez | Yes, no change (confirmed after the held-out results were known) | 2026-12-10 |
+| Rogelio Garza | Not yet recorded | |
 
 If the team changes a criterion after seeing results, label the changed criterion **exploratory** in the report and keep this version in Git history.
 
 ---
 
-## Amendment 1 (recorded 2026-12-10, AFTER the pre-registered results)
+## Amendment 1 (recorded 2026-12-10, AFTER the original results)
 
 Machine-readable copy: [`config/contract_amendment_1.json`](../config/contract_amendment_1.json). Its SHA-256 is stamped into `outputs/amendment1/results.json` and `outputs/amendment1_temporal/results.json`. **The contract above is not edited.**
 
@@ -76,19 +76,19 @@ Machine-readable copy: [`config/contract_amendment_1.json`](../config/contract_a
 | Why | Records end on 2016-04-01. A screening from 2014-04-01 on cannot have a full two-year follow-up, so in the two-year file it appears only if rearrested: the recorded rearrest rate is 99.7% (872/875). This is a label defect, not a property of the people. See `docs/DATA_CARD.md`. |
 | Why this cutoff | It is fixed by the documented end of follow-up minus two years, not by model results. |
 | Added robustness | A temporal check: train on screenings before 2013-11-01, test on 2013-11-01 to 2014-03-31, with the same decision rule. It is reported as robustness, not as a second primary test. |
-| Reporting | Both the pre-registered and the amended results are reported side by side. The amendment changed the decision (HOLD both → ADVANCE logistic regression), and the report says so. |
-| Status | Proposed by the AI assistant (Session 2). **Not yet confirmed by the team.** |
+| Reporting | Both the original and the amended results are reported side by side. The amendment changed the decision (HOLD both → ADVANCE logistic regression), and the report says so. |
+| Status | Proposed by the AI assistant (Session 2). Adopted by Pedro Fernandez on 2026-12-10; the other members have not yet recorded a decision. |
 
 | Member | Accepts Amendment 1 (yes / no / proposes change) | Date |
 |---|---|---|
-| Kamyl Mamri | _[TEAM TO CONFIRM]_ | |
-| Giel Grouwels | _[TEAM TO CONFIRM]_ | |
-| Pedro Fernandez | _[TEAM TO CONFIRM]_ | |
-| Rogelio Garza | _[TEAM TO CONFIRM]_ | |
+| Kamyl Mamri | Not yet recorded | |
+| Giel Grouwels | Not yet recorded | |
+| Pedro Fernandez | Yes (adopted with the merged package) | 2026-12-10 |
+| Rogelio Garza | Not yet recorded | |
 
 **Added after results (exploratory, not part of the decision rule):** calibration within groups, a bootstrap interval for the FNR gap, race × sex and race × age slices, a priors-stratified analysis with direct standardisation, and a mitigation trade-off. They are computed in all three analyses.
 
-## Next evaluation (pre-registered now, before any such data exists)
+## Next evaluation (rules recorded now, before any such data exists)
 
 Rules: [`config/next_evaluation_plan.json`](../config/next_evaluation_plan.json). Summary:
 - score the frozen model `outputs/amendment1/frozen_model_lr.json`, with no refitting;

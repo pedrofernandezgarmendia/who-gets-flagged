@@ -31,7 +31,7 @@
 | # | Run | Result |
 |---|---|---|
 | 4 | Candidate as received: `python -m audit.run_audit`; `python -m audit.selftest` | Checksum OK; 6,172 rows; **HOLD both**; self-test 3 × OK. 15 of 16 tables byte-identical to the committed (Windows) ones. `tuning_cv.csv` differed in one random-forest cell in the 4th decimal (0.3286 vs 0.3291), which does not change the selected settings. `fig3_errors_vs_capacity.png` differed in bytes; the other 6 figures were byte-identical. Pipeline 31.5 s. |
-| 5 | After Amendment 1 and the exploratory additions: full run of all three analyses, then `selftest` | Pre-registered tables unchanged, apart from added FNR rows in `bootstrap_intervals.csv` and the same 4th-decimal cell. `error_case.json` differs from the Windows file only in the last (16th) significant digit of three floats. Amendment 1 gives **ADVANCE logistic regression**; the temporal check gives **HOLD both**. Self-test 4 × OK. About 85 s for all three analyses. |
+| 5 | After Amendment 1 and the exploratory additions: full run of all three analyses, then `selftest` | Original-analysis tables unchanged, apart from added FNR rows in `bootstrap_intervals.csv` and the same 4th-decimal cell. `error_case.json` differs from the Windows file only in the last (16th) significant digit of three floats. Amendment 1 gives **ADVANCE logistic regression**; the temporal check gives **HOLD both**. Self-test 4 × OK. About 85 s for all three analyses. |
 
 **Not verified in Session 2:** Windows after the changes, Linux, and the team's remote repository.
 

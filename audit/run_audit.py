@@ -33,7 +33,7 @@ OUT_ROOT = ROOT / "outputs"
 OUT = OUT_ROOT
 TAB = OUT / "tables"
 FIG = OUT / "figures"
-TAG = ""  # analysis label stamped on figures of the amendment runs (empty for the pre-registered run)
+TAG = ""  # analysis label stamped on figures of the amendment runs (empty for the original run)
 AMENDMENT_PATH = ROOT / "config" / "contract_amendment_1.json"
 
 
@@ -273,6 +273,29 @@ def decide(overall, boot, contract, tau, delta, q=0.20):
                 "rf_margin_met": bool(diff >= delta and dlo > 0),
                 "decision": "ADVANCE random forest" if rf_adv else ("ADVANCE logistic regression" if lr_adv else "HOLD both")})
     return out
+
+
+def flag_overlap(test, scores, tie, caps, groups):
+    """Are the two candidates flagging the same people? Counts of cases flagged by both / only one."""
+    y, g = test[TARGET].to_numpy(), test[GROUP].to_numpy()
+    rows = []
+    for q in caps:
+        fl = core.flags_at(scores[LR], tie, q)
+        fr = core.flags_at(scores[RF], tie, q)
+        for gv in ["All"] + list(groups):
+            m = np.ones(len(y), bool) if gv == "All" else g == gv
+            rows.append({
+                "capacity": q, "group": gv, "n": int(m.sum()),
+                "lr_flagged": int((fl & m).sum()), "rf_flagged": int((fr & m).sum()),
+                "both_flagged": int((fl & fr & m).sum()),
+                "lr_only": int((fl & ~fr & m).sum()), "rf_only": int((fr & ~fl & m).sum()),
+                "both_flagged_recorded_rearrest": int((fl & fr & m & (y == 1)).sum()),
+                "lr_only_recorded_rearrest": int((fl & ~fr & m & (y == 1)).sum()),
+                "rf_only_recorded_rearrest": int((fr & ~fl & m & (y == 1)).sum()),
+            })
+    df = pd.DataFrame(rows)
+    save_table(df, "flag_overlap")
+    return df
 
 
 def capacity_curve(test, scores, tie, groups):
@@ -847,6 +870,7 @@ def run(raw, contract, chash, out, key, label, screening_max=None, temporal_cut=
     save_table(pd.DataFrame(cap_dec), "decision_by_capacity")
     print("DECISION:", main_dec["decision"])
 
+    overlap = flag_overlap(test, scores, tie, caps, groups)
     curve = capacity_curve(test, scores, tie, groups)
     reps = None if temporal_cut else repeated_splits(cohort, best, contract, groups)
     fsens = feature_sensitivity(train, test, best, contract, tie)
@@ -902,6 +926,7 @@ def run(raw, contract, chash, out, key, label, screening_max=None, temporal_cut=
             "lr_gap_above_tau_splits": int((reps.lr_fpr_gap20 > dr["fairness_tolerance_tau"]).sum()),
         },
         "feature_sensitivity": fsens.to_dict(orient="records"),
+        "flag_overlap": overlap.to_dict(orient="records"),
         "error_case": case,
         "abstention": {"by_group": ab.to_dict(orient="records"), "summary": ab_s.to_dict(orient="records")},
         "calibration_by_group": {"summary": cb_s.to_dict(orient="records"), "bins": cb.to_dict(orient="records")},
@@ -943,7 +968,7 @@ def main():
     amend, ahash = core.load_json_hashed(AMENDMENT_PATH)
     raw = core.load_raw(ensure_data())
     runs = [
-        run(raw, contract, chash, OUT_ROOT, "preregistered", "Pre-registered (contract v1.0, full 2013-2014 cohort)"),
+        run(raw, contract, chash, OUT_ROOT, "preregistered", "Original analysis (contract v1.0, full 2013-2014 cohort)"),
         run(raw, contract, chash, OUT_ROOT / "amendment1", "amendment1",
             "Amendment 1 (screenings to 2014-03-31, random split)",
             screening_max=amend["cohort_screening_max"], amendment=(amend, ahash)),
