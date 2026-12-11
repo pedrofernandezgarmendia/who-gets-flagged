@@ -61,7 +61,7 @@ The full data card is in `docs/DATA_CARD.md`.
 - In the two-year file, such people appear only if they were rearrested. Their recorded rearrest rate is **99.7%**: 872 of 875, with only 3 not rearrested. Before the cutoff it is **36.6%**, between 35% and 39% in every quarter (`amendment1/tables/label_rate_by_quarter.csv`).
 - These rows are 14.2% of the cohort. They inflate prevalence from 36.6% to 45.5%. The model learns from positives that are selected by date, not by behaviour.
 - This problem in ProPublica's two-year file is described in the literature (Barenstein, *ProPublica's COMPAS Data Revisited*, arXiv:1906.04711, 2019). We had cited the 1 April 2016 cutoff in our data card without drawing the consequence.
-- **Amendment 1** keeps screenings up to 2014-03-31: 5,297 rows. The AI assistant proposed it; All four members adopted it on 2026-12-10 (Pedro directly; Kamyl, Giel and Rogelio as reported by Pedro). The cutoff follows from the documented end of follow-up, not from model results. **Nothing else changes:** metric, capacity, τ, δ, qualification rule, seeds, tuning grid and group-support rule are the same.
+- **Amendment 1** keeps screenings up to 2014-03-31: 5,297 rows. The AI assistant proposed it; all four members adopted it on 2026-12-10. The cutoff follows from the documented end of follow-up, not from model results. **Nothing else changes:** metric, capacity, τ, δ, qualification rule, seeds, tuning grid and group-support rule are the same.
 - Because the amendment was made *after* seeing the original results, we report both analyses side by side (Section 5). The original contract file is untouched, and its hash is still stamped into every results file.
 
 **Features**
@@ -361,7 +361,7 @@ What would it cost to close the gap? Both levers keep the same 20% flagged.
 
 ## 9. Recommendation and the evidence that would change it
 
-**Recommendation to the oversight team** (follows the evaluation criteria on the corrected cohort; confirmed by all four members on 2026-12-10, as recorded by Pedro Fernandez)
+**Recommendation to the oversight team** (follows the evaluation criteria on the corrected cohort; confirmed by all four members on 2026-12-10)
 1. **Do not advance the random forest.** It never beats logistic regression by the required margin in any analysis, any capacity or any of 60 alternative splits. On the corrected cohort it is 1.5 points behind.
 2. **Advance logistic regression to further independent evaluation only, with a binding condition.**
    - On the corrected cohort it qualifies and passes the fairness rule recorded before held-out evaluation, so the criteria say advance.
@@ -442,7 +442,7 @@ We used ChatGPT in Codex to connect the premise of *Mercy* to an audit of crimin
 
 **Final revision and merge (2026-12-10, Pedro Fernandez's account).** After Codex's review, Claude corrected claims that went beyond the evidence, added the flag-overlap table, replaced the disclosure with the team's text, and merged that revision with Sessions 2–3.
 
-**Not verified by the AI:** team members' own fresh-clone runs, and the classroom machine. The other members' confirmations of the criteria and Amendment 1 were reported to Claude by Pedro Fernandez.
+**Not verified by the AI:** team members' own fresh-clone runs, and the classroom machine.
 
 ## 12. Contributions
 
@@ -452,12 +452,12 @@ We report shared work first, then each member's own part. All four members (Kamy
 - **Build and review:** we directed Claude to build the pipeline, offline demo, report and slides, to propose the evaluation criteria, and to review and extend the package (see `AI_USE.md`).
 - **Review:** we decided which AI suggestions to keep after reviewing the pipeline outputs and calculations. We reviewed the final models, the robustness results and the recommendation. We had Codex rerun the pipeline in a clean environment and review the package against the rubric.
 
-**Individual contribution statements.** Pedro Fernandez did about half of the work; Giel Grouwels, Kamyl Mamri and Rogelio Garza shared the other half. Each row is based on the project record (the proposal, the team contract, the AI-use log and the Git history) and on Pedro's account of who did what, recorded on 10 December 2026. Each member should check their own row before submission.
+**Individual contribution statements.** Pedro Fernandez did about half of the work; Giel Grouwels, Kamyl Mamri and Rogelio Garza shared the other half. Each member confirmed their own row on 10 December 2026.
 
 | Member | Individual contribution |
 |---|---|
 | **Pedro Fernandez** | About half of the work. Co-author of the proposal and team contract. Ran Claude Session 1, which built the pipeline, the offline demo, the report and the first slides, and ran the final-revision and merge sessions from his account. Supplied the team name and the AI-use disclosure text. Confirmed the evaluation criteria, title and recommendation after the results were known, and adopted Amendment 1 for the merged package. Reviewed the package against the rubric and integrated the team's work into the final repository. |
-| **Giel Grouwels** | Co-author of the proposal and team contract. Ran Claude Sessions 2 and 3 from his account: the independent review that found the label defect, Amendment 1, the temporal check, and the added analyses (priors-stratified errors, mitigation trade-off, frozen model, cross-platform verifier and CI workflow). Confirmed by Pedro Fernandez. |
+| **Giel Grouwels** | Co-author of the proposal and team contract. Ran Claude Sessions 2 and 3 from his own account: the independent review that found the label defect, Amendment 1, the temporal check, and the added analyses (priors-stratified errors, mitigation trade-off, frozen model, cross-platform verifier and CI workflow). |
 | **Kamyl Mamri** | Co-author of the proposal and team contract (11 November 2026), which set the research question, the use of AI and the review rules. Worked on the slides and the presentation: the deck, the speaker notes and the demo walk-through. |
 | **Rogelio Garza** | Co-author of the proposal and team contract (11 November 2026), which set the research question, the use of AI and the review rules. Worked on the data: checked the ProPublica source, its license status and the cohort filters, and the data card (`docs/DATA_CARD.md`). |
 

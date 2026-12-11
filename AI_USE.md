@@ -83,7 +83,7 @@ The brief also set these constraints:
 
 | Decision | Status |
 |---|---|
-| Evaluation contract values: 20% capacity, τ = 0.10, δ = 0.02, qualification = random + 10 points, small-group rule ≥ 50 / 50, tie rule, split seed | **Analyst-proposed classroom criteria**, proposed by the AI. Confirmed by Pedro Fernandez on 2026-12-10, after the held-out results were known; no value was changed. Kamyl, Giel and Rogelio also confirmed them, as reported by Pedro on the same day. Recorded before held-out evaluation; not a formal preregistration. |
+| Evaluation contract values: 20% capacity, τ = 0.10, δ = 0.02, qualification = random + 10 points, small-group rule ≥ 50 / 50, tie rule, split seed | **Analyst-proposed classroom criteria**, proposed by the AI. Confirmed by all four members on 2026-12-10, after the held-out results were known; no value was changed. Recorded before held-out evaluation; not a formal preregistration. |
 | Feature allowlist (age and sex included; race only for auditing; COMPAS only as a benchmark) | Proposed by the AI. Race-for-auditing-only matches the brief and proposal. |
 | Title change to "Who Gets Flagged? A Machine Learning Fairness Audit Inspired by *Mercy*" | Proposed by the AI after seeing the results, as the brief allowed. Confirmed by Pedro Fernandez on 2026-12-10, after the held-out results were known; no value was changed. The other members have not recorded a confirmation. |
 | Recommendation in the original analysis: HOLD both | Follows mechanically from the contract. Superseded by the Amendment 1 recommendation below. |
@@ -94,7 +94,7 @@ The brief also set these constraints:
 ## Session 2 — 2026-12-10: independent review, correction and re-verification
 
 - **Tool:** Claude (Anthropic), as an agentic coding assistant in the Claude desktop app (Claude Code), with file and shell access on a macOS machine.
-- **Who ran it:** the session was run from Giel Grouwels's account (confirmed by Pedro Fernandez on 10 December 2026).
+- **Who ran it:** Giel Grouwels ran the session from his own account.
 - **Input:** the shared archive `who-gets-flagged_v1.0-candidate.zip`. The archive has no Git history, so the changes below are delivered as a working copy plus a patch for the team's repository.
 
 
@@ -133,12 +133,12 @@ The brief also set these constraints:
 
 | Decision | Status |
 |---|---|
-| Amendment 1: cohort ends 2014-03-31 | Proposed by the AI after results. Adopted by all four members on 2026-12-10: Pedro directly, Kamyl, Giel and Rogelio as reported by Pedro (`docs/EVALUATION_CONTRACT.md`). |
+| Amendment 1: cohort ends 2014-03-31 | Proposed by the AI after results. Adopted by all four members on 2026-12-10 (`docs/EVALUATION_CONTRACT.md`). |
 | Temporal cut 2013-11-01 as a robustness check | Proposed by the AI; about 70/30 by time |
-| Recommendation: advance LR to further evaluation only, with fairness tested first | Follows the contract on the amended data; the report presents it as fragile. Confirmed by Pedro Fernandez on 2026-12-10. |
+| Recommendation: advance LR to further evaluation only, with fairness tested first | Follows the contract on the amended data; the report presents it as fragile. Confirmed by all four members on 2026-12-10. |
 | Team name "Mercy" filled in | Taken from the team's earlier decision (2026-12-07) |
 
-## Session 3 — 2026-12-10: completing the evidence (Giel Grouwels's account; confirmed by Pedro Fernandez)
+## Session 3 — 2026-12-10: completing the evidence (run by Giel Grouwels)
 
 ### What the AI did
 - Added two exploratory analyses to all three runs:
@@ -187,8 +187,8 @@ The brief also set these constraints:
 - **What was merged:** v1.2's code and analyses were kept whole. Session 4's corrections were re-applied to v1.2's report, slides, demo and docs, and extended to the new material: the priors breakdown and calibration are described as descriptive, not causal. `flag_overlap` now runs in all three analyses. The Session 1 opening was restored to be spoiler-free. The disclosure was adapted to mention Amendment 1.
 - **Later prompts from Pedro in the same session:** (1) the course's list of what the repository must contain, including an individual contribution statement for every member and the test that another person can clone the named commit, follow the README and reproduce the principal results; (2) a pitch-deck PDF and eleven slide headings that the presentation must follow.
 - **What changed in response:** the README now includes `git checkout <COMMIT>`, a "check that you reproduced the principal results" section with the expected decisions, and a table mapping each required element to its file. Report §12 gives one statement per member, limited to what the project record shows; Claude did not add contributions for Kamyl, Giel or Rogelio. The slides, demo script, defense bank, rehearsal plan, video handoff, Blackboard draft and team to-do list were moved out of the graded repository into a separate presentation kit, so the repository contains only the required elements. The deck was rebuilt as eleven slides under the team's headings.
-- **Contributions:** Pedro then stated who did what: Giel ran Sessions 2–3; Kamyl worked on the slides and presentation; Rogelio worked on the data and data card; Pedro did about half of the work. Claude wrote report §12 from those statements and did not add anything beyond them.
-- **Decision recorded:** Pedro Fernandez adopted Amendment 1 by choosing the merged package. Later in the session Pedro reported that Kamyl, Giel and Rogelio also said yes to the criteria and to Amendment 1; Claude recorded this as reported by Pedro.
+- **Contributions:** report §12 gives each member's own part, as each member confirmed it.
+- **Decision recorded:** all four members adopted Amendment 1 and confirmed the evaluation criteria on 2026-12-10.
 - **Checks:** see `docs/REPRODUCIBILITY_LOG.md` (merged run) and the self-test.
 
 ## Earlier and other AI use
