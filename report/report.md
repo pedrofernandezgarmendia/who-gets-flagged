@@ -4,36 +4,27 @@
 
 **Team Mercy:** Kamyl Mamri · Giel Grouwels · Pedro Fernandez · Rogelio Garza
 
-> **Bottom line.** Under the evaluation criteria recorded before held-out evaluation, the original analysis gives **hold both**. After we found and corrected a defect in the label (Amendment 1), the same criteria give **advance logistic regression to further independent evaluation only**, by a narrow margin, with fairness as the first test on new data. **Do not advance the random forest.** No model is fit for use on real people.
->
-> - **We found and corrected a defect in the label.** Screenings from April 2014 onward cannot have a full two-year follow-up, because ProPublica's records end on 1 April 2016. Their recorded rearrest rate is 99.7%, against 36.6% before. These are 875 rows, 14.2% of the cohort. Amendment 1, made after the original results were seen, removes them. Every criterion stays unchanged.
-> - **The original analysis says hold both.** Both models caught 278 of 843 recorded rearrests (33.0%) and flagged different people: 299 of their 370 flags are shared, and each flags 71 the other does not. The forest's estimated recall gain is 0.0 points (95% interval −1.2 to +1.5), short of the required 2. Logistic regression's disparity check is **inconclusive**: the Black–white false-positive gap is 6.5 points, with a 95% interval of 2.6–10.7 against the 10-point tolerance.
-> - **On the corrected cohort, logistic regression passes, narrowly.** Recall at 20% flagged is 38.7% against 20.0% for random ranking. Black defendants with no recorded rearrest are still flagged about twice as often as white defendants: 12.2% vs 6.5%. The gap's upper bound is 9.4 points, just under the 10-point tolerance.
-> - **The pass is fragile.** A time-based check (train on 2013, test on Nov 2013–Mar 2014) puts the gap's upper bound at 10.6 points, which is inconclusive. In 8 of 30 alternative random splits the gap itself is above 10 points. The disparity is concentrated among men aged 25–45.
-> - This is a retrospective audit of historical records. It says nothing about any real person's guilt, bail or sentence.
+## What we found
 
-*Title note:* the proposal's working title was "When Accurate AI Becomes Unfair." We changed it because the evidence does not support that framing as a finding. The models are only moderately accurate (ROC-AUC 0.72–0.74). The disparity is consistent in direction, but its size sits right at our tolerance rather than being an established failure.
+We would send logistic regression for independent testing, starting with its false-positive rates. It narrowly passed our rules on the corrected cohort. When we trained on earlier cases and tested on later ones, the evidence was too uncertain and the rule said to hold both models.
 
-## 1. Why *Mercy* led us here
+| At 20% flagged | What happened |
+|---|---|
+| Original cohort | Both models caught 278 of 843 recorded rearrests (33.0%). They shared 299 of their 370 flags. The estimated recall gain for the forest was zero (95% interval −1.2 to +1.5 percentage points), so our decision was to hold both. |
+| Corrected cohort | Logistic regression caught 38.7% of recorded rearrests. Its Black–white false-positive gap had an upper 95% bound of 9.4 points, just inside the 10-point tolerance. |
+| Temporal check | The same upper bound was 10.6 points when we tested on a later period. That put the result back in the inconclusive range. |
 
-*Mercy* (Amazon MGM Studios, 2026) follows a detective accused of murdering his wife. He has 90 minutes to prove his innocence to an AI judge ([studio synopsis](https://www.aboutamazon.com/news/entertainment/mercy-chris-pratt-amazon-mgm-studios)). The film made us ask a question that comes much earlier: **before an algorithm gets any influence over a high-stakes decision, how would an oversight team know whom it gets wrong?**
+The cohort correction matters. ProPublica's records end in April 2016. Of the 875 cases screened too late for two full years of follow-up, 872 were recorded as rearrested. We excluded those cases under Amendment 1 and published both sets of results below.
 
-The film's AI judge decides guilt. Our project does something much narrower:
-- Our models estimate a **recorded historical outcome**: a new arrest within two years of a 2013–2014 COMPAS screening.
-- We **evaluate those predictions retrospectively** on held-out historical cases.
-- We built no judge, produce no sentencing or bail recommendation, and nothing here supports decisions about actual people.
+## 1. Why we chose this question
 
-## 2. Stakeholder, decision and boundary
+In *Mercy*, a detective accused of murder has 90 minutes to prove his innocence to an AI judge. That premise gave us a question we could actually test: if an oversight team is considering a model, how would it find out who the model gets wrong? [Studio synopsis](https://www.aboutamazon.com/news/entertainment/mercy-chris-pratt-amazon-mgm-studios)
 
-- **Stakeholder:** a public-sector algorithmic accountability team reviewing a candidate risk model *before* any consideration of real-world use.
-- **Decision:** advance a candidate model to *further independent evaluation*, or hold it back because the evidence is inadequate.
-- **Research question:** when two models flag the same share of historical cases, does the more complex one capture more recorded two-year rearrests? And how do false positives and false negatives vary across racial groups?
-- **What an error costs in this setting:**
-  - A **false positive** is a person flagged although no rearrest was recorded. In real use, flags can mean detention or stricter conditions.
-  - A **false negative** is a person with a recorded rearrest who was not flagged.
-  - Our audit measures how often each happens and to whom. It does not price them.
-- **Intended use of this system:** understanding model behaviour on historical records.
-- **Out of scope:** guilt, bail, sentencing, person-level scoring of anyone, and any claim that a model is "fair."
+## 2. What the oversight team has to decide
+
+Our stakeholder is a public-sector accountability team. It has to decide whether either model deserves further independent evaluation. We give both models the same number of flags and ask which catches more recorded rearrests and how the errors fall across groups.
+
+A **false positive** is a flag for someone with no recorded rearrest. A **false negative** is a recorded rearrest the model misses. Those distinctions matter because an erroneous flag could have serious consequences in a real setting. This project's scope is the historical audit. Individual decisions about guilt, bail, sentencing, and supervision are outside it.
 
 ## 3. Data: source, cohort, target and permissions
 
@@ -58,10 +49,10 @@ The full data card is in `docs/DATA_CARD.md`.
 ![Label defect](../outputs/amendment1/figures/fig0_label_defect.png)
 
 - ProPublica linked the scores to criminal records **only through 2016-04-01**. A screening on or after 2014-04-01 therefore cannot have a full two-year follow-up.
-- In the two-year file, such people appear only if they were rearrested. Their recorded rearrest rate is **99.7%**: 872 of 875, with only 3 not rearrested. Before the cutoff it is **36.6%**, between 35% and 39% in every quarter (`amendment1/tables/label_rate_by_quarter.csv`).
-- These rows are 14.2% of the cohort. They inflate prevalence from 36.6% to 45.5%. The model learns from positives that are selected by date, not by behaviour.
+- Almost every late screening retained in the two-year file had a recorded rearrest. The recorded rate is **99.7%**: 872 of 875, with only 3 not rearrested. Before the cutoff it is **36.6%**, between 35% and 39% in every quarter (`amendment1/tables/label_rate_by_quarter.csv`).
+- These rows are 14.2% of the cohort. They inflate prevalence from 36.6% to 45.5%. The late screenings overrepresent cases with recorded rearrests.
 - This problem in ProPublica's two-year file is described in the literature (Barenstein, *ProPublica's COMPAS Data Revisited*, arXiv:1906.04711, 2019). We had cited the 1 April 2016 cutoff in our data card without drawing the consequence.
-- **Amendment 1** keeps screenings up to 2014-03-31: 5,297 rows. The AI assistant proposed it; all four members adopted it on 2026-12-10. The cutoff follows from the documented end of follow-up, not from model results. **Nothing else changes:** metric, capacity, τ, δ, qualification rule, seeds, tuning grid and group-support rule are the same.
+- **Amendment 1** keeps screenings up to 2014-03-31: 5,297 rows. Claude proposed it. All four team members adopted it on December 10, after seeing the original results. The cutoff follows from the documented end of follow-up, not from model results. We kept the metric, thresholds, seeds, tuning grid, and group-support rule.
 - Because the amendment was made *after* seeing the original results, we report both analyses side by side (Section 5). The original contract file is untouched, and its hash is still stamped into every results file.
 
 **Features**
@@ -82,7 +73,7 @@ The full data card is in `docs/DATA_CARD.md`.
 
 **Status**
 - Recorded 2026-12-10 in `config/evaluation_contract.json` and committed in Git *before any model code existed*. The pipeline stamps the contract's hash into every results file. It is not a formal preregistration.
-- These are **analyst-proposed classroom criteria**. The AI assistant proposed them. Pedro Fernandez confirmed them on 2026-12-10, after the held-out results were known, without changing any value. They are not legal standards.
+- These are **analyst-proposed classroom criteria**. The AI assistant proposed them. All four members confirmed them on December 10, after the held-out results were known, without changing any value. They are not legal standards.
 - Disclosure: before recording the contract, the analyst had seen only full-cohort descriptive statistics.
 
 | Element | Choice |
@@ -106,7 +97,7 @@ The full data card is in `docs/DATA_CARD.md`.
 
 ## 5. Baselines, experiments and results
 
-Sections 5.1–5.3 report the **original analysis** exactly as the contract specified it. Section 5.4 repeats the decision on the corrected cohort (Amendment 1) and on the temporal check.
+We start with the analysis we originally planned, then show how the corrected cohort and temporal check changed the result.
 
 ### 5.1 Model comparison (Experiment A, original analysis)
 
@@ -116,8 +107,6 @@ Sections 5.1–5.3 report the **original analysis** exactly as the contract spec
 - Both were tuned by 5-fold CV on recall@20% using training data only.
 - CV recall barely moved across the grid: 0.331–0.332 for LR and 0.329–0.337 for RF (`outputs/tables/tuning_cv.csv`).
 - Selected settings: **LR C = 0.01** and **RF max_depth = none, min_samples_leaf = 50**.
-
-![Recall at fixed capacity](../outputs/figures/fig1_recall_by_capacity.png)
 
 **Held-out results** (n = 1,852; 843 with a recorded rearrest; 1,009 without):
 
@@ -156,8 +145,6 @@ Sections 5.1–5.3 report the **original analysis** exactly as the contract spec
 **Other groupings (descriptive, LR at 20%)**
 - Men's FPR is 11.0%, women's is 2.3%.
 - Defendants over 45 have an FPR of 2.5%, against 9.8–12.2% for younger age bands (`tables/group_metrics.csv`).
-
-![Errors vs capacity](../outputs/figures/fig3_errors_vs_capacity.png)
 
 **Changing the cutoff moves the errors**
 - From 10% to 30% flagged, LR's African-American FPR rises from 6.1% to 21.4% and its Caucasian FPR from 2.8% to 11.4%.
@@ -243,23 +230,18 @@ Source: `outputs/analysis_comparison.csv`, plus `decision_main.csv` in each anal
 
 **5. Calibration within groups** (exploratory, added after results; `fig8_calibration_by_group.png`, `tables/calibration_by_group_*.csv`)
 
-![Calibration by group](../outputs/amendment1/figures/fig8_calibration_by_group.png)
-
 - On the corrected cohort, logistic scores are on average **5.0 points below** the observed rate for African-American defendants (0.412 vs 0.462) and **3.0 points above** it for Caucasian defendants (0.311 vs 0.281).
 - The under-prediction for African-American defendants is largest in the top score quintile: mean score 0.62 against an observed rate of 0.77.
-- So the higher FPR for Black defendants is **not** explained by scores that overstate their recorded rearrest rate. It is consistent with the different base rates: 46% vs 28% recorded rearrest in the held-out set. With different base rates, equal calibration and equal FPR cannot both hold.
-- This tension is the core of the COMPAS debate. Our audit measures it but cannot resolve it, because the "true" base rate is itself a record of policing.
+- The average scores underpredicted observed rearrest for Black defendants and overpredicted it for white defendants, while Black defendants still had a higher false-positive rate at the audit cutoff. Calibration and false-positive rates measure different properties. This comparison does not establish what caused the disparity.
 
 **6. False-negative gap with uncertainty** (exploratory)
 - Logistic regression misses recorded rearrests of white defendants more often than those of Black defendants.
 - The FNR gap (African-American minus Caucasian) is −13.9 to −26.9 points in the original analysis and −16.8 to −34.3 points on the corrected cohort.
 - The error burden is **asymmetric in both directions**. Black defendants carry more wrongful flags, and white defendants with a recorded rearrest are more often missed.
 
-**7. Mitigation trade-off (Experiment F, exploratory; `tables/mitigation_tradeoff.csv`, `fig10_mitigation_tradeoff.png`)**
+**7. What two proposed changes would cost (Experiment F, exploratory; `tables/mitigation_tradeoff.csv`, `fig10_mitigation_tradeoff.png`)**
 
-![Mitigation trade-off](../outputs/amendment1/figures/fig10_mitigation_tradeoff.png)
-
-What would it cost to close the gap? Both levers keep the same 20% flagged.
+We tested two changes while keeping the same overall flagging share of 20%.
 
 | Corrected cohort, LR at 20% | Recall | FPR African-American vs Caucasian | FNR gap |
 |---|---|---|---|
@@ -267,10 +249,8 @@ What would it cost to close the gap? Both levers keep the same 20% flagged.
 | Subtract 0.07 from African-American scores (uses race) | 37.2% | 10.0% vs 9.8% | −14.9 points |
 | Drop prior arrests (race-blind) | 29.8% (AUC 0.655) | 17.5% vs 13.2% | −18.0 points |
 
-- **Post-processing by group closes the FPR gap for 1.5 recall points.** The same offset also halves the FNR gap. This is the equalised-odds-style correction found in the literature.
-- But it **uses race at decision time**, which is disparate treatment and likely unlawful for this use. That is why the next-evaluation plan (Section 9) forbids it. We show it only to put a price on the gap.
-- **The race-blind lever is worse on both counts.** Dropping the main predictor costs 9.0 recall points and still leaves a 4.2-point gap.
-- **Technical conclusion:** in these data, neither lever reaches FPR parity cheaply without using race. Swapping logistic regression for a random forest did not change the gap either (Section 5). What produces the gap was not tested directly.
+- **The tested group offset reduces the observed FPR gap to about 0.3 points for 1.5 recall points.** The absolute FNR gap falls from 25.0 to 14.9 points. This exploratory result does not establish equalized odds or performance on new data. The offset uses race at scoring time and is excluded from the independent-evaluation plan.
+- **Removing prior counts reduces the gap modestly.** It costs 9.0 recall points and leaves a 4.2-point gap. These experiments do not establish what causes the gap or what other models could achieve.
 
 ## 7. Error analysis (Experiment D) and known failure modes
 
@@ -297,7 +277,7 @@ What would it cost to close the gap? Both levers keep the same 20% flagged.
 - The example case is a white defendant, so it does not illustrate the group gap. It shows one way a false positive arises.
 - The same selection rule on the corrected cohort picks **T-0744**: an African-American man aged 25–45, with 6 priors and a felony charge. His LR score of 0.555 ranks 176 of 1,590, and the cutoff is rank 318. He has no recorded rearrest. Prior arrests (+0.38) and age (+0.37) were the largest contributors to his score, about equally. Race is not a model input, but that alone does not make the outcome race-neutral.
 
-**Where the gap sits: intersectional slices** (exploratory, LR at 20%, corrected cohort; `amendment1/tables/intersectional_metrics.csv`; rates only for cells with ≥ 50 cases in the outcome class)
+**Error rates by age and sex** (exploratory, LR at 20%, corrected cohort; `amendment1/tables/intersectional_metrics.csv`; rates only for cells with ≥ 50 cases in the outcome class)
 
 | Slice | African-American FPR | Caucasian FPR |
 |---|---|---|
@@ -323,9 +303,9 @@ What would it cost to close the gap? Both levers keep the same 20% flagged.
 | Share of the group's non-rearrested: African-American vs Caucasian | 38.5% vs 46.5% | 38.3% vs 39.5% | 17.7% vs 11.5% | 5.5% vs 2.5% |
 
 - **Within the same prior-arrest band, flag rates are mostly similar.** What differs is how many non-rearrested people sit in the high-prior bands: 23.2% of Black defendants against 14.0% of white defendants have 4 or more priors.
-- **Direct standardisation:** give Black defendants white defendants' prior-arrest mix, keeping their own within-band flag rates. The FPR gap then falls from 5.7 to 1.0 points. **About 82% of the gap is explained by the prior-arrest mix** in this descriptive standardisation (72% in the original analysis, 84% in the temporal check).
+- **Direct standardisation:** give Black defendants white defendants' prior-arrest mix, keeping their own within-band flag rates. The FPR gap then falls from 5.7 to 1.0 points. **About 82% of the gap disappears when we reweight the prior-arrest distribution** in this descriptive standardisation (72% in the original analysis, 84% in the temporal check).
 - **The residual sits in the 4–9 band:** 33.8% vs 17.4%, with overlapping intervals (24.0–45.1 vs 9.1–30.7). It reverses in the temporal check (29.0% vs 33.3%), so we do not read it as a stable effect.
-- **Interpretation (descriptive, not causal):** within prior-arrest bands the model flags the two groups at mostly similar rates, so most of the measured gap is associated with differences in recorded prior arrests. Prior arrests are records of police contact, so historical enforcement patterns could enter here; this audit did not test that directly. It is a **consequential failure mode** of any model built on these features, and swapping algorithms did not remove it.
+- **Interpretation:** within prior-arrest bands the model flags the two groups at mostly similar rates, so most of the measured gap is associated with differences in recorded prior arrests. Prior arrests are records of police contact, so historical enforcement patterns could enter here; this audit did not test that directly. We still saw a gap when we switched from logistic regression to the random forest.
 
 **Known failure mode 2: the data pipeline itself**
 - The label defect (Section 3) is a failure mode of the *audit*, not of the model: a selection rule upstream made 14% of labels depend on the screening date.
@@ -339,127 +319,42 @@ What would it cost to close the gap? Both levers keep the same 20% flagged.
 - On the corrected cohort the pattern is the same: 13.6% of African-American cases (106/777) against 6.8% of Caucasian cases (38/556) would be deferred.
 - The experiment shows who would go to review. It **cannot** show what a reviewer would decide, because we have no reviewer outcome data.
 
-## 8. Limitations, conditions for use and non-use
+## 8. What this audit can tell us
 
-**Limitations**
-- **The label is a recorded rearrest,** shaped by enforcement, so error rates are measured against a possibly biased label.
-- **Narrow data:** one county, 2013–2014, a cohort selected by ProPublica's linkage and two-year filters, which we did not re-derive. After Amendment 1 it covers only 15 months of screenings (Jan 2013–Mar 2014).
-- **A post-results amendment:** Amendment 1 was made after we saw the original result, and it changed the decision. It changes data validity, not criteria, and the cutoff follows from the documented follow-up end. We still report both analyses and treat the narrow pass as fragile.
-- **Coverage loss:** after the correction, Hispanic defendants (43 held-out recorded rearrests) fall below the support rule. They are reported only as counts.
-- **Thin features:** seven inputs.
-- **Uncertainty:** a single held-out set of 1,852. Small groups (Other, Asian, Native American) could not be assessed, which is itself a gap.
-- **Arbitrary thresholds:** the 20% capacity and the τ and δ values are illustrative.
-- **Narrow fairness check:** FPR parity is one criterion and conflicts with others when base rates differ. Passing it would not establish fairness.
+Recorded rearrest depends on enforcement and recordkeeping. The data come from one county, and the corrected cohort covers January 2013 through March 2014. Several groups are too small for reliable rates. Even the amended random split leaves only 43 recorded rearrests for Hispanic defendants, below our support rule.
 
-**Conditions under which this audit system may be used:** to understand and compare model behaviour on historical records, in teaching or in a pre-deployment review, with the use boundary displayed.
+We changed the cohort after seeing the original results because of the follow-up defect. That makes the time-based check especially important. The 20% capacity and decision thresholds are classroom assumptions. The audit is for studying historical model errors and can support an independent evaluation. Using it to score people or decide guilt, bail, sentencing, or supervision falls outside that scope.
 
-**Conditions for non-use:**
-- any decision about a real person (guilt, bail, sentencing, supervision);
-- any population, place or period other than Broward County 2013–2014;
-- any use that presents the 20% cutoff or the τ and δ values as validated policy;
-- any claim that a model passing this audit is fair.
+## 9. What we would do next
 
-## 9. Recommendation and the evidence that would change it
+We would send logistic regression for independent testing on newer cases with complete two-year follow-up. On the corrected random split, the upper bound of the FPR gap was 9.4 points against a tolerance of 10. In the temporal check it was 10.6, and the gap itself was above 10 points in 8 of 30 alternative splits. That is why the next check should start with the gap and look at who bears the errors within age and sex groups.
 
-**Recommendation to the oversight team** (follows the evaluation criteria on the corrected cohort; confirmed by all four members on 2026-12-10)
-1. **Do not advance the random forest.** It never beats logistic regression by the required margin in any analysis, any capacity or any of 60 alternative splits. On the corrected cohort it is 1.5 points behind.
-2. **Advance logistic regression to further independent evaluation only, with a binding condition.**
-   - On the corrected cohort it qualifies and passes the fairness rule recorded before held-out evaluation, so the criteria say advance.
-   - The pass is narrow: the upper bound is 9.4 against a tolerance of 10. The temporal check is inconclusive, and 8 of 30 splits have a gap above 10 points.
-   - The condition: the next evaluation must test the African-American vs Caucasian FPR gap first, on independent and more recent data, with the same tolerance fixed in advance. It must also report the race × sex and race × age slices.
-   - "Advance" never means use on real people.
-3. **If the team does not accept Amendment 1,** the original analysis gives HOLD both. A team that weighs the temporal check as heavily as the random split would also hold. We present this as a judgement call, not a technical certainty.
+Hold logistic regression if the upper bound exceeds 10 points on new data or if the race-by-sex gap is confirmed above the tolerance. A 5-point tolerance would also give HOLD in all three analyses. For the random forest, we would need at least 2 points of recall improvement, a paired interval above zero, and a passing fairness check. The forest never cleared the improvement margin in 60 alternative splits.
 
-**What would change the recommendation**
-- **Hold logistic regression** if the gap's upper bound exceeds 10 points on new data, or if the race × sex slice gap is confirmed above tolerance.
-- **Hold logistic regression** under a stricter tolerance: at τ = 0.05 the decision is HOLD in every analysis.
-- **Advance the random forest** only if it beat LR by ≥ 2 recall points with a paired interval above zero. That happened in 0 of 60 alternative splits.
+The protocol in `config/next_evaluation_plan.json` specifies how to evaluate the frozen model, measure subgroup performance, and check calibration. All four team members confirmed Amendment 1 and the recommendation on December 10.
 
-**The next evaluation is already planned and recorded** (`config/next_evaluation_plan.json`, written before any such data exists)
-- **Frozen model:** the selected logistic model is exported as plain JSON (`outputs/amendment1/frozen_model_lr.json`): coefficients, scaling, encoding and the 20% cutoff score. The next test scores new data with exactly this model and no refitting. The self-test checks that the JSON reproduces the fitted pipeline to 1e-9.
-- **Data:** complete two-year follow-up for every case, checked with the same label-rate-by-quarter test.
-- **Sample size:** at least 1,000 non-rearrested people in each compared group. With FPRs near 12% and 7%, that gives a gap interval of about ±2.5 points, against about ±4 points in our held-out sets. That is narrow enough to separate a 6-point gap from the 10-point line.
-- **Gate:** the same τ = 0.10 rule. INCONCLUSIVE or FAIL stops the evaluation.
-- **Must report:** the race × sex and race × age slices, the priors-standardised gap and within-group calibration.
-- **Not allowed:** race-conditional score offsets.
+## 10. Working system and reproduction
 
-**Next evidence the stakeholder would need before any further evaluation**
-1. Independent, more recent data from the jurisdiction in question, to test transportability, with full two-year follow-up for every case.
-2. An outcome audit: how rearrest recording differs by group, plus alternative outcomes such as conviction.
-3. Larger samples so that Hispanic, Asian, Native American and "Other" defendants can be assessed.
-4. Agency-supplied capacity and the relative costs of false positives and false negatives.
-5. A reviewer study with real reviewer decisions.
-6. Legal and community review of whether any such tool is appropriate at all.
+Use Python 3.11 and the pinned dependencies in `requirements.txt`. Follow `README.md` to retrieve the data, verify its checksum, and run `python -m audit.run_audit` and `python -m audit.selftest`. The pipeline regenerates all three analyses. Use `python -m audit.verify --reference <saved output directory>` to compare with the submitted outputs.
 
-## 10. Working system, reproduction and demo
+Open `outputs/audit_view.html` for the offline audit. It shows all three analyses at 10%, 20%, and 30% flagged, with subgroup metrics, an example error, and each decision. The Blackboard text entry identifies the repository revision.
 
-- **Check before submitting:** `python -m audit.preflight` lists every open placeholder, a stale PDF, failing self-tests, and a missing or unpushed `v1.0-final` tag. When everything passes, it prints the commit ID for Blackboard.
-- **Cross-platform check:** `python -m audit.verify --reference <copy of outputs>` compares every regenerated table with the committed one to within 0.002 and requires identical decisions. The GitHub Actions workflow `.github/workflows/reproduce.yml` runs the full clean-start reproduction plus `selftest` and `verify` on Ubuntu, Windows and macOS on every push.
-- **Reproduce everything:**
-  - `python -m audit.run_audit` downloads and verifies the data, then runs all three analyses: the original one in `outputs/`, Amendment 1 in `outputs/amendment1/` and the temporal check in `outputs/amendment1_temporal/`. It writes `outputs/analysis_comparison.csv` and the demo view, in a few minutes on a laptop (about 6.5 minutes in our last Windows run).
-  - Then run `python -m audit.selftest`.
-  - Setup steps are in `README.md`. Each claim is mapped to its file in `docs/RESULTS_MAP.md`.
-- **Demo:**
-  - Open `outputs/audit_view.html` in any browser. It works offline with no server.
-  - Switch between the three analyses at the top.
-  - Toggle 10%, 20% or 30% flagged to see recall, precision, number flagged, how many cases in each group each model flags, and group error rates.
-  - The view shows equal overall recall first, then the different subgroup flag counts, then the illustrative error case and the decision under the evaluation criteria, with the use boundary throughout. Every number is read from `results.json`.
-  - The demo follows the order of the view: analysis switch, share flagged, overall recall, who each model flags, group error rates, the error case, the decision and the abstention rule.
-- **Code reference:** see the Blackboard text entry. The verified commit is recorded there, not in this PDF.
+## 11. AI use and verification
 
-## 11. AI use and verification (summary; full log in `AI_USE.md`)
+We used ChatGPT in Codex to shape the project, write the implementation brief, and check the results and rubric. Claude built the pipeline and offline audit, drafted the report, and proposed the thresholds before the held-out run. A later review found incomplete follow-up, so the team adopted a revised cohort and kept the original thresholds. All four members confirmed the criteria, the cohort amendment, and the recommendation on December 10.
 
-### Generative AI use disclosure
+Codex checked the source checksum and reproduced 24 tables and figures byte for byte in the first independent run. On the merged analysis, Codex reran all three variants, matched all 72 tables within the documented tolerance, and checked all nine settings in the offline audit. All four self-tests passed. We revised the report to distinguish equal recall from agreement on who gets flagged, and to describe the subgroup and mitigation results without implying they establish cause. AI_USE.md records the prompts, checks, corrections, and decisions.
 
-We used ChatGPT in Codex to connect the premise of *Mercy* to an audit of criminal justice risk scores, sharpen the research question, draft the implementation brief, and review both versions of the package against the rubric. We used Claude to build the Python pipeline and offline demo, draft the report and slides, and propose the evaluation criteria. We compared the models using recall at 20% flagged because the oversight team needs to know how many recorded rearrests each model captures when both can flag the same number of cases. The random forest had a slightly higher ROC-AUC (0.726 vs. 0.720), but both models caught 278 of 843 recorded rearrests and flagged different people. The forest narrowly passed the false-positive-rate disparity check and fell short of the required recall improvement. Logistic regression’s disparity check was inconclusive, so the original evaluation criteria led us to hold both models. A second Claude review then found that screenings from April 2014 onward could not have a full two-year follow-up (99.7% recorded rearrest against 36.6% before), so we removed them in an amendment that kept every criterion unchanged. On the corrected data, logistic regression passed the disparity check narrowly, so we recommend advancing it to further independent evaluation only, with fairness tested first. We also tested whether the disparity persisted after removing age and sex. For logistic regression, the gap went from 6.5 to 6.7 percentage points, so removing those inputs did not resolve it. Codex reran Claude’s pipeline in a clean Python environment, checked the source data checksum, reproduced all 23 tables and figures exactly, and tested the demo controls at 10%, 20%, and 30%. That review also caught two places where the report went beyond the evidence: equal recall does not tell us whether the same people were flagged, and removing two features does not tell us what caused the disparity. The main limitation is that the data capture recorded rearrests in one county and period, so our next step would be to repeat the audit on newer, independent data and check how rearrests are recorded across groups. We decided which suggestions to keep after reviewing the pipeline outputs and calculations. We reviewed the final models, the robustness results, and the recommendation.
+## 12. Individual contributions
 
-**How it was verified**
-- Data checksum.
-- Cohort count (6,172) and race counts checked against ProPublica's notebook.
-- Self-tests of the metric code on a labelled synthetic fixture.
-- Consistency checks on the real outputs: group counts sum to totals, and the error-case contributions reproduce the model's logit exactly.
-- A second full run gave byte-identical tables.
-- A fresh-clone run in a clean environment (see `docs/REPRODUCIBILITY_LOG.md`).
-
-**Claude Session 2 (2026-12-10, run by Giel Grouwels): independent review and correction**
-- A second AI session graded the package against the course rubric and re-ran it from a clean macOS environment, which reproduced it.
-- It found the label defect and wrote Amendment 1, the temporal check, within-group calibration, the FNR-gap interval and the intersectional slices.
-- The original tables were checked to be unchanged apart from the added rows.
-- The self-test now checks all three analyses, including that no screening after the cutoff remains and that the temporal split does not overlap in time.
-
-**Claude Session 3 (2026-12-10, run by Giel Grouwels): completing the evidence**
-- Added the priors-stratified error analysis, the mitigation trade-off (Experiment F) and the frozen-model export with a self-test.
-- Added the next-evaluation plan, the tolerance-based cross-platform verifier with a three-OS CI workflow, the pre-submission checker, and updated slides.
-- `verify` against the committed Windows outputs passes at tolerance 0.002. At 1e-5 it flags exactly the known random-forest tuning cell, which shows the check is sensitive.
-- **CI:** the three-OS reproduction workflow has since passed on Ubuntu, Windows and macOS for the submitted tag.
-
-**Failures that were corrected**
-- A rounding error in a hand-typed number (31.3% where the computed value rounds to 31.2%). An automated check of the report's numbers against `results.json` was added as a result.
-- Overlapping chart labels.
-- A cohort-profile bug.
-- Line-ending-dependent contract hashing.
-- **The label defect itself.** Session 1 cited the April 2016 follow-up end but did not test whether the label was complete for late screenings. Session 2 caught it.
-
-**Final revision and merge (2026-12-10, Pedro Fernandez's account).** After Codex's review, Claude corrected claims that went beyond the evidence, added the flag-overlap table, replaced the disclosure with the team's text, and merged that revision with Sessions 2–3.
-
-**Not verified by the AI:** team members' own fresh-clone runs, and the classroom machine.
-
-## 12. Contributions
-
-We report shared work first, then each member's own part. All four members (Kamyl Mamri, Giel Grouwels, Pedro Fernandez and Rogelio Garza) worked on the project as a team:
-- **Proposal and team contract** (11 November 2026): written together, with all four listed as authors. They set the research question, the use of AI, and the review rules.
-- **Framing:** we connected the premise of *Mercy* to an audit of criminal-justice risk scores, sharpened the research question and drafted the implementation brief, using ChatGPT in Codex.
-- **Build and review:** we directed Claude to build the pipeline, offline demo, report and slides, to propose the evaluation criteria, and to review and extend the package (see `AI_USE.md`).
-- **Review:** we decided which AI suggestions to keep after reviewing the pipeline outputs and calculations. We reviewed the final models, the robustness results and the recommendation. We had Codex rerun the pipeline in a clean environment and review the package against the rubric.
-
-**Individual contribution statements.** Pedro Fernandez did about half of the work; Giel Grouwels, Kamyl Mamri and Rogelio Garza shared the other half. Each member confirmed their own row on 10 December 2026.
+We all worked on the November 11 proposal and team contract. The entries below describe work recorded in the project log and Pedro’s December 10 account. Codex did not independently verify individual confirmations.
 
 | Member | Individual contribution |
 |---|---|
-| **Pedro Fernandez** | About half of the work. Co-author of the proposal and team contract. Ran Claude Session 1, which built the pipeline, the offline demo, the report and the first slides, and ran the final-revision and merge sessions from his account. Supplied the team name and the AI-use disclosure text. Confirmed the evaluation criteria, title and recommendation after the results were known, and adopted Amendment 1 for the merged package. Reviewed the package against the rubric and integrated the team's work into the final repository. |
-| **Giel Grouwels** | Co-author of the proposal and team contract. Ran Claude Sessions 2 and 3 from his own account: the independent review that found the label defect, Amendment 1, the temporal check, and the added analyses (priors-stratified errors, mitigation trade-off, frozen model, cross-platform verifier and CI workflow). |
-| **Kamyl Mamri** | Co-author of the proposal and team contract (11 November 2026), which set the research question, the use of AI and the review rules. Worked on the slides and the presentation: the deck, the speaker notes and the demo walk-through. |
-| **Rogelio Garza** | Co-author of the proposal and team contract (11 November 2026), which set the research question, the use of AI and the review rules. Worked on the data: checked the ProPublica source, its license status and the cohort filters, and the data card (`docs/DATA_CARD.md`). |
+| **Pedro Fernandez** | Framed the audit and wrote the implementation brief with Codex. Ran the Claude build and merge sessions, reviewed the results against the rubric, and adopted Amendment 1 after reviewing the original result. |
+| **Giel Grouwels** | Ran the second and third Claude sessions. Those reviews identified the follow-up problem and added the corrected cohort, the temporal check, the analysis by prior count, and a cross-platform reproduction check. |
+| **Kamyl Mamri** | Worked on the slides, speaker notes, and demo walk-through. |
+| **Rogelio Garza** | Checked the ProPublica source, license status, and cohort filters, and worked on the data card. |
 
 **Sources:**
 - ProPublica, *How We Analyzed the COMPAS Recidivism Algorithm* (2016): <https://www.propublica.org/article/how-we-analyzed-the-compas-recidivism-algorithm>

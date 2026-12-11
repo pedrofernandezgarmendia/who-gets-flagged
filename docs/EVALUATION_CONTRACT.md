@@ -1,6 +1,6 @@
 # Evaluation contract (recorded 2026-12-10, before held-out results)
 
-**Status:** analyst-proposed classroom criteria. The AI assistant proposed these values. **The team has not confirmed them yet** (see "Team confirmation" below). The machine-readable copy that the pipeline actually reads is [`config/evaluation_contract.json`](../config/evaluation_contract.json). The pipeline writes that file's SHA-256 into `outputs/results.json`, so a reviewer can check that the criteria used are the criteria recorded here. Git history shows this file was committed before any model code or result existed.
+**Status:** analyst-proposed classroom criteria. The AI assistant proposed these values. All four team members confirmed them after seeing the held-out results, without changing the criteria (see the confirmation table below). The machine-readable copy that the pipeline actually reads is [`config/evaluation_contract.json`](../config/evaluation_contract.json). The pipeline writes that file's SHA-256 into `outputs/results.json`, so a reviewer can check that the criteria used are the criteria recorded here. Git history shows this file was committed before any model code or result existed.
 
 **Prior exposure, disclosed:** before writing this contract the analyst looked only at full-cohort descriptive statistics: 6,172 rows, overall prevalence 45.5%, race counts and race-level prevalence, and missingness. No model had been fit and no held-out metric had been computed.
 

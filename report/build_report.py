@@ -30,23 +30,23 @@ CANDIDATES = [
 ]
 
 CSS = """
-@page { size: Letter; margin: 16mm 15mm 16mm 15mm; }
+@page { size: Letter; margin: 13mm 15mm; }
 body { font-family: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif; font-size: 10.2pt;
-       line-height: 1.42; color: #191919; }
-h1 { font-size: 19pt; margin: 0 0 4pt; color: #14213d; line-height: 1.2; }
-h2 { font-size: 13.2pt; color: #14213d; border-bottom: 1.5px solid #c9d1de; padding-bottom: 2pt;
-     margin: 16pt 0 6pt; break-after: avoid; }
+       line-height: 1.42; color: #000; background: #fff; }
+h1 { font-size: 19pt; margin: 0 0 4pt; line-height: 1.2; }
+h2 { font-size: 13.2pt; break-after: avoid;
+     margin: 14pt 0 6pt; }
 h3 { font-size: 11pt; margin: 11pt 0 4pt; break-after: avoid; }
 p { margin: 4pt 0 6pt; }
-blockquote { margin: 8pt 0; padding: 7pt 10pt; background: #f2f5fa; border-left: 4px solid #14213d; }
+blockquote { margin: 8pt 0; padding: 0 0 0 10pt; border-left: 0.75pt solid #000; }
 blockquote p { margin: 2pt 0; }
 table { border-collapse: collapse; width: 100%; margin: 6pt 0 8pt; font-size: 9pt; break-inside: avoid; }
-th, td { border: 1px solid #d6dbe3; padding: 3pt 5pt; vertical-align: top; text-align: left; }
-th { background: #eef1f6; }
-img { max-width: 100%; display: block; margin: 6pt auto; break-inside: avoid; }
+th, td { border: 0.5pt solid #000; padding: 3pt 5pt; vertical-align: top; text-align: left; }
+th { font-weight: 700; }
+img { max-width: 100%; display: block; margin: 6pt auto; break-inside: avoid; filter: grayscale(100%); }
 p:has(> img) { break-inside: avoid; }
-code { font-family: Consolas, Menlo, monospace; font-size: 8.8pt; background: #f3f3f3; padding: 0 2px; }
-a { color: #1a55a8; }
+code { font-family: Consolas, Menlo, monospace; font-size: 8.8pt; }
+a, a:visited { color: #000; text-decoration: underline; }
 ol, ul { margin: 3pt 0 6pt 16pt; padding-left: 6pt; }
 li { margin: 1.5pt 0; }
 """

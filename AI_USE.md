@@ -1,12 +1,10 @@
 # AI use and verification log
 
-### Generative AI use disclosure
+## Generative AI use disclosure
 
-We used ChatGPT in Codex to connect the premise of *Mercy* to an audit of criminal justice risk scores, sharpen the research question, draft the implementation brief, and review both versions of the package against the rubric. We used Claude to build the Python pipeline and offline demo, draft the report and slides, and propose the evaluation criteria. We compared the models using recall at 20% flagged because the oversight team needs to know how many recorded rearrests each model captures when both can flag the same number of cases. The random forest had a slightly higher ROC-AUC (0.726 vs. 0.720), but both models caught 278 of 843 recorded rearrests and flagged different people. The forest narrowly passed the false-positive-rate disparity check and fell short of the required recall improvement. Logistic regression’s disparity check was inconclusive, so the original evaluation criteria led us to hold both models. A second Claude review then found that screenings from April 2014 onward could not have a full two-year follow-up (99.7% recorded rearrest against 36.6% before), so we removed them in an amendment that kept every criterion unchanged. On the corrected data, logistic regression passed the disparity check narrowly, so we recommend advancing it to further independent evaluation only, with fairness tested first. We also tested whether the disparity persisted after removing age and sex. For logistic regression, the gap went from 6.5 to 6.7 percentage points, so removing those inputs did not resolve it. Codex reran Claude’s pipeline in a clean Python environment, checked the source data checksum, reproduced all 23 tables and figures exactly, and tested the demo controls at 10%, 20%, and 30%. That review also caught two places where the report went beyond the evidence: equal recall does not tell us whether the same people were flagged, and removing two features does not tell us what caused the disparity. The main limitation is that the data capture recorded rearrests in one county and period, so our next step would be to repeat the audit on newer, independent data and check how rearrests are recorded across groups. We decided which suggestions to keep after reviewing the pipeline outputs and calculations. We reviewed the final models, the robustness results, and the recommendation.
+We used ChatGPT in Codex to shape the project, write the implementation brief, and check the results and rubric. Claude built the pipeline and offline audit, drafted the report, and proposed the thresholds before the held-out run. A later review found incomplete follow-up, so the team adopted a revised cohort and kept the original thresholds. All four members confirmed the criteria, the cohort amendment, and the recommendation on December 10.
 
-*This paragraph is the submission statement and appears verbatim in the report. The team supplied it on 2026-12-10; at Pedro Fernandez's request it was then edited to say 23 tables and figures, to add the closing review statement, and, in the merge, to describe the label-defect amendment. Statements about the Codex review were reported to Claude by the team; Claude did not observe that review.*
-
----
+Codex checked the source checksum and reproduced 24 tables and figures byte for byte in the first independent run. On the merged analysis, Codex reran all three variants, matched all 72 tables within the documented tolerance, and checked all nine settings in the offline audit. All four self-tests passed. We revised the report to distinguish equal recall from agreement on who gets flagged, and to describe the subgroup and mitigation results without implying they establish cause. AI_USE.md records the prompts, checks, corrections, and decisions.
 
 The proposal (§6) committed us to the following:
 - AI may support brainstorming, debugging, documentation and explanations.
@@ -95,6 +93,7 @@ The brief also set these constraints:
 
 - **Tool:** Claude (Anthropic), as an agentic coding assistant in the Claude desktop app (Claude Code), with file and shell access on a macOS machine.
 - **Who ran it:** Giel Grouwels ran the session from his own account.
+- **Material prompts:** Giel asked for an independent rubric review, specific improvements to strengthen the evidence, and help implementing and checking those corrections.
 - **Input:** the shared archive `who-gets-flagged_v1.0-candidate.zip`. The archive has no Git history, so the changes below are delivered as a working copy plus a patch for the team's repository.
 
 
@@ -140,6 +139,8 @@ The brief also set these constraints:
 
 ## Session 3 — 2026-12-10: completing the evidence (run by Giel Grouwels)
 
+- **Material prompt:** Extend the analysis and validation to address the remaining rubric criteria.
+
 ### What the AI did
 - Added two exploratory analyses to all three runs:
   - a priors-stratified error analysis with direct standardisation (`priors_strata*.csv`, `fig9`);
@@ -177,7 +178,7 @@ The brief also set these constraints:
 - **Tool:** Claude (Claude Code, Windows), working on the Session 1 repository in parallel with Sessions 2–3.
 - **Prompt (summary):** the team's revision brief after the Codex review: insert the team's disclosure verbatim; correct claims that went beyond the evidence wherever the audience sees or hears them; leave contributions as missing rather than inventing them; rebuild and re-verify; publish nothing.
 - **What changed:** added `flag_overlap` (who each model flags); "the forest adds nothing" became an exact recall statement (gain 0.0, interval −1.2 to +1.5, short of +2) plus "the models flag different people"; the forest's disparity pass is described as narrow (9.93 vs 10); the age-and-sex removal test no longer claims a cause; T-0627 is described as one illustrative case, kept apart from the group rates; "pre-registered" wording was replaced; the demo was reordered (overall recall → subgroup flag counts → error case → decision).
-- **Later requests from Pedro:** change the disclosure to 23 tables and figures and add a review statement adapted from his Exercise 04 disclosure; record his confirmation of the criteria, title and recommendation; report contributions at team level.
+- **Later requests from Pedro:** revise the output count and add a review statement adapted from his Exercise 04 disclosure; record his confirmation of the criteria, title and recommendation; report contributions at team level.
 - **Checks:** self-test OK; disclosure found in the PDF; PPTX text and notes read back and rendered; demo exercised at 10/20/30%; fresh clone #3 reproduced every table and figure byte for byte.
 
 ## Session 5 — 2026-12-10: merging the two branches (Pedro Fernandez's account)
@@ -194,3 +195,10 @@ The brief also set these constraints:
 ## Earlier and other AI use
 
 - **ChatGPT in Codex** (team): used to connect the premise of *Mercy* to the audit, sharpen the research question, draft the implementation brief, and review both versions of the package against the rubric, including a clean-environment rerun of an earlier version. Claude did not observe these sessions; this entry restates the team's disclosure.
+
+
+## Final release corrections
+
+- **Request:** Correct the remaining interpretation and AI verification claims, rebuild the report in black and white, and identify the exact public submission revision.
+- **Corrections:** The calibration results do not establish what produced the false-positive gap. The tested group offset reduced that gap to about 0.3 points while leaving a 14.9-point absolute false-negative-rate gap. The 82% prior-count result describes reweighting. The earlier Codex rerun reproduced 24 files byte for byte, and the merged rerun matched 72 tables within tolerance.
+- **Scope:** The analysis, evaluation criteria and generated outputs are unchanged. The earlier release’s three-OS check is in the reproducibility log.
