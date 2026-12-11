@@ -83,7 +83,7 @@ Machine-readable copy: [`config/contract_amendment_1.json`](../config/contract_a
 |---|---|---|
 | Kamyl Mamri | Yes | 2026-12-10 |
 | Giel Grouwels | Yes | 2026-12-10 |
-| Pedro Fernandez | Yes (adopted with the merged package) | 2026-12-10 |
+| Pedro Fernandez | Yes | 2026-12-10 |
 | Rogelio Garza | Yes | 2026-12-10 |
 
 **Added after results (exploratory, not part of the decision rule):** calibration within groups, a bootstrap interval for the FNR gap, race × sex and race × age slices, a priors-stratified analysis with direct standardisation, and a mitigation trade-off. They are computed in all three analyses.
