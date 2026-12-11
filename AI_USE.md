@@ -88,7 +88,7 @@ The brief also set these constraints:
 | Title change to "Who Gets Flagged? A Machine Learning Fairness Audit Inspired by *Mercy*" | Proposed by the AI after seeing the results, as the brief allowed. Confirmed by Pedro Fernandez on 2026-12-10, after the held-out results were known; no value was changed. The other members have not recorded a confirmation. |
 | Recommendation in the original analysis: HOLD both | Follows mechanically from the contract. Superseded by the Amendment 1 recommendation below. |
 | Not redistributing raw data | Follows from the absence of a license. Team to revisit only after checking ProPublica's terms. |
-| Contribution statements | Reported at team level at Pedro Fernandez's request, using only work on record. No individual work was invented for any member. |
+| Contribution statements | One statement per member in report §12, written from Pedro Fernandez's account of who did what (10 December 2026). |
 
 
 ## Session 2 — 2026-12-10: independent review, correction and re-verification
