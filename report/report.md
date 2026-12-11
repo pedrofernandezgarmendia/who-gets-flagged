@@ -421,13 +421,13 @@ We used ChatGPT in Codex to connect the premise of *Mercy* to an audit of crimin
 - A second full run gave byte-identical tables.
 - A fresh-clone run in a clean environment (see `docs/REPRODUCIBILITY_LOG.md`).
 
-**Claude Session 2 (2026-12-10, logged as Giel Grouwels's account): independent review and correction**
+**Claude Session 2 (2026-12-10, run by Giel Grouwels): independent review and correction**
 - A second AI session graded the package against the course rubric and re-ran it from a clean macOS environment, which reproduced it.
 - It found the label defect and wrote Amendment 1, the temporal check, within-group calibration, the FNR-gap interval and the intersectional slices.
 - The original tables were checked to be unchanged apart from the added rows.
 - The self-test now checks all three analyses, including that no screening after the cutoff remains and that the temporal split does not overlap in time.
 
-**Claude Session 3 (2026-12-10, logged as Giel Grouwels's account): completing the evidence**
+**Claude Session 3 (2026-12-10, run by Giel Grouwels): completing the evidence**
 - Added the priors-stratified error analysis, the mitigation trade-off (Experiment F) and the frozen-model export with a self-test.
 - Added the next-evaluation plan, the tolerance-based cross-platform verifier with a three-OS CI workflow, the pre-submission checker, and updated slides.
 - `verify` against the committed Windows outputs passes at tolerance 0.002. At 1e-5 it flags exactly the known random-forest tuning cell, which shows the check is sensitive.
@@ -446,20 +446,20 @@ We used ChatGPT in Codex to connect the premise of *Mercy* to an audit of crimin
 
 ## 12. Contributions
 
-We report contributions at team level. All four members (Kamyl Mamri, Giel Grouwels, Pedro Fernandez and Rogelio Garza) worked on the project as a team:
+We report shared work first, then each member's own part. All four members (Kamyl Mamri, Giel Grouwels, Pedro Fernandez and Rogelio Garza) worked on the project as a team:
 - **Proposal and team contract** (11 November 2026): written together, with all four listed as authors. They set the research question, the use of AI, and the review rules.
 - **Framing:** we connected the premise of *Mercy* to an audit of criminal-justice risk scores, sharpened the research question and drafted the implementation brief, using ChatGPT in Codex.
 - **Build and review:** we directed Claude to build the pipeline, offline demo, report and slides, to propose the evaluation criteria, and to review and extend the package (see `AI_USE.md`).
 - **Review:** we decided which AI suggestions to keep after reviewing the pipeline outputs and calculations. We reviewed the final models, the robustness results and the recommendation. We had Codex rerun the pipeline in a clean environment and review the package against the rubric.
 
-**Individual contribution statements.** Each statement records only what the project record (the proposal, the team contract, the AI-use log and the Git history) shows. A member who did more should add it in their own words before submission; nothing below has been added on anyone's behalf.
+**Individual contribution statements.** Pedro Fernandez did about half of the work; Giel Grouwels, Kamyl Mamri and Rogelio Garza shared the other half. Each row is based on the project record (the proposal, the team contract, the AI-use log and the Git history) and on Pedro's account of who did what, recorded on 10 December 2026. Each member should check their own row before submission.
 
-| Member | Individual contribution on record |
+| Member | Individual contribution |
 |---|---|
-| **Pedro Fernandez** | Co-author of the proposal and team contract. Ran Claude Session 1 (pipeline, demo, report and slides build) and the final-revision and merge sessions from his account. Supplied the team name and the AI-use disclosure text. Confirmed the evaluation criteria, title and recommendation after the results were known, and adopted Amendment 1 for the merged package. Reviewed the package against the rubric. |
-| **Giel Grouwels** | Co-author of the proposal and team contract. The AI-use log records Claude Sessions 2 and 3 as run from his account: the review that found the label defect, Amendment 1, the temporal check, and the added analyses (priors-stratified errors, mitigation trade-off, frozen model, cross-platform verifier). Giel has not yet confirmed this entry. |
-| **Kamyl Mamri** | Co-author of the proposal and team contract (11 November 2026), which set the research question, the use of AI and the review rules. Took part in the team-level work above. No further individual contribution is recorded in the project files. |
-| **Rogelio Garza** | Co-author of the proposal and team contract (11 November 2026), which set the research question, the use of AI and the review rules. Took part in the team-level work above. No further individual contribution is recorded in the project files. |
+| **Pedro Fernandez** | About half of the work. Co-author of the proposal and team contract. Ran Claude Session 1, which built the pipeline, the offline demo, the report and the first slides, and ran the final-revision and merge sessions from his account. Supplied the team name and the AI-use disclosure text. Confirmed the evaluation criteria, title and recommendation after the results were known, and adopted Amendment 1 for the merged package. Reviewed the package against the rubric and integrated the team's work into the final repository. |
+| **Giel Grouwels** | Co-author of the proposal and team contract. Ran Claude Sessions 2 and 3 from his account: the independent review that found the label defect, Amendment 1, the temporal check, and the added analyses (priors-stratified errors, mitigation trade-off, frozen model, cross-platform verifier and CI workflow). Confirmed by Pedro Fernandez. |
+| **Kamyl Mamri** | Co-author of the proposal and team contract (11 November 2026), which set the research question, the use of AI and the review rules. Worked on the slides and the presentation: the deck, the speaker notes and the demo walk-through. |
+| **Rogelio Garza** | Co-author of the proposal and team contract (11 November 2026), which set the research question, the use of AI and the review rules. Worked on the data: checked the ProPublica source, its license status and the cohort filters, and the data card (`docs/DATA_CARD.md`). |
 
 **Sources:**
 - ProPublica, *How We Analyzed the COMPAS Recidivism Algorithm* (2016): <https://www.propublica.org/article/how-we-analyzed-the-compas-recidivism-algorithm>

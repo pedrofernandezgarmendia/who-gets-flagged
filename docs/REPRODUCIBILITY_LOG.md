@@ -41,6 +41,7 @@
 |---|---|---|
 | 6 | Full run with the priors-strata, mitigation and frozen-model additions; `selftest`; `verify --reference` against a copy of the outputs | Decisions unchanged (HOLD both / ADVANCE LR / HOLD both). Self-test 4 × OK (Part D: 49 values). `verify`: OK, 69 tables. |
 | 7 | `verify` against the committed Windows v1.0 outputs (`--allow-missing`) | Only expected differences: the added FNR rows in `bootstrap_intervals.csv`. At a strict 1e-5 tolerance it also flags the known random-forest tuning cell, which shows the check is sensitive. |
+| 8 | Fresh clone of the merged package into a new folder on Windows 11, Python 3.11.9, new `venv` from `requirements.txt`, following only the README quick start and "Check that you reproduced" steps | `44c7ca2` | `git checkout 44c7ca2`; copy `outputs` to a reference folder; `python -m audit.run_audit`; `python -m audit.selftest`; `python -m audit.verify --reference <copy>` | Data checksum OK. Decisions: original **HOLD both**, Amendment 1 **ADVANCE logistic regression**, temporal **HOLD both**. Self-test 4 × OK. `verify`: 72 tables within 0.002, decisions identical. All 73 CSV files byte-identical to the committed ones. Runtime 273 s. The next commit changed only report text (§12 contributions), `AI_USE.md`, this log and the PDF; no code or outputs. |
 
 **Cross-platform CI:** `.github/workflows/reproduce.yml` runs the clean-start reproduction on Ubuntu, Windows and macOS. **It has not run yet**; check it after the first push.
 

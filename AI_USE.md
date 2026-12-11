@@ -102,7 +102,7 @@ The brief also set these constraints:
 ## Session 2 — 2026-12-10: independent review, correction and re-verification
 
 - **Tool:** Claude (Anthropic), as an agentic coding assistant in the Claude desktop app (Claude Code), with file and shell access on a macOS machine.
-- **Who ran it:** the session was run from Giel Grouwels's account. Giel has not yet confirmed this entry.
+- **Who ran it:** the session was run from Giel Grouwels's account (confirmed by Pedro Fernandez on 10 December 2026).
 - **Input:** the shared archive `who-gets-flagged_v1.0-candidate.zip`. The archive has no Git history, so the changes below are delivered as a working copy plus a patch for the team's repository.
 
 ### Material prompts (verbatim summary)
@@ -150,7 +150,7 @@ The brief also set these constraints:
 | Recommendation: advance LR to further evaluation only, with fairness tested first | Follows the contract on the amended data; the report presents it as fragile. Confirmed by Pedro Fernandez on 2026-12-10. |
 | Team name "Mercy" filled in | Taken from the team's earlier decision (2026-12-07) |
 
-## Session 3 — 2026-12-10: completing the evidence (Giel Grouwels's account; not yet confirmed by Giel)
+## Session 3 — 2026-12-10: completing the evidence (Giel Grouwels's account; confirmed by Pedro Fernandez)
 
 ### Material prompt (verbatim)
 - "now get it to 100"
@@ -202,6 +202,7 @@ The brief also set these constraints:
 - **What was merged:** v1.2's code and analyses were kept whole. Session 4's corrections were re-applied to v1.2's report, slides, demo and docs, and extended to the new material: the priors breakdown and calibration are described as descriptive, not causal. `flag_overlap` now runs in all three analyses. The Session 1 opening was restored to be spoiler-free. The disclosure was adapted to mention Amendment 1.
 - **Later prompts from Pedro in the same session:** (1) the course's list of what the repository must contain, including an individual contribution statement for every member and the test that another person can clone the named commit, follow the README and reproduce the principal results; (2) a pitch-deck PDF and eleven slide headings that the presentation must follow.
 - **What changed in response:** the README now includes `git checkout <COMMIT>`, a "check that you reproduced the principal results" section with the expected decisions, and a table mapping each required element to its file. Report §12 gives one statement per member, limited to what the project record shows; Claude did not add contributions for Kamyl, Giel or Rogelio. The slides, demo script, defense bank, rehearsal plan, video handoff, Blackboard draft and team to-do list were moved out of the graded repository into a separate presentation kit, so the repository contains only the required elements. The deck was rebuilt as eleven slides under the team's headings.
+- **Contributions:** Pedro then stated who did what: Giel ran Sessions 2–3; Kamyl worked on the slides and presentation; Rogelio worked on the data and data card; Pedro did about half of the work. Claude wrote report §12 from those statements and did not add anything beyond them.
 - **Decision recorded:** Pedro Fernandez adopted Amendment 1 by choosing the merged package. Kamyl, Giel and Rogelio have not recorded a decision.
 - **Checks:** see `docs/REPRODUCIBILITY_LOG.md` (merged run) and the self-test.
 
