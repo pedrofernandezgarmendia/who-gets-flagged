@@ -61,7 +61,7 @@ The full data card is in `docs/DATA_CARD.md`.
 - In the two-year file, such people appear only if they were rearrested. Their recorded rearrest rate is **99.7%**: 872 of 875, with only 3 not rearrested. Before the cutoff it is **36.6%**, between 35% and 39% in every quarter (`amendment1/tables/label_rate_by_quarter.csv`).
 - These rows are 14.2% of the cohort. They inflate prevalence from 36.6% to 45.5%. The model learns from positives that are selected by date, not by behaviour.
 - This problem in ProPublica's two-year file is described in the literature (Barenstein, *ProPublica's COMPAS Data Revisited*, arXiv:1906.04711, 2019). We had cited the 1 April 2016 cutoff in our data card without drawing the consequence.
-- **Amendment 1** keeps screenings up to 2014-03-31: 5,297 rows. The AI assistant proposed it; Pedro Fernandez adopted it on 2026-12-10. The other members have not yet recorded a decision. The cutoff follows from the documented end of follow-up, not from model results. **Nothing else changes:** metric, capacity, τ, δ, qualification rule, seeds, tuning grid and group-support rule are the same.
+- **Amendment 1** keeps screenings up to 2014-03-31: 5,297 rows. The AI assistant proposed it; All four members adopted it on 2026-12-10 (Pedro directly; Kamyl, Giel and Rogelio as reported by Pedro). The cutoff follows from the documented end of follow-up, not from model results. **Nothing else changes:** metric, capacity, τ, δ, qualification rule, seeds, tuning grid and group-support rule are the same.
 - Because the amendment was made *after* seeing the original results, we report both analyses side by side (Section 5). The original contract file is untouched, and its hash is still stamped into every results file.
 
 **Features**
@@ -361,7 +361,7 @@ What would it cost to close the gap? Both levers keep the same 20% flagged.
 
 ## 9. Recommendation and the evidence that would change it
 
-**Recommendation to the oversight team** (follows the evaluation criteria on the corrected cohort; Pedro Fernandez confirmed it on 2026-12-10; the other members have not yet recorded a decision)
+**Recommendation to the oversight team** (follows the evaluation criteria on the corrected cohort; confirmed by all four members on 2026-12-10, as recorded by Pedro Fernandez)
 1. **Do not advance the random forest.** It never beats logistic regression by the required margin in any analysis, any capacity or any of 60 alternative splits. On the corrected cohort it is 1.5 points behind.
 2. **Advance logistic regression to further independent evaluation only, with a binding condition.**
    - On the corrected cohort it qualifies and passes the fairness rule recorded before held-out evaluation, so the criteria say advance.
@@ -431,7 +431,7 @@ We used ChatGPT in Codex to connect the premise of *Mercy* to an audit of crimin
 - Added the priors-stratified error analysis, the mitigation trade-off (Experiment F) and the frozen-model export with a self-test.
 - Added the next-evaluation plan, the tolerance-based cross-platform verifier with a three-OS CI workflow, the pre-submission checker, and updated slides.
 - `verify` against the committed Windows outputs passes at tolerance 0.002. At 1e-5 it flags exactly the known random-forest tuning cell, which shows the check is sensitive.
-- **Not verified:** the CI workflow has not yet run, because the team repository has no remote yet.
+- **CI:** the three-OS reproduction workflow has since passed on Ubuntu, Windows and macOS for the submitted tag.
 
 **Failures that were corrected**
 - A rounding error in a hand-typed number (31.3% where the computed value rounds to 31.2%). An automated check of the report's numbers against `results.json` was added as a result.
@@ -442,7 +442,7 @@ We used ChatGPT in Codex to connect the premise of *Mercy* to an audit of crimin
 
 **Final revision and merge (2026-12-10, Pedro Fernandez's account).** After Codex's review, Claude corrected claims that went beyond the evidence, added the flag-overlap table, replaced the disclosure with the team's text, and merged that revision with Sessions 2–3.
 
-**Not verified by the AI:** team members' own fresh-clone runs, the classroom machine, and confirmation of Amendment 1 by Kamyl, Giel and Rogelio.
+**Not verified by the AI:** team members' own fresh-clone runs, and the classroom machine. The other members' confirmations of the criteria and Amendment 1 were reported to Claude by Pedro Fernandez.
 
 ## 12. Contributions
 

@@ -56,10 +56,10 @@ The case is the held-out logistic-regression false positive at 20% whose rank is
 
 | Member | Confirms the criteria above (yes / proposes change) | Date |
 |---|---|---|
-| Kamyl Mamri | Not yet recorded | |
-| Giel Grouwels | Not yet recorded | |
+| Kamyl Mamri | Yes, no change (after the held-out results were known; reported by Pedro Fernandez) | 2026-12-10 |
+| Giel Grouwels | Yes, no change (after the held-out results were known; reported by Pedro Fernandez) | 2026-12-10 |
 | Pedro Fernandez | Yes, no change (confirmed after the held-out results were known) | 2026-12-10 |
-| Rogelio Garza | Not yet recorded | |
+| Rogelio Garza | Yes, no change (after the held-out results were known; reported by Pedro Fernandez) | 2026-12-10 |
 
 If the team changes a criterion after seeing results, label the changed criterion **exploratory** in the report and keep this version in Git history.
 
@@ -77,14 +77,14 @@ Machine-readable copy: [`config/contract_amendment_1.json`](../config/contract_a
 | Why this cutoff | It is fixed by the documented end of follow-up minus two years, not by model results. |
 | Added robustness | A temporal check: train on screenings before 2013-11-01, test on 2013-11-01 to 2014-03-31, with the same decision rule. It is reported as robustness, not as a second primary test. |
 | Reporting | Both the original and the amended results are reported side by side. The amendment changed the decision (HOLD both → ADVANCE logistic regression), and the report says so. |
-| Status | Proposed by the AI assistant (Session 2). Adopted by Pedro Fernandez on 2026-12-10; the other members have not yet recorded a decision. |
+| Status | Proposed by the AI assistant (Session 2). Adopted by all four members on 2026-12-10 (Pedro Fernandez directly; Kamyl, Giel and Rogelio as reported by Pedro). |
 
 | Member | Accepts Amendment 1 (yes / no / proposes change) | Date |
 |---|---|---|
-| Kamyl Mamri | Not yet recorded | |
-| Giel Grouwels | Not yet recorded | |
+| Kamyl Mamri | Yes (reported by Pedro Fernandez) | 2026-12-10 |
+| Giel Grouwels | Yes (reported by Pedro Fernandez) | 2026-12-10 |
 | Pedro Fernandez | Yes (adopted with the merged package) | 2026-12-10 |
-| Rogelio Garza | Not yet recorded | |
+| Rogelio Garza | Yes (reported by Pedro Fernandez) | 2026-12-10 |
 
 **Added after results (exploratory, not part of the decision rule):** calibration within groups, a bootstrap interval for the FNR gap, race × sex and race × age slices, a priors-stratified analysis with direct standardisation, and a mitigation trade-off. They are computed in all three analyses.
 

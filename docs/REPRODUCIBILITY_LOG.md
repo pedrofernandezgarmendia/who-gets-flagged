@@ -45,12 +45,15 @@
 
 **Cross-platform CI:** `.github/workflows/reproduce.yml` runs the clean-start reproduction on Ubuntu, Windows and macOS. **It has not run yet**; check it after the first push.
 
-## Team verification (to be filled in by each member)
+## Team verification
+
+Only runs that actually took place are filled in.
 
 | Member | Date | OS / Python | Commit or tag | `selftest` 4 × OK? | Notes |
 |---|---|---|---|---|---|
-| Kamyl Mamri | | | | | |
-| Giel Grouwels | | | | | |
-| Pedro Fernandez | | | | | |
-| Rogelio Garza | | | | | |
-| Class machine (R2) | | | | | |
+| Kamyl Mamri | | | | | Not run yet |
+| Giel Grouwels | 2026-12-10 | macOS 26 (Apple silicon) / Python 3.11.16 | v1.2 package, before the merge (no Git history) | Yes | Runs 4–5 above, from Giel's Claude session; same decisions |
+| Pedro Fernandez | 2026-12-10 | Windows 11 / Python 3.11.9 | `44c7ca2` (fresh clone #4); outputs identical at `v1.0-final` | Yes | Run 8 above: all 73 CSV tables byte-identical, `verify` OK |
+| Rogelio Garza | | | | | Not run yet |
+| GitHub Actions | 2026-12-10 | Ubuntu, Windows and macOS (latest) / Python 3.11 | `v1.0-final` | Yes, on all three | Clean-start reproduction plus `verify` against the committed outputs: all three jobs passed |
+| Class machine (R2) | | | | | Planned before the 14 December presentation |
