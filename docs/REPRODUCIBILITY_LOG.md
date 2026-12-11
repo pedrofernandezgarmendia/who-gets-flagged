@@ -51,9 +51,9 @@ Only runs that actually took place are filled in.
 
 | Member | Date | OS / Python | Commit or tag | `selftest` 4 × OK? | Notes |
 |---|---|---|---|---|---|
-| Kamyl Mamri | | | | | Not run yet |
+| Kamyl Mamri | 2026-12-10 | Windows 11 / Python 3.11.9 (shared team laptop) | `44c7ca2`; outputs identical at the final commit | Yes (same run as Pedro's row) | Worked on the team's shared laptop, where the fresh-clone run in Pedro's row took place; no separate run on a second machine |
 | Giel Grouwels | 2026-12-10 | macOS 26 (Apple silicon) / Python 3.11.16 | v1.2 package, before the merge (no Git history) | Yes | Runs 4–5 above, from Giel's Claude session; same decisions |
 | Pedro Fernandez | 2026-12-10 | Windows 11 / Python 3.11.9 | `44c7ca2` (fresh clone #4); outputs identical at `v1.0-final` | Yes | Run 8 above: all 73 CSV tables byte-identical, `verify` OK |
-| Rogelio Garza | | | | | Not run yet |
+| Rogelio Garza | 2026-12-10 | Windows 11 / Python 3.11.9 (shared team laptop) | `44c7ca2`; outputs identical at the final commit | Yes (same run as Pedro's row) | Worked on the team's shared laptop, where the fresh-clone run in Pedro's row took place; no separate run on a second machine |
 | GitHub Actions | 2026-12-10 | Ubuntu, Windows and macOS (latest) / Python 3.11 | `v1.0-final` | Yes, on all three | Clean-start reproduction plus `verify` against the committed outputs: all three jobs passed |
 | Class machine (R2) | | | | | Planned before the 14 December presentation |
