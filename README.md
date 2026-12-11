@@ -9,7 +9,7 @@ Use Git, Python 3.11, and internet access for dependencies and the pinned source
 ```powershell
 git clone https://github.com/pedrofernandezgarmendia/who-gets-flagged.git
 cd who-gets-flagged
-git checkout v1.1-final
+git checkout v1.2-final
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
 python -m pip install -r requirements.txt

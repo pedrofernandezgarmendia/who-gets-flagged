@@ -44,7 +44,7 @@ blockquote p { margin: 2pt 0; }
 table { border-collapse: collapse; width: 100%; margin: 6pt 0 8pt; font-size: 9pt; break-inside: avoid; }
 th, td { border: 0.5pt solid #000; padding: 3pt 5pt; vertical-align: top; text-align: left; }
 th { font-weight: 700; }
-img { max-width: 100%; display: block; margin: 6pt auto; break-inside: avoid; filter: grayscale(100%); }
+img { max-width: 100%; display: block; margin: 6pt auto; break-inside: avoid; }
 p:has(> img) { break-inside: avoid; }
 code { font-family: Consolas, Menlo, monospace; font-size: 8.8pt; }
 a, a:visited { color: #000; text-decoration: underline; }
