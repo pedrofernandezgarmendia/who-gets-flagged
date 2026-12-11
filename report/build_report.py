@@ -38,6 +38,7 @@ h2 { font-size: 13.2pt; break-after: avoid;
      margin: 14pt 0 6pt; }
 h3 { font-size: 11pt; margin: 11pt 0 4pt; break-after: avoid; }
 p { margin: 4pt 0 6pt; }
+h2 + p { break-inside: avoid; }
 blockquote { margin: 8pt 0; padding: 0 0 0 10pt; border-left: 0.75pt solid #000; }
 blockquote p { margin: 2pt 0; }
 table { border-collapse: collapse; width: 100%; margin: 6pt 0 8pt; font-size: 9pt; break-inside: avoid; }

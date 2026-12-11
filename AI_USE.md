@@ -202,3 +202,11 @@ The brief also set these constraints:
 - **Request:** Correct the remaining interpretation and AI verification claims, rebuild the report in black and white, and identify the exact public submission revision.
 - **Corrections:** The calibration results do not establish what produced the false-positive gap. The tested group offset reduced that gap to about 0.3 points while leaving a 14.9-point absolute false-negative-rate gap. The 82% prior-count result describes reweighting. The earlier Codex rerun reproduced 24 files byte for byte, and the merged rerun matched 72 tables within tolerance.
 - **Scope:** The analysis, evaluation criteria and generated outputs are unchanged. The earlier release’s three-OS check is in the reproducibility log.
+
+## Final editorial pass
+
+At the team’s request, Codex rewrote the report in a more direct voice and shortened its disclosure. The detailed history above remains the record of AI assistance. This pass changed how the team explains the cohort decision, the model comparison, and the limits of the audit. The data, models, evaluation rules, and numerical results did not change.
+
+The disclosure in the report reads:
+
+We used ChatGPT in Codex to frame the project, write the implementation brief, review the analysis, and independently reproduce the results. Claude implemented the pipeline and offline audit, proposed the evaluation criteria, and drafted the report. The team adopted the corrected cohort and approved the recommendation. The prompts, checks, corrections, and decisions are documented in `AI_USE.md`.
