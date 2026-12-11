@@ -344,7 +344,7 @@ We all worked on the November 11 proposal and team contract. The entries below d
 |---|---|
 | **Pedro Fernandez** | Framed the audit and wrote the implementation brief with Codex. Ran the Claude build and merge sessions, reviewed the results against the rubric, and adopted Amendment 1 after reviewing the original result. |
 | **Giel Grouwels** | Ran the second and third Claude sessions. Those reviews identified the follow-up problem and added the corrected cohort, the temporal check, the analysis by prior count, and a cross-platform reproduction check. |
-| **Kamyl Mamri** | Worked on the slides, speaker notes, and demo walk-through. |
+| **Kamyl Mamri** | Co-authored the proposal and team contract, which set the oversight question and planned the model and fairness comparisons. Helped prepare the slides and speaker notes that connect the audit results to the oversight decision, and the demo walkthrough that shows where the models make different errors. |
 | **Rogelio Garza** | Checked the ProPublica source, license status, and cohort filters, and worked on the data card. |
 
 **Sources:**
