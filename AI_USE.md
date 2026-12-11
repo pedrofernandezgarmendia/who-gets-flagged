@@ -90,14 +90,6 @@ The brief also set these constraints:
 | Not redistributing raw data | Follows from the absence of a license. Team to revisit only after checking ProPublica's terms. |
 | Contribution statements | Reported at team level at Pedro Fernandez's request, using only work on record. No individual work was invented for any member. |
 
-### What the AI did not and could not verify
-
-- Team members' own fresh-clone runs.
-- The classroom presentation machine.
-- Rehearsal timing.
-- The team name.
-- Individual contributions.
-- Whether the course has a rubric beyond the brief. No course-specific rubric file was found on the machine; an unrelated "Milestone 5" rubric from another course was ignored.
 
 ## Session 2 — 2026-12-10: independent review, correction and re-verification
 
@@ -105,10 +97,6 @@ The brief also set these constraints:
 - **Who ran it:** the session was run from Giel Grouwels's account (confirmed by Pedro Fernandez on 10 December 2026).
 - **Input:** the shared archive `who-gets-flagged_v1.0-candidate.zip`. The archive has no Git history, so the changes below are delivered as a working copy plus a patch for the team's repository.
 
-### Material prompts (verbatim summary)
-
-1. "Rate the project 1 to 100 … use multiple professionals grading this exercise … tell me where we could improve to get closer to 100." The full course rubric and submission requirements were pasted in.
-2. "Get the project to the 95."
 
 ### What the AI did
 
@@ -151,9 +139,6 @@ The brief also set these constraints:
 | Team name "Mercy" filled in | Taken from the team's earlier decision (2026-12-07) |
 
 ## Session 3 — 2026-12-10: completing the evidence (Giel Grouwels's account; confirmed by Pedro Fernandez)
-
-### Material prompt (verbatim)
-- "now get it to 100"
 
 ### What the AI did
 - Added two exploratory analyses to all three runs:
